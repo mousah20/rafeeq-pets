@@ -40,8 +40,8 @@ importers:
         specifier: ^2.14.517
         version: 2.14.517(@jitsu/protocols@1.11.0)(@types/dlv@1.1.5)(webpack@5.108.4)
       '@salla.sa/twilight-components':
-        specifier: ^2.14.517
-        version: 2.14.517(@jitsu/protocols@1.11.0)(@types/dlv@1.1.5)(lit@3.3.3)(webpack@5.108.4)
+        specifier: ^2.14.521
+        version: 2.14.521(@jitsu/protocols@1.11.0)(@types/dlv@1.1.5)(lit@3.3.3)(webpack@5.108.4)
       '@salla.sa/twilight-tailwind-theme':
         specifier: ^2.14.517
         version: 2.14.517
@@ -1096,20 +1096,31 @@ packages:
     resolution: {integrity: sha512-tmmZ3lQxAe/k/+rNnXQRawJ4NjxO2hqiOLTHvWchtGZULp4RyFeh6aU4XdOYBFe2KE1oShQTv4AblOs2iOrNnQ==}
     engines: {node: '>= 10.0.0'}
 
-  '@salla.sa/applepay@2.14.517':
-    resolution: {integrity: sha512-CS46ZQth1Zk86EfvI8798G43kSF+IQWakS2bT4sswSyqCnTr0iTv/MSq2sDzAXAmX/tuqMcdnG+ssh2bZFnAAg==}
+  '@salla.sa/applepay@2.14.521':
+    resolution: {integrity: sha512-Vpi871UIQxoLMDJmW13w+7ejRUnHOeZGpTty6OmxG9dJTTxyJvrLCwLujKQ1N+91HGR1VTL9rRYaXiKPGU7HKw==}
 
   '@salla.sa/base@2.14.517':
     resolution: {integrity: sha512-Fdd1tvUJ/7ApIuC1+90Gyiqr6VX0hYYVQKJgidWINslb/ByqDhYwOcxnZofY58ktl0rfUUI4O3pHlOI9dAUMFg==}
 
-  '@salla.sa/twilight-components@2.14.517':
-    resolution: {integrity: sha512-+2RzReEFd1FGpF/48sHzAxup2ducsAW4MRsDW0L7HkleYWuLhsB5NGIdZQo6cSmkC9Bxi1bHADYGhjGlrINFUQ==}
+  '@salla.sa/base@2.14.521':
+    resolution: {integrity: sha512-JU4FJzVtEMIshAXLHLa24/YXbbIkEE5K4pRC2E7LvBEVVOfhmvQI9emFUw+MN64gTc5IjxZsowHMAP5qVOq0XA==}
+
+  '@salla.sa/twilight-components@2.14.521':
+    resolution: {integrity: sha512-I7VZ517HW79LVqGO8d1MpxBH05iG0DNJ4s0XKx17oYAYo3wb1wuvJrGh/bKWEAc6ki7GwgHpJiorp7LDWrADOw==}
 
   '@salla.sa/twilight-tailwind-theme@2.14.517':
     resolution: {integrity: sha512-eGcy0zL/xAGzqzJ7PV8D0E0G54uSAdS1OZ8Z1OlUZhjbBB3q1TKZq68BlWdjs8cXqvvQCu16E+1FEt2LoSAJCg==}
 
+  '@salla.sa/twilight-tailwind-theme@2.14.521':
+    resolution: {integrity: sha512-oGljjhFH93qKBgZ9di6kPTdM1AMb+FZX5YbX9N7yraHSLOHD2wabm8APj0cZ7bZjQnzdnd52TwpNMVzbCj6Gsw==}
+
   '@salla.sa/twilight@2.14.517':
     resolution: {integrity: sha512-NF4a/EaBgz/fpP4j2JCB/SC1+1F0f6M1xn+M5rzn1+BgKSxDYFqmNdcBnTw/kG1egdEEq3KEOonPlnM2+Foobg==}
+    peerDependencies:
+      webpack: ^4 || ^5
+
+  '@salla.sa/twilight@2.14.521':
+    resolution: {integrity: sha512-+wjvco/97nAUTN6O6yGzbB8YtY2S0Wd8AMy1RET1lM5ZcHh2mVuaicWeOjsUELfvMA0FbxDsNw0Yj10WCQocBw==}
     peerDependencies:
       webpack: ^4 || ^5
 
@@ -1186,8 +1197,8 @@ packages:
   '@types/node@20.19.43':
     resolution: {integrity: sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA==}
 
-  '@types/node@26.1.1':
-    resolution: {integrity: sha512-nxAkRSVkN1Y0JC1W8ky/fTfkGsMmcrRsbx+3XoZE+rMOX71kLYTV7fLXpqud1GpbpP5TuffXFqfX7fH2GgZREw==}
+  '@types/node@26.1.2':
+    resolution: {integrity: sha512-Vu4a5UFA9rIIFJ7rB/Vaafh9lrCQszopTCx6KjFboXTGQbPNasehVR5TEiithSDGyd1DEiUByggTZsg8jukeIg==}
 
   '@types/supercluster@7.1.3':
     resolution: {integrity: sha512-Z0pOY34GDFl3Q6hUFYf3HkTwKEE02e7QgtJppBt+beEAxnyOpJua+voGFvxINBHa06GwLFFym7gRPY2SiKIfIA==}
@@ -1747,8 +1758,8 @@ packages:
   fast-deep-equal@3.1.3:
     resolution: {integrity: sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q==}
 
-  fast-equals@5.4.0:
-    resolution: {integrity: sha512-jt2DW/aNFNwke7AUd+Z+e6pz39KO5rzdbbFCg2sGafS4mk13MI7Z8O5z9cADNn5lhGODIgLwug6TZO2ctf7kcw==}
+  fast-equals@5.4.1:
+    resolution: {integrity: sha512-DjlFSM5Pk9cGcL0q5QXl66eGzx0N6szNgaswwc5ZphlBohjTVJSnGgI+rJVOgOi65qUoQnDZN4nDqi33udtydQ==}
     engines: {node: '>=6.0.0'}
 
   fast-glob@3.3.3:
@@ -3989,12 +4000,12 @@ snapshots:
   '@googlemaps/markerclusterer@2.6.2':
     dependencies:
       '@types/supercluster': 7.1.3
-      fast-equals: 5.4.0
+      fast-equals: 5.4.1
       supercluster: 8.0.1
 
   '@jest/pattern@30.4.0':
     dependencies:
-      '@types/node': 26.1.1
+      '@types/node': 26.1.2
       jest-regex-util: 30.4.0
 
   '@jest/schemas@30.4.1':
@@ -4007,7 +4018,7 @@ snapshots:
       '@jest/schemas': 30.4.1
       '@types/istanbul-lib-coverage': 2.0.6
       '@types/istanbul-reports': 3.0.4
-      '@types/node': 26.1.1
+      '@types/node': 26.1.2
       '@types/yargs': 17.0.35
       chalk: 4.1.2
 
@@ -4118,7 +4129,7 @@ snapshots:
       '@parcel/watcher-win32-x64': 2.5.6
     optional: true
 
-  '@salla.sa/applepay@2.14.517':
+  '@salla.sa/applepay@2.14.521':
     dependencies:
       axios: 1.18.1
     transitivePeerDependencies:
@@ -4132,12 +4143,19 @@ snapshots:
       lodash: 4.18.1
       store: 2.0.12
 
-  '@salla.sa/twilight-components@2.14.517(@jitsu/protocols@1.11.0)(@types/dlv@1.1.5)(lit@3.3.3)(webpack@5.108.4)':
+  '@salla.sa/base@2.14.521':
+    dependencies:
+      '@types/applepayjs': 14.0.9
+      eventemitter2: 6.4.9
+      lodash: 4.18.1
+      store: 2.0.12
+
+  '@salla.sa/twilight-components@2.14.521(@jitsu/protocols@1.11.0)(@types/dlv@1.1.5)(lit@3.3.3)(webpack@5.108.4)':
     dependencies:
       '@googlemaps/markerclusterer': 2.6.2
-      '@salla.sa/applepay': 2.14.517
-      '@salla.sa/twilight': 2.14.517(@jitsu/protocols@1.11.0)(@types/dlv@1.1.5)(webpack@5.108.4)
-      '@salla.sa/twilight-tailwind-theme': 2.14.517
+      '@salla.sa/applepay': 2.14.521
+      '@salla.sa/twilight': 2.14.521(@jitsu/protocols@1.11.0)(@types/dlv@1.1.5)(webpack@5.108.4)
+      '@salla.sa/twilight-tailwind-theme': 2.14.521
       '@salla.sa/ui-address-autocomplete-widget': 1.2.1
       '@salla.sa/ui-google-map-render': 1.2.1(@googlemaps/markerclusterer@2.6.2)(@salla.sa/ui-address-autocomplete-widget@1.2.1)(lit@3.3.3)
       '@types/node': 20.19.43
@@ -4167,10 +4185,28 @@ snapshots:
 
   '@salla.sa/twilight-tailwind-theme@2.14.517': {}
 
+  '@salla.sa/twilight-tailwind-theme@2.14.521': {}
+
   '@salla.sa/twilight@2.14.517(@jitsu/protocols@1.11.0)(@types/dlv@1.1.5)(webpack@5.108.4)':
     dependencies:
       '@jitsu/js': 1.11.0(@jitsu/protocols@1.11.0)(@types/dlv@1.1.5)
       '@salla.sa/base': 2.14.517
+      axios: 1.18.1
+      infinite-scroll: 4.0.1
+      jwt-decode: 4.0.0
+      lang.js: 1.1.14
+      webpack: 5.108.4(postcss@8.5.16)(webpack-cli@7.2.1)
+      websocket: 1.0.35
+    transitivePeerDependencies:
+      - '@jitsu/protocols'
+      - '@types/dlv'
+      - debug
+      - supports-color
+
+  '@salla.sa/twilight@2.14.521(@jitsu/protocols@1.11.0)(@types/dlv@1.1.5)(webpack@5.108.4)':
+    dependencies:
+      '@jitsu/js': 1.11.0(@jitsu/protocols@1.11.0)(@types/dlv@1.1.5)
+      '@salla.sa/base': 2.14.521
       axios: 1.18.1
       infinite-scroll: 4.0.1
       jwt-decode: 4.0.0
@@ -4242,7 +4278,7 @@ snapshots:
     dependencies:
       undici-types: 6.21.0
 
-  '@types/node@26.1.1':
+  '@types/node@26.1.2':
     dependencies:
       undici-types: 8.3.0
 
@@ -4821,7 +4857,7 @@ snapshots:
 
   fast-deep-equal@3.1.3: {}
 
-  fast-equals@5.4.0: {}
+  fast-equals@5.4.1: {}
 
   fast-glob@3.3.3:
     dependencies:
@@ -5027,7 +5063,7 @@ snapshots:
   jest-util@30.4.1:
     dependencies:
       '@jest/types': 30.4.1
-      '@types/node': 26.1.1
+      '@types/node': 26.1.2
       chalk: 4.1.2
       ci-info: 4.4.0
       graceful-fs: 4.2.11
@@ -5035,13 +5071,13 @@ snapshots:
 
   jest-worker@27.5.1:
     dependencies:
-      '@types/node': 26.1.1
+      '@types/node': 26.1.2
       merge-stream: 2.0.0
       supports-color: 8.1.1
 
   jest-worker@30.4.1:
     dependencies:
-      '@types/node': 26.1.1
+      '@types/node': 26.1.2
       '@ungap/structured-clone': 1.3.2
       jest-util: 30.4.1
       merge-stream: 2.0.0
