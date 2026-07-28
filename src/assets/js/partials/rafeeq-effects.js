@@ -23,6 +23,14 @@ const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = () => mqFine.matches;
 const reducedMotion = () => mqReduced.matches;
 
+/* ═══════════ 0) خيارات التاجر ═══════════
+   master.twig يكتب كل الخصائص على ‎#app‎ مرة واحدة. نقرأها من هناك فقط،
+   ولا نستدعي إعداداً في أي مكان آخر. الغياب = التشغيل (حال النموذج). */
+const rqOff = (name) => {
+  const app = document.getElementById('app');
+  return !!app && app.getAttribute('data-rq-' + name) === 'off';
+};
+
 /** هل يدعم المتصفح المسار الحديث (CSS خالص) للكشف عند التمرير؟ */
 const supportsViewTimeline = () =>
   !!(window.CSS && CSS.supports && CSS.supports('animation-timeline', 'view()'));
@@ -47,6 +55,8 @@ let revealArmed = false;
 
 function initReveal() {
   if (reducedMotion()) return;
+  /* rq_reveal مطفأ ⇒ لا نسلّح بوابة .rq-js أصلاً فلا يُخفى شيء إطلاقاً */
+  if (rqOff('reveal')) return;
   if (supportsViewTimeline()) return;
   if (!('IntersectionObserver' in window)) return;
 
@@ -223,6 +233,8 @@ const litSections = new Set();
 
 function initSpotlight() {
   if (!finePointer() || reducedMotion()) return;
+  /* rq_spotlight مطفأ ⇒ لا نحقن طبقة الوهج في DOM أصلاً */
+  if (rqOff('spot')) return;
 
   document.querySelectorAll('.rq-spotlight').forEach((sec) => {
     if (sec.dataset.rqSpot) return;
@@ -350,11 +362,44 @@ const remeasureActive = debounce(() => {
   });
 }, 120);
 
-/* ═══════════ 7) العدّاد التنازلي: ما تبقّى من اليوم (§10) ═══════════
+/* ═══════════ 7) العدّاد التنازلي (§10) ═══════════
+   مساران:
+     • بلا ‎data-rq-end‎ ⇒ ما تبقّى من اليوم — وهو سلوك النموذج حرفياً.
+     • مع تاريخ صالح في إعداد ‎rq_offer_end‎ ⇒ عدّ حقيقي حتى ذلك الوقت.
    الأرقام محتوى لا زينة ⇒ تعمل حتى مع prefers-reduced-motion
    (tabular-nums في الـSCSS يمنع رقص الأرقام). الحلقة تتوقف عند إخفاء
    التبويب وعند خروج البلوك من الشاشة، وتُعاد المزامنة عند العودة. */
 const RQ_CIRC = 314; /* stroke-dasharray في القالب */
+
+/**
+ * قراءة تاريخ الانتهاء الذي يكتبه التاجر بصيغة YYYY-MM-DD HH:mm.
+ * نحلّله يدوياً لا بـnew Date(string) لأن سفاري يرفض المسافة بين
+ * التاريخ والوقت، وnew Date يتسامح مع «2026-13-45» فيقلبه لتاريخ آخر.
+ * أي قيمة غير صالحة ترجع null ⇒ يبقى عدّاد النموذج كما هو بلا كسر.
+ */
+function rqParseEnd(raw) {
+  const m = String(raw || '')
+    .trim()
+    .match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?$/);
+  if (!m) return null;
+
+  const year = Number(m[1]);
+  const month = Number(m[2]);
+  const day = Number(m[3]);
+  const hour = m[4] === undefined ? 23 : Number(m[4]);
+  const minute = m[5] === undefined ? 59 : Number(m[5]);
+
+  if (month < 1 || month > 12 || day < 1 || day > 31 || hour > 23 || minute > 59) {
+    return null;
+  }
+
+  const date = new Date(year, month - 1, day, hour, minute, 0, 0);
+
+  /* حارس الانقلاب: 2026-02-31 يصير 3 مارس، فنرفضه بدل أن نعِد الزائر بوقت خاطئ */
+  if (date.getMonth() !== month - 1 || date.getDate() !== day) return null;
+
+  return date;
+}
 
 function initCountdown() {
   document.querySelectorAll('[data-rq-countdown]').forEach((box) => {
@@ -381,15 +426,21 @@ function initCountdown() {
       ring.setAttribute('stroke-dashoffset', String(RQ_CIRC * (1 - ratio)));
     };
 
+    /* تاريخ التاجر (rq_offer_end) إن وُجد وكان صالحاً — وإلا فالمسار الأصلي */
+    const endDate = rqParseEnd(box.dataset.rqEnd);
+    if (endDate) box.classList.add('is-live');
+
     const tick = () => {
       const now = new Date();
-      /* منتصف ليل اليوم المحلي — يعيد ضبط نفسه يومياً بلا تاريخ ثابت */
-      const endOfDay = new Date(
-        now.getFullYear(),
-        now.getMonth(),
-        now.getDate() + 1
-      );
-      const left = Math.max(0, Math.floor((endOfDay - now) / 1000));
+      /* بلا تاريخ تاجر: منتصف ليل اليوم المحلي — يعيد ضبط نفسه يومياً */
+      const target = endDate
+        || new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      const left = Math.max(0, Math.floor((target - now) / 1000));
+
+      if (endDate && left === 0) {
+        box.classList.add('is-ended');
+        stop(); /* بلغ الصفر ⇒ أوقف الحلقة نهائياً */
+      }
 
       const h = Math.floor(left / 3600);
       const m = Math.floor((left % 3600) / 60);
@@ -399,7 +450,8 @@ function initCountdown() {
       units.m.textContent = pad(m);
       units.s.textContent = pad(s);
 
-      setRing(rings.h, h / 24);
+      /* عرض أطول من يوم يبقى مقروءاً: الحلقة تدور داخل اليوم الواحد */
+      setRing(rings.h, (h % 24) / 24);
       setRing(rings.m, m / 60);
       setRing(rings.s, s / 60);
     };
@@ -415,6 +467,8 @@ function initCountdown() {
 
     const start = () => {
       if (timer || !onScreen || document.hidden || !box.isConnected) return;
+      /* انتهى العرض ⇒ لا داعي لحلقة تعيد كتابة أصفار كل ثانية */
+      if (box.classList.contains('is-ended')) return;
       tick(); /* مزامنة فورية عند العودة */
       timer = setInterval(tick, 1000);
     };

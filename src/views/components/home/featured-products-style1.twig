@@ -27,10 +27,10 @@
         <div class="rq-sec-head__text">
             <span class="rq-eyebrow rq-eyebrow--warm">
                 <svg width="14" height="13" viewBox="0 0 35 32" fill="currentColor" aria-hidden="true"><ellipse cx="7.6" cy="13" rx="3.4" ry="4.4" transform="rotate(-25 7.6 13)"/><ellipse cx="14.6" cy="9" rx="3.5" ry="4.7"/><ellipse cx="21.6" cy="9.5" rx="3.5" ry="4.7"/><ellipse cx="27.6" cy="14.5" rx="3.3" ry="4.3" transform="rotate(25 27.6 14.5)"/><path d="M17.6 16.4c5 0 8.7 3.5 8.7 7.3 0 3.4-3 5.4-6.2 5.4-1.3 0-1.9.6-2.5.6s-1.2-.6-2.5-.6c-3.2 0-6.2-2-6.2-5.4 0-3.8 3.7-7.3 8.7-7.3z"/></svg>
-                {{ trans('rafeeq.featured_eyebrow') }}
+                {{ theme.settings.get('rq_featured_kicker')|default('')|trim ?: trans('rafeeq.featured_eyebrow') }}
             </span>
-            <h2>{{ main_product.title|default('')|trim ?: trans('rafeeq.featured_title') }}</h2>
-            <p class="rq-sec-head__desc">{{ trans('rafeeq.featured_desc') }}</p>
+            <h2>{{ main_product.title|default('')|trim ?: (theme.settings.get('rq_featured_title')|default('')|trim ?: trans('rafeeq.featured_title')) }}</h2>
+            <p class="rq-sec-head__desc">{{ theme.settings.get('rq_featured_desc')|default('')|trim ?: trans('rafeeq.featured_desc') }}</p>
         </div>
 
         {% if items|length > 1 %}

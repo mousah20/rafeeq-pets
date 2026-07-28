@@ -12,17 +12,45 @@
 
 ⚠️ قيد المحتوى: كل ما يخرج من المنتقي توصياتُ تسوّق قائمة على **المقاس والوزن** فقط،
 مع تنويه صريح أنها ليست بديلاً عن الطبيب البيطري. لا ادّعاءات بيطرية علاجية إطلاقاً.
-كل نصوص الخيارات والتوصيات تصل من `trans()` عبر data-* — لا نص محلي في JS.
+كل نصوص الخيارات والتوصيات تصل من `trans()` أو من إعدادات التاجر عبر data-*
+— لا نص محلي في JS.
+
+إعدادات التاجر: rq_features_kicker/title · rq_profile_* · rq_species{n}_label/tip ·
+rq_stage{n}_label/tip · rq_weight{n}_label/tip.
+الفراغ في أي منها يعيد نص النموذج حرفياً، والشرطة الواحدة «-» في أي تسمية
+تُسقط ذلك الخيار من المنتقي وحده.
 #}
+{% set rq_sp1  = theme.settings.get('rq_species1_label')|default('')|trim ?: trans('rafeeq.species_cat') %}
+{% set rq_sp1t = theme.settings.get('rq_species1_tip')|default('')|trim ?: trans('rafeeq.species_cat_tip') %}
+{% set rq_sp2  = theme.settings.get('rq_species2_label')|default('')|trim ?: trans('rafeeq.species_dog') %}
+{% set rq_sp2t = theme.settings.get('rq_species2_tip')|default('')|trim ?: trans('rafeeq.species_dog_tip') %}
+{% set rq_sp3  = theme.settings.get('rq_species3_label')|default('')|trim ?: trans('rafeeq.species_bird') %}
+{% set rq_sp3t = theme.settings.get('rq_species3_tip')|default('')|trim ?: trans('rafeeq.species_bird_tip') %}
+{% set rq_sp4  = theme.settings.get('rq_species4_label')|default('')|trim ?: trans('rafeeq.species_small') %}
+{% set rq_sp4t = theme.settings.get('rq_species4_tip')|default('')|trim ?: trans('rafeeq.species_small_tip') %}
+
+{% set rq_st1  = theme.settings.get('rq_stage1_label')|default('')|trim ?: trans('rafeeq.stage_young') %}
+{% set rq_st1t = theme.settings.get('rq_stage1_tip')|default('')|trim ?: trans('rafeeq.stage_young_tip') %}
+{% set rq_st2  = theme.settings.get('rq_stage2_label')|default('')|trim ?: trans('rafeeq.stage_adult') %}
+{% set rq_st2t = theme.settings.get('rq_stage2_tip')|default('')|trim ?: trans('rafeeq.stage_adult_tip') %}
+{% set rq_st3  = theme.settings.get('rq_stage3_label')|default('')|trim ?: trans('rafeeq.stage_senior') %}
+{% set rq_st3t = theme.settings.get('rq_stage3_tip')|default('')|trim ?: trans('rafeeq.stage_senior_tip') %}
+
+{% set rq_wt1  = theme.settings.get('rq_weight1_label')|default('')|trim ?: trans('rafeeq.weight_s') %}
+{% set rq_wt1t = theme.settings.get('rq_weight1_tip')|default('')|trim ?: trans('rafeeq.weight_s_tip') %}
+{% set rq_wt2  = theme.settings.get('rq_weight2_label')|default('')|trim ?: trans('rafeeq.weight_m') %}
+{% set rq_wt2t = theme.settings.get('rq_weight2_tip')|default('')|trim ?: trans('rafeeq.weight_m_tip') %}
+{% set rq_wt3  = theme.settings.get('rq_weight3_label')|default('')|trim ?: trans('rafeeq.weight_l') %}
+{% set rq_wt3t = theme.settings.get('rq_weight3_tip')|default('')|trim ?: trans('rafeeq.weight_l_tip') %}
 <section data-testid="store-home-features" class="s-block s-block--features container rq-features rq-cv">
 
     <div class="rq-sec-head rq-sec-head--center">
         <div class="rq-sec-head__text">
             <span class="rq-eyebrow">
                 <svg width="14" height="13" viewBox="0 0 35 32" fill="currentColor" aria-hidden="true"><ellipse cx="7.6" cy="13" rx="3.4" ry="4.4" transform="rotate(-25 7.6 13)"/><ellipse cx="14.6" cy="9" rx="3.5" ry="4.7"/><ellipse cx="21.6" cy="9.5" rx="3.5" ry="4.7"/><ellipse cx="27.6" cy="14.5" rx="3.3" ry="4.3" transform="rotate(25 27.6 14.5)"/><path d="M17.6 16.4c5 0 8.7 3.5 8.7 7.3 0 3.4-3 5.4-6.2 5.4-1.3 0-1.9.6-2.5.6s-1.2-.6-2.5-.6c-3.2 0-6.2-2-6.2-5.4 0-3.8 3.7-7.3 8.7-7.3z"/></svg>
-                {{ trans('rafeeq.features_eyebrow') }}
+                {{ theme.settings.get('rq_features_kicker')|default('')|trim ?: trans('rafeeq.features_eyebrow') }}
             </span>
-            <h2>{{ trans('rafeeq.features_title') }}</h2>
+            <h2>{{ theme.settings.get('rq_features_title')|default('')|trim ?: trans('rafeeq.features_title') }}</h2>
         </div>
     </div>
 
@@ -39,86 +67,109 @@
     </div>
 
     {# ═══════════ البلوك المميّز: ملف رفيقك ═══════════ #}
+    {% if theme.settings.get('rq_profile_enabled', true) %}
     <div class="rq-profile rq-spotlight rq-reveal" id="rq-profile" data-rq-profile>
         <div class="rq-profile__grid">
 
             <div class="rq-profile__intro">
                 <span class="rq-eyebrow rq-eyebrow--onDark">
                     <svg width="14" height="13" viewBox="0 0 35 32" fill="currentColor" aria-hidden="true"><ellipse cx="7.6" cy="13" rx="3.4" ry="4.4" transform="rotate(-25 7.6 13)"/><ellipse cx="14.6" cy="9" rx="3.5" ry="4.7"/><ellipse cx="21.6" cy="9.5" rx="3.5" ry="4.7"/><ellipse cx="27.6" cy="14.5" rx="3.3" ry="4.3" transform="rotate(25 27.6 14.5)"/><path d="M17.6 16.4c5 0 8.7 3.5 8.7 7.3 0 3.4-3 5.4-6.2 5.4-1.3 0-1.9.6-2.5.6s-1.2-.6-2.5-.6c-3.2 0-6.2-2-6.2-5.4 0-3.8 3.7-7.3 8.7-7.3z"/></svg>
-                    {{ trans('rafeeq.profile_eyebrow') }}
+                    {{ theme.settings.get('rq_profile_kicker')|default('')|trim ?: trans('rafeeq.profile_eyebrow') }}
                 </span>
                 <h3 class="rq-profile__title">
-                    {{ trans('rafeeq.profile_title') }}
-                    <em>{{ trans('rafeeq.profile_title_em') }}</em>
+                    {{ theme.settings.get('rq_profile_title')|default('')|trim ?: trans('rafeeq.profile_title') }}
+                    <em>{{ theme.settings.get('rq_profile_title_em')|default('')|trim ?: trans('rafeeq.profile_title_em') }}</em>
                 </h3>
-                <p class="rq-profile__sub">{{ trans('rafeeq.profile_sub') }}</p>
+                <p class="rq-profile__sub">{{ theme.settings.get('rq_profile_sub')|default('')|trim ?: trans('rafeeq.profile_sub') }}</p>
 
-                {# التنويه الإلزامي — ليست بديلاً عن الطبيب البيطري #}
+                {# ⚠️ التنويه الإلزامي — ليست بديلاً عن الطبيب البيطري.
+                   للتاجر أن يعيد صياغته (rq_profile_note) ولا مفتاح لإطفائه:
+                   ولا شرط عرض يلتفّ حول هذه الفقرة بأي حال. #}
                 <p class="rq-profile__note">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v6M12 7.4v.2"/></svg>
-                    <span>{{ trans('rafeeq.profile_note') }}</span>
+                    <span>{{ theme.settings.get('rq_profile_note')|default('')|trim ?: trans('rafeeq.profile_note') }}</span>
                 </p>
             </div>
 
             <div class="rq-picker">
 
                 <div class="rq-picker__row">
-                    <b class="rq-picker__legend" id="rq-grp-species">{{ trans('rafeeq.profile_group_species') }}</b>
+                    <b class="rq-picker__legend" id="rq-grp-species">{{ theme.settings.get('rq_profile_group_species')|default('')|trim ?: trans('rafeeq.profile_group_species') }}</b>
                     <div class="rq-chips" data-rq-group="species" role="group" aria-labelledby="rq-grp-species">
+                        {% if rq_sp1 != '-' %}
                         <button class="rq-chip" type="button" aria-pressed="true"
-                                data-rq-label="{{ trans('rafeeq.species_cat') }}"
-                                data-rq-tip="{{ trans('rafeeq.species_cat_tip') }}">
+                                data-rq-label="{{ rq_sp1 }}"
+                                data-rq-tip="{{ rq_sp1t }}">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 9 4.6 3.6 9 6zM18 9l1.4-5.4L15 6z"/><circle cx="12" cy="13" r="7.4"/></svg>
-                            {{ trans('rafeeq.species_cat') }}
+                            {{ rq_sp1 }}
                         </button>
+                        {% endif %}
+                        {% if rq_sp2 != '-' %}
                         <button class="rq-chip" type="button" aria-pressed="false"
-                                data-rq-label="{{ trans('rafeeq.species_dog') }}"
-                                data-rq-tip="{{ trans('rafeeq.species_dog_tip') }}">
+                                data-rq-label="{{ rq_sp2 }}"
+                                data-rq-tip="{{ rq_sp2t }}">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="5" cy="11" rx="2.6" ry="5.6"/><ellipse cx="19" cy="11" rx="2.6" ry="5.6"/><circle cx="12" cy="13" r="7.2"/></svg>
-                            {{ trans('rafeeq.species_dog') }}
+                            {{ rq_sp2 }}
                         </button>
+                        {% endif %}
+                        {% if rq_sp3 != '-' %}
                         <button class="rq-chip" type="button" aria-pressed="false"
-                                data-rq-label="{{ trans('rafeeq.species_bird') }}"
-                                data-rq-tip="{{ trans('rafeeq.species_bird_tip') }}">
+                                data-rq-label="{{ rq_sp3 }}"
+                                data-rq-tip="{{ rq_sp3t }}">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.4 4a3.6 3.6 0 0 1 3.6 3.6c0 4.8-3.4 9.4-8 9.4a5 5 0 0 1-5-5c0-4.4 4-8 9.4-8z"/><path d="M6 12 2 13.6 6 15z"/><path d="M9 17.5V21M13 17V21"/></svg>
-                            {{ trans('rafeeq.species_bird') }}
+                            {{ rq_sp3 }}
                         </button>
+                        {% endif %}
+                        {% if rq_sp4 != '-' %}
                         <button class="rq-chip" type="button" aria-pressed="false"
-                                data-rq-label="{{ trans('rafeeq.species_small') }}"
-                                data-rq-tip="{{ trans('rafeeq.species_small_tip') }}">
+                                data-rq-label="{{ rq_sp4 }}"
+                                data-rq-tip="{{ rq_sp4t }}">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="8.4" cy="6.6" rx="2.1" ry="5"/><ellipse cx="14.4" cy="6.2" rx="2.1" ry="5"/><circle cx="11.6" cy="15.4" r="6.2"/></svg>
-                            {{ trans('rafeeq.species_small') }}
+                            {{ rq_sp4 }}
                         </button>
+                        {% endif %}
                     </div>
                 </div>
 
                 <div class="rq-picker__row">
-                    <b class="rq-picker__legend" id="rq-grp-stage">{{ trans('rafeeq.profile_group_stage') }}</b>
+                    <b class="rq-picker__legend" id="rq-grp-stage">{{ theme.settings.get('rq_profile_group_stage')|default('')|trim ?: trans('rafeeq.profile_group_stage') }}</b>
                     <div class="rq-chips" data-rq-group="stage" role="group" aria-labelledby="rq-grp-stage">
+                        {% if rq_st1 != '-' %}
                         <button class="rq-chip" type="button" aria-pressed="false"
-                                data-rq-label="{{ trans('rafeeq.stage_young') }}"
-                                data-rq-tip="{{ trans('rafeeq.stage_young_tip') }}">{{ trans('rafeeq.stage_young') }}</button>
+                                data-rq-label="{{ rq_st1 }}"
+                                data-rq-tip="{{ rq_st1t }}">{{ rq_st1 }}</button>
+                        {% endif %}
+                        {% if rq_st2 != '-' %}
                         <button class="rq-chip" type="button" aria-pressed="true"
-                                data-rq-label="{{ trans('rafeeq.stage_adult') }}"
-                                data-rq-tip="{{ trans('rafeeq.stage_adult_tip') }}">{{ trans('rafeeq.stage_adult') }}</button>
+                                data-rq-label="{{ rq_st2 }}"
+                                data-rq-tip="{{ rq_st2t }}">{{ rq_st2 }}</button>
+                        {% endif %}
+                        {% if rq_st3 != '-' %}
                         <button class="rq-chip" type="button" aria-pressed="false"
-                                data-rq-label="{{ trans('rafeeq.stage_senior') }}"
-                                data-rq-tip="{{ trans('rafeeq.stage_senior_tip') }}">{{ trans('rafeeq.stage_senior') }}</button>
+                                data-rq-label="{{ rq_st3 }}"
+                                data-rq-tip="{{ rq_st3t }}">{{ rq_st3 }}</button>
+                        {% endif %}
                     </div>
                 </div>
 
                 <div class="rq-picker__row">
-                    <b class="rq-picker__legend" id="rq-grp-weight">{{ trans('rafeeq.profile_group_weight') }}</b>
+                    <b class="rq-picker__legend" id="rq-grp-weight">{{ theme.settings.get('rq_profile_group_weight')|default('')|trim ?: trans('rafeeq.profile_group_weight') }}</b>
                     <div class="rq-chips" data-rq-group="weight" role="group" aria-labelledby="rq-grp-weight">
+                        {% if rq_wt1 != '-' %}
                         <button class="rq-chip" type="button" aria-pressed="true"
-                                data-rq-label="{{ trans('rafeeq.weight_s') }}"
-                                data-rq-tip="{{ trans('rafeeq.weight_s_tip') }}">{{ trans('rafeeq.weight_s') }}</button>
+                                data-rq-label="{{ rq_wt1 }}"
+                                data-rq-tip="{{ rq_wt1t }}">{{ rq_wt1 }}</button>
+                        {% endif %}
+                        {% if rq_wt2 != '-' %}
                         <button class="rq-chip" type="button" aria-pressed="false"
-                                data-rq-label="{{ trans('rafeeq.weight_m') }}"
-                                data-rq-tip="{{ trans('rafeeq.weight_m_tip') }}">{{ trans('rafeeq.weight_m') }}</button>
+                                data-rq-label="{{ rq_wt2 }}"
+                                data-rq-tip="{{ rq_wt2t }}">{{ rq_wt2 }}</button>
+                        {% endif %}
+                        {% if rq_wt3 != '-' %}
                         <button class="rq-chip" type="button" aria-pressed="false"
-                                data-rq-label="{{ trans('rafeeq.weight_l') }}"
-                                data-rq-tip="{{ trans('rafeeq.weight_l_tip') }}">{{ trans('rafeeq.weight_l') }}</button>
+                                data-rq-label="{{ rq_wt3 }}"
+                                data-rq-tip="{{ rq_wt3t }}">{{ rq_wt3 }}</button>
+                        {% endif %}
                     </div>
                 </div>
 
@@ -127,7 +178,7 @@
                         <svg width="22" height="20" viewBox="0 0 35 32" fill="currentColor"><ellipse cx="7.6" cy="13" rx="3.4" ry="4.4" transform="rotate(-25 7.6 13)"/><ellipse cx="14.6" cy="9" rx="3.5" ry="4.7"/><ellipse cx="21.6" cy="9.5" rx="3.5" ry="4.7"/><ellipse cx="27.6" cy="14.5" rx="3.3" ry="4.3" transform="rotate(25 27.6 14.5)"/><path d="M17.6 16.4c5 0 8.7 3.5 8.7 7.3 0 3.4-3 5.4-6.2 5.4-1.3 0-1.9.6-2.5.6s-1.2-.6-2.5-.6c-3.2 0-6.2-2-6.2-5.4 0-3.8 3.7-7.3 8.7-7.3z"/></svg>
                     </span>
                     <span class="rq-picker__out-body">
-                        <span class="rq-picker__out-label">{{ trans('rafeeq.profile_result_label') }}</span>
+                        <span class="rq-picker__out-label">{{ theme.settings.get('rq_profile_result_label')|default('')|trim ?: trans('rafeeq.profile_result_label') }}</span>
                         <b class="rq-picker__out-title" data-rq-out-title></b>
                         <span class="rq-picker__out-text" data-rq-out-text></span>
                     </span>
@@ -136,4 +187,5 @@
             </div>
         </div>
     </div>
+    {% endif %}
 </section>

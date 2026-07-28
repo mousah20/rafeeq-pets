@@ -79,6 +79,50 @@
     {% hook 'head:start' %}
     {% hook head %}
     {% block styles %}{% endblock %}
+
+    {# ═══════════ رفيق — إعدادات التاجر تُقرأ مرة واحدة هنا ═══════════
+       كل قيمة لها افتراضي صريح يطابق النموذج 27، فالمظهر قبل أي حفظ من
+       التاجر يبقى مطابقاً له تماماً. القراءة مرة واحدة ثم تُبَثّ عبر خصائص
+       data ومتغيّرات CSS على ‎#app‎، وتلتقطها rafeeq.scss وrafeeq-effects.js.
+       لا تُكرَّر ‎theme.settings.get‎ لهذه المفاتيح في أي قالب آخر. #}
+
+    {# سرعة الأشرطة المتحركة — معامل يضرب مدّة كل شريط. 1 = أرقام النموذج
+       (50s لشريط الوعود و60s لجدار الماركات) فلا يتغيّر شيء افتراضياً. #}
+    {% set rq_mq_key = theme.settings.get('rq_marquee_speed', 'medium') %}
+    {% set rq_mq_k = rq_mq_key == 'slow' ? '1.5' : (rq_mq_key == 'fast' ? '0.65' : '1') %}
+
+    {# سرعة الكشف عند التمرير — الافتراضيان 0.6s و40% هما رقما النموذج حرفياً #}
+    {% set rq_rv_key = theme.settings.get('rq_reveal_speed', 'normal') %}
+    {% set rq_rv_dur = rq_rv_key == 'fast' ? '0.35s' : (rq_rv_key == 'slow' ? '0.9s' : '0.6s') %}
+    {% set rq_rv_range = rq_rv_key == 'fast' ? '26%' : (rq_rv_key == 'slow' ? '55%' : '40%') %}
+
+    {# لون فعل مخصّص — لا يُحقن خاماً أبداً. نتحقّق أنه hex صالح: يبدأ بـ#
+       وطوله 4 أو 7، وكل ما بعد # خانات ست عشرية. نمحو الخانات الصالحة
+       بـreplace فإن بقيت بقيّة ⇒ المدخل غير صالح ⇒ نتجاهله ونبقي الافتراضي. #}
+    {% set rq_ac_in = theme.settings.get('rq_accent_custom', '')|trim %}
+    {% set rq_ac_rest = rq_ac_in|slice(1)|lower|replace({'0':'','1':'','2':'','3':'','4':'','5':'','6':'','7':'','8':'','9':'','a':'','b':'','c':'','d':'','e':'','f':''}) %}
+    {% set rq_accent_hex = (rq_ac_in|slice(0, 1) == '#' and (rq_ac_in|length == 4 or rq_ac_in|length == 7) and rq_ac_rest == '') ? rq_ac_in : '' %}
+
+    {# خط العناوين — الافتراضي «خط المتجر» وهو خط النموذج حرفياً. عند اختياره
+       لا نطلب أي ملف خطوط إطلاقاً فيبقى رأس الصفحة مطابقاً بايتاً ببايت. #}
+    {% set rq_font_key = theme.settings.get('rq_heading_font', 'store') %}
+    {% set rq_fonts = {
+        'cairo':   { 'stack': "'Cairo'",      'google': 'Cairo:wght@400;600;700;900' },
+        'tajawal': { 'stack': "'Tajawal'",    'google': 'Tajawal:wght@400;500;700;800' },
+        'almarai': { 'stack': "'Almarai'",    'google': 'Almarai:wght@400;700;800' },
+        'readex':  { 'stack': "'Readex Pro'", 'google': 'Readex+Pro:wght@300;400;500;600;700' },
+        'store':   { 'stack': '',             'google': '' }
+    } %}
+    {% set rq_font = rq_font_key in ['cairo', 'tajawal', 'almarai', 'readex', 'store'] ? rq_fonts[rq_font_key] : null %}
+    {% set rq_font_google = rq_font ? rq_font.google : '' %}
+    {% set rq_font_stack = (rq_font and rq_font.stack) ? rq_font.stack ~ ", var(--font-main), system-ui, sans-serif" : '' %}
+
+    {% if rq_font_google %}
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family={{ rq_font_google }}&display=swap" rel="stylesheet">
+    {% endif %}
+
     <link rel="stylesheet" href="{{ 'app.css' | asset }}">
     <link rel="stylesheet" href="{{ theme.font.path|cdn }}"/>
     <link rel="stylesheet" href="{{ 'fonts/sallaicons.css'|cdn }}"/>
@@ -95,11 +139,30 @@
     {# tracking services, custom css feature. #}
     {% hook 'head:end' %}
 </head>
+{# خصائص data ومتغيّرات CSS مبنية من الإعدادات المقروءة أعلاه في <head>.
+   كل قيمة هنا افتراضها هو حال النموذج، وطبقة «خيارات التاجر» في rafeeq.scss
+   لا تكتب أي قاعدة للقيمة الافتراضية أصلاً. #}
 <body id="app" class="theme-raed overflow-x-hidden {% hook 'body:classes' %}
   {{ theme.settings.get('footer_is_dark') ? ' footer-is-dark' : ' footer-is-light' }}
   {{ theme.settings.get('topnav_is_dark') ? ' topnav-is-dark' : '' }}
   {{ theme.settings.get('sticky_add_to_cart') ? ' is-sticky-product-bar' : '' }}
-  ">
+  "
+  data-rq-accent="{{ theme.settings.get('rq_accent', 'apricot') }}"
+  data-rq-accent-custom="{{ rq_accent_hex ? 'on' : 'off' }}"
+  data-rq-surface="{{ theme.settings.get('rq_surface', 'sand') }}"
+  data-rq-type="{{ theme.settings.get('rq_type_scale', 'medium') }}"
+  data-rq-radius="{{ theme.settings.get('rq_radius', 'organic') }}"
+  data-rq-gap="{{ theme.settings.get('rq_section_gap', 'balanced') }}"
+  data-rq-card-style="{{ theme.settings.get('rq_card_style', 'elevated') }}"
+  data-rq-img-ratio="{{ theme.settings.get('rq_card_img_ratio', 'natural') }}"
+  data-rq-card-badge="{{ theme.settings.get('rq_card_badge', true) ? 'on' : 'off' }}"
+  data-rq-marq-btn="{{ theme.settings.get('rq_marquee_toggle', true) ? 'on' : 'off' }}"
+  data-rq-reveal="{{ theme.settings.get('rq_reveal', true) ? 'on' : 'off' }}"
+  data-rq-shine="{{ theme.settings.get('rq_shine', true) ? 'on' : 'off' }}"
+  data-rq-hover="{{ theme.settings.get('rq_hover_lift', true) ? 'on' : 'off' }}"
+  data-rq-paws="{{ theme.settings.get('rq_paw_motion', true) ? 'on' : 'off' }}"
+  data-rq-spot="{{ theme.settings.get('rq_spotlight', true) ? 'on' : 'off' }}"
+  style="--rq-mq-k: {{ rq_mq_k }}; --rq-rv-dur: {{ rq_rv_dur }}; --rq-rv-range: {{ rq_rv_range }};{% if rq_accent_hex %} --rq-action: {{ rq_accent_hex }};{% endif %}{% if rq_font_stack %} --rq-font-head: {{ rq_font_stack }};{% endif %}">
 <noscript>
     To get full functionality of this site you need to enable JavaScript. Here is how
     <a href="https://www.enable-javascript.com/" rel="noreferrer"

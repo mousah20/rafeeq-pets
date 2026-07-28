@@ -269,6 +269,1474 @@
             "required": false,
             "value": false,
             "selected": false
+        },
+        {
+            "type": "static",
+            "id": "rq-static-line-1",
+            "format": "line"
+        },
+        {
+            "type": "static",
+            "format": "title",
+            "id": "rq-static-title-1",
+            "value": "<div class='rounded-lg' style='background-color: #3f6f5f; display: flex; justify-content: center; align-items: center;padding: 15px;margin-bottom: 20px !important; flex-direction: column;gap: 6px;'><h6 style='color: #ffffff;font-size: 15px; font-weight: bold;'>خيارات ثيم رفيق — الهوية البصرية</h6><small style='color: #f7f1e7;font-size: 12px;'>Rafeeq Theme — Visual identity</small></div>",
+            "variant": "h6"
+        },
+        {
+            "id": "rq_accent",
+            "type": "items",
+            "format": "dropdown-list",
+            "label": "لون الفعل · Action color",
+            "description": "اللون الوحيد للأزرار والشارات وخطّ التظليل تحت كلمات العنوان · The single accent used for buttons, badges and the heading highlight",
+            "labelHTML": null,
+            "icon": "sicon-color-swatch",
+            "selected": [
+                {
+                    "label": "مشمشي · Apricot",
+                    "value": "apricot",
+                    "key": "e03d38b9-2daf-40d4-a6dc-dab0ae6769a4"
+                }
+            ],
+            "options": [
+                {
+                    "label": "مشمشي · Apricot",
+                    "value": "apricot",
+                    "key": "e03d38b9-2daf-40d4-a6dc-dab0ae6769a4"
+                },
+                {
+                    "label": "طوبي · Terracotta",
+                    "value": "terracotta",
+                    "key": "966c43ff-e527-4a96-bde1-54f5e79a769b"
+                },
+                {
+                    "label": "أخضر مريمي · Sage",
+                    "value": "sage",
+                    "key": "f2dff273-3c6b-490f-8e8c-5fe468fb666b"
+                },
+                {
+                    "label": "عسلي · Honey",
+                    "value": "honey",
+                    "key": "4e4e15fc-dd8c-4b58-9a9c-a57306e7897d"
+                }
+            ],
+            "source": "Manual",
+            "required": true
+        },
+        {
+            "type": "string",
+            "icon": "sicon-paint-board",
+            "label": "لون فعل مخصّص (HEX) · Custom action color (HEX)",
+            "description": "يتجاوز اختيار اللون أعلاه عند تعبئته. الصيغة المقبولة #RRGGBB أو #RGB فقط، وأي مدخل آخر يُتجاهَل ويبقى اللون المختار · Overrides the dropdown above; #RRGGBB or #RGB only, anything else is ignored",
+            "id": "rq_accent_custom",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "#e9793a",
+            "minLength": 0,
+            "maxLength": 7
+        },
+        {
+            "id": "rq_surface",
+            "type": "items",
+            "format": "dropdown-list",
+            "label": "سطح الأقسام · Sections surface",
+            "description": "خلفية الصفحة والبطاقات. «تلقائي» يتبع تفضيل نظام الزائر · Page and card background; “Auto” follows the visitor’s system preference",
+            "labelHTML": null,
+            "icon": "sicon-paint-board",
+            "selected": [
+                {
+                    "label": "رملي · Sand",
+                    "value": "sand",
+                    "key": "0b886907-5cf0-4767-ab66-428922df46be"
+                }
+            ],
+            "options": [
+                {
+                    "label": "رملي · Sand",
+                    "value": "sand",
+                    "key": "0b886907-5cf0-4767-ab66-428922df46be"
+                },
+                {
+                    "label": "دافئ · Warm",
+                    "value": "warm",
+                    "key": "844fa30b-3136-45ff-b9d5-7c334fadfc21"
+                },
+                {
+                    "label": "ليلي · Night",
+                    "value": "night",
+                    "key": "5b4fe061-dc00-46de-9094-edb5773824a2"
+                },
+                {
+                    "label": "تلقائي · Auto",
+                    "value": "auto",
+                    "key": "f51182a9-1bd1-4ccf-ab13-da4e21cec350"
+                }
+            ],
+            "source": "Manual",
+            "required": true
+        },
+        {
+            "id": "rq_type_scale",
+            "type": "items",
+            "format": "dropdown-list",
+            "label": "حجم التايبوغرافي · Typography size",
+            "description": "مقاسات عنوان الهيرو وعناوين الأقسام وصندوق العرض وملف رفيقك · Scales the hero, section, offer and profile headings",
+            "labelHTML": null,
+            "icon": "sicon-format-text-alt",
+            "selected": [
+                {
+                    "label": "متوسط · Medium",
+                    "value": "medium",
+                    "key": "2ee81b1a-4986-4353-a91a-9fcd818ebb7e"
+                }
+            ],
+            "options": [
+                {
+                    "label": "هادئ · Calm",
+                    "value": "calm",
+                    "key": "6f1268cf-f6ce-4257-b132-5568b853251e"
+                },
+                {
+                    "label": "متوسط · Medium",
+                    "value": "medium",
+                    "key": "2ee81b1a-4986-4353-a91a-9fcd818ebb7e"
+                },
+                {
+                    "label": "ضخم · Bold",
+                    "value": "bold",
+                    "key": "7b85835e-4a85-4f02-a7eb-bd1a70bb3376"
+                }
+            ],
+            "source": "Manual",
+            "required": true
+        },
+        {
+            "id": "rq_heading_font",
+            "type": "items",
+            "format": "dropdown-list",
+            "label": "خط العناوين · Headings font",
+            "description": "الافتراضي خط المتجر كما في النموذج. اختيار خط آخر يضيف عائلته إلى العناوين فقط · Default is the store font as in the reference design",
+            "labelHTML": null,
+            "icon": "sicon-format-text-alt",
+            "selected": [
+                {
+                    "label": "خط المتجر · Store font",
+                    "value": "store",
+                    "key": "d5c75362-d41b-4e18-a7b0-d5fb054681bc"
+                }
+            ],
+            "options": [
+                {
+                    "label": "خط المتجر · Store font",
+                    "value": "store",
+                    "key": "d5c75362-d41b-4e18-a7b0-d5fb054681bc"
+                },
+                {
+                    "label": "Cairo",
+                    "value": "cairo",
+                    "key": "e5367ab6-62d6-4c20-bcb3-851228854b7c"
+                },
+                {
+                    "label": "Tajawal",
+                    "value": "tajawal",
+                    "key": "0f46dea9-b1db-44ec-b2dc-811032c29ec7"
+                },
+                {
+                    "label": "Almarai",
+                    "value": "almarai",
+                    "key": "632c3998-2ba8-4a6d-b822-6792896c6283"
+                },
+                {
+                    "label": "Readex Pro",
+                    "value": "readex",
+                    "key": "a1e3d9c0-e3b5-462f-bd4a-23446c999cce"
+                }
+            ],
+            "source": "Manual",
+            "required": true
+        },
+        {
+            "id": "rq_radius",
+            "type": "items",
+            "format": "dropdown-list",
+            "label": "أسلوب حواف البطاقات · Card corner style",
+            "description": "الافتراضي «عضوي» — زاوية واحدة مكسورة في كل بطاقة، وهو توقيع الثيم · Default “Organic” keeps the theme’s single-broken-corner signature",
+            "labelHTML": null,
+            "icon": "sicon-crop",
+            "selected": [
+                {
+                    "label": "عضوي · Organic",
+                    "value": "organic",
+                    "key": "8d430614-a6d3-478f-b1b5-4b3309b48ac8"
+                }
+            ],
+            "options": [
+                {
+                    "label": "حاد · Sharp",
+                    "value": "sharp",
+                    "key": "dc3fbce6-4b20-4a3d-9775-f5e9280b3b31"
+                },
+                {
+                    "label": "متوسط · Soft",
+                    "value": "soft",
+                    "key": "67b46dd8-a93f-423e-b8e4-dbf17911dddc"
+                },
+                {
+                    "label": "عضوي · Organic",
+                    "value": "organic",
+                    "key": "8d430614-a6d3-478f-b1b5-4b3309b48ac8"
+                }
+            ],
+            "source": "Manual",
+            "required": true
+        },
+        {
+            "id": "rq_section_gap",
+            "type": "items",
+            "format": "dropdown-list",
+            "label": "إيقاع المسافات بين الأقسام · Spacing between sections",
+            "description": null,
+            "labelHTML": null,
+            "icon": "sicon-arrow-up-down",
+            "selected": [
+                {
+                    "label": "متوازن · Balanced",
+                    "value": "balanced",
+                    "key": "3cb44117-8ff0-490e-b11b-0839006b0e1f"
+                }
+            ],
+            "options": [
+                {
+                    "label": "مضغوط · Tight",
+                    "value": "tight",
+                    "key": "c2062c9a-11e2-4ade-81d8-3e65e24ee947"
+                },
+                {
+                    "label": "متوازن · Balanced",
+                    "value": "balanced",
+                    "key": "3cb44117-8ff0-490e-b11b-0839006b0e1f"
+                },
+                {
+                    "label": "فسيح · Airy",
+                    "value": "airy",
+                    "key": "a76c729e-446d-4fc2-9889-2afd7d775a49"
+                }
+            ],
+            "source": "Manual",
+            "required": true
+        },
+        {
+            "type": "static",
+            "id": "rq-static-line-2",
+            "format": "line"
+        },
+        {
+            "type": "static",
+            "format": "title",
+            "id": "rq-static-title-2",
+            "value": "<div class='rounded-lg' style='background-color: #3f6f5f; display: flex; justify-content: center; align-items: center;padding: 15px;margin-bottom: 20px !important; flex-direction: column;gap: 6px;'><h6 style='color: #ffffff;font-size: 15px; font-weight: bold;'>الهيرو · الواجهة الأولى</h6><small style='color: #f7f1e7;font-size: 12px;'>Hero section</small></div>",
+            "variant": "h6"
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "نص الشارة العلوية في الهيرو · Hero top badge text",
+            "description": "يتقدّم على شعار المتجر النصّي (slogan) عند تعبئته، وبفراغه يظهر الشعار ثم نص النموذج · Overrides the Salla store slogan when filled",
+            "id": "rq_hero_badge_text",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "تصفَّح حسب النوع والمرحلة والوزن",
+            "minLength": 0,
+            "maxLength": 160
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "السطر التمهيدي فوق عنوان الهيرو · Hero lead line",
+            "description": null,
+            "id": "rq_hero_lead_text",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "لأن رفقتهم لا تُقاس",
+            "minLength": 0,
+            "maxLength": 160
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "عنوان الهيرو · Hero title",
+            "description": "يُستخدم حين لا يكون لسلايد التاجر عنوان خاص. آخر كلمتين تُظلَّلان بلون الفعل تلقائياً · Used when the slide has no title; the last two words are auto-highlighted",
+            "id": "rq_hero_title",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "نعتني بمن يعتني بك",
+            "minLength": 0,
+            "maxLength": 160
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "وصف الهيرو · Hero description",
+            "description": "يُستخدم حين لا يكون لسلايد التاجر وصف خاص · Used when the slide has no description",
+            "id": "rq_hero_lede",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "طعام وأسرّة وألعاب ومستلزمات عناية يومية…",
+            "minLength": 0,
+            "maxLength": 400
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "نص الزر الأول في الهيرو · Hero primary button text",
+            "description": null,
+            "id": "rq_hero_cta_text",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "ابدأ ملف رفيقك",
+            "minLength": 0,
+            "maxLength": 60
+        },
+        {
+            "type": "string",
+            "icon": "sicon-link",
+            "label": "رابط الزر الأول في الهيرو · Hero primary button URL",
+            "description": "الافتراضي ينزل إلى بلوك «ملف رفيقك» في نفس الصفحة · Defaults to the on-page “Companion profile” block",
+            "id": "rq_hero_cta_url",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "#rq-profile",
+            "minLength": 0,
+            "maxLength": 255
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "نص الزر الثاني في الهيرو · Hero secondary button text",
+            "description": null,
+            "id": "rq_hero_cta2_text",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "تصفَّح المتجر",
+            "minLength": 0,
+            "maxLength": 60
+        },
+        {
+            "type": "string",
+            "icon": "sicon-link",
+            "label": "رابط الزر الثاني في الهيرو · Hero secondary button URL",
+            "description": "الافتراضي الصفحة الرئيسية · Defaults to the store home page",
+            "id": "rq_hero_cta2_url",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "https://…",
+            "minLength": 0,
+            "maxLength": 255
+        },
+        {
+            "type": "boolean",
+            "icon": "sicon-image",
+            "label": "الطبقة الزخرفية في الهيرو · Hero decorative layer",
+            "description": "البقعتان العضويتان وآثار المخالب خلف نص الهيرو. الإطفاء لا يمسّ تعتيم الصورة الذي يحفظ قراءة العنوان · The organic blobs and paw prints; turning it off never touches the readability overlay",
+            "id": "rq_hero_decor",
+            "format": "switch",
+            "required": false,
+            "value": true,
+            "selected": true
+        },
+        {
+            "type": "static",
+            "id": "rq-static-line-3",
+            "format": "line"
+        },
+        {
+            "type": "static",
+            "format": "title",
+            "id": "rq-static-title-3",
+            "value": "<div class='rounded-lg' style='background-color: #3f6f5f; display: flex; justify-content: center; align-items: center;padding: 15px;margin-bottom: 20px !important; flex-direction: column;gap: 6px;'><h6 style='color: #ffffff;font-size: 15px; font-weight: bold;'>الشريط المتحرك ووعود المتجر</h6><small style='color: #f7f1e7;font-size: 12px;'>Marquee & store promises</small></div>",
+            "variant": "h6"
+        },
+        {
+            "type": "boolean",
+            "icon": "sicon-flash",
+            "label": "تشغيل شريط الوعود أسفل الهيرو · Enable the promises ribbon",
+            "description": "عند الإيقاف يختفي الشريط المائل بالكامل، ويبقى جدار الماركات كما هو · When off, only the tilted promises ribbon is hidden",
+            "id": "rq_marquee_enabled",
+            "format": "switch",
+            "required": false,
+            "value": true,
+            "selected": true
+        },
+        {
+            "id": "rq_marquee_speed",
+            "type": "items",
+            "format": "dropdown-list",
+            "label": "سرعة الأشرطة المتحركة · Marquee speed",
+            "description": "تسري على شريط الوعود وجدار الماركات معاً بنفس النسبة · Applies to both the promises ribbon and the brands wall",
+            "labelHTML": null,
+            "icon": "sicon-clock",
+            "selected": [
+                {
+                    "label": "متوسط · Medium",
+                    "value": "medium",
+                    "key": "8d5ef7ce-6ff0-4257-be5a-20f14dfe2187"
+                }
+            ],
+            "options": [
+                {
+                    "label": "بطيء · Slow",
+                    "value": "slow",
+                    "key": "bc0412b9-70a1-417f-acbf-43d349b2e4cb"
+                },
+                {
+                    "label": "متوسط · Medium",
+                    "value": "medium",
+                    "key": "8d5ef7ce-6ff0-4257-be5a-20f14dfe2187"
+                },
+                {
+                    "label": "سريع · Fast",
+                    "value": "fast",
+                    "key": "e595e3f1-6c3c-447f-97c9-d4868180ef4f"
+                }
+            ],
+            "source": "Manual",
+            "required": true
+        },
+        {
+            "type": "boolean",
+            "icon": "sicon-eye",
+            "label": "إظهار زر إيقاف الشريط · Show the marquee pause button",
+            "description": "⚠️ إتاحة: معيار WCAG 2.2.2 (مستوى A) يوجب وسيلة إيقاف لأي حركة تلقائية تتجاوز خمس ثوانٍ. إخفاء الزر قد يخالف المعيار — الشريط يظل يتوقف عند مرور المؤشر وعند التركيز، ويتوقف كلياً لمن فعّل «تقليل الحركة» · WCAG 2.2.2 (Level A) requires a pause mechanism; hiding this button may break compliance",
+            "id": "rq_marquee_toggle",
+            "format": "switch",
+            "required": false,
+            "value": true,
+            "selected": true
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "الوعد 1 في الشريط · Ribbon promise 1",
+            "description": "الوعود الخمسة التي تجري في الشريط المائل أسفل الهيرو. الفراغ يعيد نص النموذج. لإسقاط هذا العنصر من العرض اكتب شرطة واحدة «-» فقط · Empty restores the reference text; type a single hyphen “-” to drop this item",
+            "id": "rq_ribbon_1",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "اختيار حسب الوزن والمرحلة العمرية",
+            "minLength": 0,
+            "maxLength": 90
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "الوعد 2 في الشريط · Ribbon promise 2",
+            "description": null,
+            "id": "rq_ribbon_2",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "تغليف محكم يحفظ الطعام طازجاً",
+            "minLength": 0,
+            "maxLength": 90
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "الوعد 3 في الشريط · Ribbon promise 3",
+            "description": null,
+            "id": "rq_ribbon_3",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "دليل عناية عربي مع كل طلب",
+            "minLength": 0,
+            "maxLength": 90
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "الوعد 4 في الشريط · Ribbon promise 4",
+            "description": null,
+            "id": "rq_ribbon_4",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "إرجاع مريح خلال المدة المتاحة",
+            "minLength": 0,
+            "maxLength": 90
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "الوعد 5 في الشريط · Ribbon promise 5",
+            "description": null,
+            "id": "rq_ribbon_5",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "قطط · كلاب · طيور · أرانب وقوارض",
+            "minLength": 0,
+            "maxLength": 90
+        },
+        {
+            "type": "static",
+            "id": "rq-static-line-4",
+            "format": "line"
+        },
+        {
+            "type": "static",
+            "format": "title",
+            "id": "rq-static-title-4",
+            "value": "<div class='rounded-lg' style='background-color: #3f6f5f; display: flex; justify-content: center; align-items: center;padding: 15px;margin-bottom: 20px !important; flex-direction: column;gap: 6px;'><h6 style='color: #ffffff;font-size: 15px; font-weight: bold;'>عناوين الأقسام وكيكراتها</h6><small style='color: #f7f1e7;font-size: 12px;'>Section kickers & titles</small></div>",
+            "variant": "h6"
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "كيكر قسم الماركات · Brands kicker",
+            "description": null,
+            "id": "rq_brands_kicker",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "ماركات على الرفّ",
+            "minLength": 0,
+            "maxLength": 90
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "عنوان قسم الماركات · Brands title",
+            "description": "يُستخدم حين لا يكون لبلوك الماركات عنوان خاص في إعدادات البلوك · Used when the brands block has no title of its own",
+            "id": "rq_brands_title",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "ما نختاره لرفاقكم",
+            "minLength": 0,
+            "maxLength": 120
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "كيكر قسم المزايا · Features kicker",
+            "description": null,
+            "id": "rq_features_kicker",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "لماذا رفيق",
+            "minLength": 0,
+            "maxLength": 90
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "عنوان قسم المزايا · Features title",
+            "description": null,
+            "id": "rq_features_title",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "خدمة تليق برفيقك",
+            "minLength": 0,
+            "maxLength": 120
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "كيكر قسم المختارات · Featured kicker",
+            "description": null,
+            "id": "rq_featured_kicker",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "مختارات الأسبوع",
+            "minLength": 0,
+            "maxLength": 90
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "عنوان قسم المختارات · Featured title",
+            "description": "يُستخدم حين لا يكون لبلوك المختارات عنوان خاص في إعدادات البلوك · Used when the featured block has no title of its own",
+            "id": "rq_featured_title",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "ما يعود إليه الرفاق دائماً",
+            "minLength": 0,
+            "maxLength": 120
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "كيكر قسم أحدث المنتجات · Latest products kicker",
+            "description": null,
+            "id": "rq_latest_kicker",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "وصل حديثاً",
+            "minLength": 0,
+            "maxLength": 90
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "عنوان قسم أحدث المنتجات · Latest products title",
+            "description": null,
+            "id": "rq_latest_title",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "أحدث المنتجات",
+            "minLength": 0,
+            "maxLength": 120
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "كيكر قسم التقييمات · Reviews kicker",
+            "description": null,
+            "id": "rq_reviews_kicker",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "من أصحاب الرفاق",
+            "minLength": 0,
+            "maxLength": 90
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "عنوان قسم التقييمات · Reviews title",
+            "description": null,
+            "id": "rq_reviews_title",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "حكايات وصلتنا",
+            "minLength": 0,
+            "maxLength": 120
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "وصف قسم المختارات · Featured description",
+            "description": null,
+            "id": "rq_featured_desc",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "قطع بسيطة تُحدث فرقاً في اليوم…",
+            "minLength": 0,
+            "maxLength": 300
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "وصف قسم أحدث المنتجات · Latest products description",
+            "description": null,
+            "id": "rq_latest_desc",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "أحدث ما نزل على رفوف المتجر.",
+            "minLength": 0,
+            "maxLength": 300
+        },
+        {
+            "type": "static",
+            "id": "rq-static-line-5",
+            "format": "line"
+        },
+        {
+            "type": "static",
+            "format": "title",
+            "id": "rq-static-title-5",
+            "value": "<div class='rounded-lg' style='background-color: #3f6f5f; display: flex; justify-content: center; align-items: center;padding: 15px;margin-bottom: 20px !important; flex-direction: column;gap: 6px;'><h6 style='color: #ffffff;font-size: 15px; font-weight: bold;'>صندوق العرض والعدّاد</h6><small style='color: #f7f1e7;font-size: 12px;'>Offer box & countdown</small></div>",
+            "variant": "h6"
+        },
+        {
+            "type": "boolean",
+            "icon": "sicon-bullhorn",
+            "label": "تفعيل صندوق العرض · Enable the offer box",
+            "description": "عند الإيقاف يختفي عنصر «البنر الثابت» من الصفحة الرئيسية · When off, the fixed banner block is hidden",
+            "id": "rq_offer_enabled",
+            "format": "switch",
+            "required": false,
+            "value": true,
+            "selected": true
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "كيكر صندوق العرض · Offer kicker",
+            "description": null,
+            "id": "rq_offer_kicker",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "عرض على الرفّ",
+            "minLength": 0,
+            "maxLength": 90
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "عنوان العرض · Offer title",
+            "description": "يُستخدم حين لا يكون للصورة نص بديل (alt) في إعدادات البلوك · Used when the banner image has no alt text",
+            "id": "rq_offer_title",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "مستلزمات مختارة لكل الأوزان",
+            "minLength": 0,
+            "maxLength": 120
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "السطر المميّز من عنوان العرض · Offer title highlight",
+            "description": null,
+            "id": "rq_offer_highlight",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "بمقاسات مضبوطة",
+            "minLength": 0,
+            "maxLength": 90
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "وصف العرض · Offer description",
+            "description": null,
+            "id": "rq_offer_desc",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "اضغط لتصفّح تفاصيل العرض…",
+            "minLength": 0,
+            "maxLength": 300
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "نص زر العرض · Offer button text",
+            "description": null,
+            "id": "rq_offer_cta",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "تصفَّح العرض",
+            "minLength": 0,
+            "maxLength": 60
+        },
+        {
+            "type": "string",
+            "icon": "sicon-link",
+            "label": "رابط زر العرض · Offer button URL",
+            "description": "يتجاوز رابط البلوك عند تعبئته · Overrides the block URL when filled",
+            "id": "rq_offer_url",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "https://…",
+            "minLength": 0,
+            "maxLength": 255
+        },
+        {
+            "type": "string",
+            "icon": "sicon-calendar-date",
+            "label": "تاريخ ووقت انتهاء العرض · Offer end date & time",
+            "description": "بصيغة YYYY-MM-DD HH:mm — عند تعبئته يعدّ العدّاد تنازلياً حتى هذا الوقت. وإن تُرك فارغاً يبقى كما هو: الوقت المتبقي من اليوم · Format YYYY-MM-DD HH:mm; empty keeps the “time left today” behaviour",
+            "id": "rq_offer_end",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "2026-12-31 23:59",
+            "minLength": 0,
+            "maxLength": 16
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "سطر ما فوق العدّاد · Countdown caption",
+            "description": "غيّره حين تضبط تاريخ انتهاء حقيقياً أعلاه · Change it when you set a real end date above",
+            "id": "rq_offer_timer_note",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "الوقت المتبقي من اليوم",
+            "minLength": 0,
+            "maxLength": 90
+        },
+        {
+            "type": "static",
+            "id": "rq-static-line-6",
+            "format": "line"
+        },
+        {
+            "type": "static",
+            "format": "title",
+            "id": "rq-static-title-6",
+            "value": "<div class='rounded-lg' style='background-color: #3f6f5f; display: flex; justify-content: center; align-items: center;padding: 15px;margin-bottom: 20px !important; flex-direction: column;gap: 6px;'><h6 style='color: #ffffff;font-size: 15px; font-weight: bold;'>الحركة والتفاعل</h6><small style='color: #f7f1e7;font-size: 12px;'>Motion & interaction</small></div>",
+            "variant": "h6"
+        },
+        {
+            "type": "boolean",
+            "icon": "sicon-arrow-up",
+            "label": "ظهور العناصر عند التمرير · Scroll reveal",
+            "description": "تفضيل «تقليل الحركة» في نظام الزائر يوقف هذا الأثر دائماً بغضّ النظر عن هذا المفتاح · The visitor’s reduced-motion preference always wins",
+            "id": "rq_reveal",
+            "format": "switch",
+            "required": false,
+            "value": true,
+            "selected": true
+        },
+        {
+            "id": "rq_reveal_speed",
+            "type": "items",
+            "format": "dropdown-list",
+            "label": "سرعة الظهور عند التمرير · Scroll reveal speed",
+            "description": null,
+            "labelHTML": null,
+            "icon": "sicon-clock",
+            "selected": [
+                {
+                    "label": "متوسط · Normal",
+                    "value": "normal",
+                    "key": "da8706c8-e576-4ccd-a917-279ef8ec1f7d"
+                }
+            ],
+            "options": [
+                {
+                    "label": "سريع · Fast",
+                    "value": "fast",
+                    "key": "eeb07b47-5def-4864-889f-45f5492aa5a9"
+                },
+                {
+                    "label": "متوسط · Normal",
+                    "value": "normal",
+                    "key": "da8706c8-e576-4ccd-a917-279ef8ec1f7d"
+                },
+                {
+                    "label": "هادئ · Slow",
+                    "value": "slow",
+                    "key": "faea5696-7900-4e8f-9619-33577ea7a692"
+                }
+            ],
+            "source": "Manual",
+            "required": true
+        },
+        {
+            "type": "boolean",
+            "icon": "sicon-flash",
+            "label": "بريق الصور والبطاقات عند المرور · Image shine on hover",
+            "description": null,
+            "id": "rq_shine",
+            "format": "switch",
+            "required": false,
+            "value": true,
+            "selected": true
+        },
+        {
+            "type": "boolean",
+            "icon": "sicon-arrow-up",
+            "label": "ارتفاع البطاقات عند مرور المؤشّر · Card lift on hover",
+            "description": null,
+            "id": "rq_hover_lift",
+            "format": "switch",
+            "required": false,
+            "value": true,
+            "selected": true
+        },
+        {
+            "type": "boolean",
+            "icon": "sicon-flash",
+            "label": "نبض آثار المخالب ونقطة الشارة · Paw prints & badge pulse",
+            "description": "مفتاح مستقل عن الطبقة الزخرفية: هذا يوقف الحركة ويُبقي المخالب ظاهرة ساكنة · Independent from the hero decor switch: this stops the motion and keeps the paws visible",
+            "id": "rq_paw_motion",
+            "format": "switch",
+            "required": false,
+            "value": true,
+            "selected": true
+        },
+        {
+            "type": "boolean",
+            "icon": "sicon-flash",
+            "label": "الكشّاف الذي يتبع المؤشّر · Cursor-following spotlight",
+            "description": "الوهج الناعم داخل بلوك «ملف رفيقك» وصندوق العرض. يعمل على أجهزة المؤشّر الدقيق فقط · The soft glow inside the profile block and the offer box; fine-pointer devices only",
+            "id": "rq_spotlight",
+            "format": "switch",
+            "required": false,
+            "value": true,
+            "selected": true
+        },
+        {
+            "type": "static",
+            "id": "rq-static-line-7",
+            "format": "line"
+        },
+        {
+            "type": "static",
+            "format": "title",
+            "id": "rq-static-title-7",
+            "value": "<div class='rounded-lg' style='background-color: #3f6f5f; display: flex; justify-content: center; align-items: center;padding: 15px;margin-bottom: 20px !important; flex-direction: column;gap: 6px;'><h6 style='color: #ffffff;font-size: 15px; font-weight: bold;'>بطاقة المنتج</h6><small style='color: #f7f1e7;font-size: 12px;'>Product card</small></div>",
+            "variant": "h6"
+        },
+        {
+            "type": "boolean",
+            "icon": "sicon-discount",
+            "label": "إظهار شارة الخصم على بطاقة المنتج · Show the discount badge",
+            "description": null,
+            "id": "rq_card_badge",
+            "format": "switch",
+            "required": false,
+            "value": true,
+            "selected": true
+        },
+        {
+            "id": "rq_card_style",
+            "type": "items",
+            "format": "dropdown-list",
+            "label": "أسلوب بطاقة المنتج · Product card style",
+            "description": null,
+            "labelHTML": null,
+            "icon": "sicon-card",
+            "selected": [
+                {
+                    "label": "بارزة · Elevated",
+                    "value": "elevated",
+                    "key": "c010880e-67c9-40bb-ad42-d0215c428945"
+                }
+            ],
+            "options": [
+                {
+                    "label": "بارزة · Elevated",
+                    "value": "elevated",
+                    "key": "c010880e-67c9-40bb-ad42-d0215c428945"
+                },
+                {
+                    "label": "محدّدة · Outline",
+                    "value": "outline",
+                    "key": "43af3544-e002-4831-b449-6a13d1225c4c"
+                },
+                {
+                    "label": "مسطّحة · Flat",
+                    "value": "flat",
+                    "key": "d73d7925-0702-40f0-9a44-2e9c1044675b"
+                }
+            ],
+            "source": "Manual",
+            "required": true
+        },
+        {
+            "id": "rq_card_img_ratio",
+            "type": "items",
+            "format": "dropdown-list",
+            "label": "نسبة صورة المنتج · Product image ratio",
+            "description": "النسبتان غير الطبيعيتين توحّدان ارتفاع الشبكة وتمنعان تراقص التخطيط · The non-natural ratios keep the grid rows even",
+            "labelHTML": null,
+            "icon": "sicon-crop",
+            "selected": [
+                {
+                    "label": "طبيعية · Natural",
+                    "value": "natural",
+                    "key": "0a945525-f297-490b-b823-b1e9d632da56"
+                }
+            ],
+            "options": [
+                {
+                    "label": "طبيعية · Natural",
+                    "value": "natural",
+                    "key": "0a945525-f297-490b-b823-b1e9d632da56"
+                },
+                {
+                    "label": "مربّعة · Square",
+                    "value": "square",
+                    "key": "04c4758c-c4e8-48aa-b572-c2e1397f2e4f"
+                },
+                {
+                    "label": "طولية · Portrait",
+                    "value": "portrait",
+                    "key": "302373c6-36fa-4c5e-bc52-f653fab37f39"
+                }
+            ],
+            "source": "Manual",
+            "required": true
+        },
+        {
+            "type": "static",
+            "id": "rq-static-line-8",
+            "format": "line"
+        },
+        {
+            "type": "static",
+            "format": "title",
+            "id": "rq-static-title-8",
+            "value": "<div class='rounded-lg' style='background-color: #3f6f5f; display: flex; justify-content: center; align-items: center;padding: 15px;margin-bottom: 20px !important; flex-direction: column;gap: 6px;'><h6 style='color: #ffffff;font-size: 15px; font-weight: bold;'>الفوتر</h6><small style='color: #f7f1e7;font-size: 12px;'>Footer</small></div>",
+            "variant": "h6"
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "جملة تعريف المتجر في الفوتر · Footer store tagline",
+            "description": "يتقدّم على شعار المتجر النصّي (slogan) عند تعبئته · Overrides the Salla store slogan when filled",
+            "id": "rq_footer_tagline",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "مستلزمات الرفاق الأليفة",
+            "minLength": 0,
+            "maxLength": 90
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "نبذة المتجر في الفوتر · Footer about text",
+            "description": "يتقدّم على وصف المتجر في إعدادات سلة عند تعبئته · Overrides the Salla store description when filled",
+            "id": "rq_footer_about",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "متجر لمستلزمات القطط والكلاب والطيور والقوارض…",
+            "minLength": 0,
+            "maxLength": 400
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "تنويه العناية في أسفل الفوتر · Footer care disclaimer",
+            "description": "⚠️ هذا التنويه ظاهر دائماً بلا مفتاح إطفاء. لك أن تعيد صياغته، ولا تحذف منه معنى أنّ ما يرافق الطلبات إرشادي ولا يغني عن الطبيب البيطري · Always visible with no off switch; you may reword it but must keep the “not a substitute for a vet” meaning",
+            "id": "rq_footer_care_note",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "دليل العناية المرفق مع الطلبات إرشادي فقط ولا يغني عن مراجعة الطبيب البيطري.",
+            "minLength": 0,
+            "maxLength": 300
+        },
+        {
+            "type": "boolean",
+            "icon": "sicon-image",
+            "label": "الهالة الزخرفية أعلى الفوتر · Footer decorative halo",
+            "description": null,
+            "id": "rq_footer_halo",
+            "format": "switch",
+            "required": false,
+            "value": true,
+            "selected": true
+        },
+        {
+            "type": "static",
+            "id": "rq-static-line-9",
+            "format": "line"
+        },
+        {
+            "type": "static",
+            "format": "title",
+            "id": "rq-static-title-9",
+            "value": "<div class='rounded-lg' style='background-color: #3f6f5f; display: flex; justify-content: center; align-items: center;padding: 15px;margin-bottom: 20px !important; flex-direction: column;gap: 6px;'><h6 style='color: #ffffff;font-size: 15px; font-weight: bold;'>بلوك «ملف رفيقك» — توقيع الثيم</h6><small style='color: #f7f1e7;font-size: 12px;'>The “Companion profile” block</small></div>",
+            "variant": "h6"
+        },
+        {
+            "type": "boolean",
+            "icon": "sicon-layout-grid-rearrange",
+            "label": "إظهار بلوك «ملف رفيقك» · Show the companion profile block",
+            "description": "المنتقي التفاعلي (نوع · مرحلة · وزن) داخل قسم المزايا. عند الإيقاف تبقى بطاقات المزايا وحدها · The interactive species/stage/weight picker inside the features section",
+            "id": "rq_profile_enabled",
+            "format": "switch",
+            "required": false,
+            "value": true,
+            "selected": true
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "كيكر بلوك ملف رفيقك · Profile block kicker",
+            "description": null,
+            "id": "rq_profile_kicker",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "ثلاث نقرات فقط",
+            "minLength": 0,
+            "maxLength": 90
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "عنوان بلوك ملف رفيقك · Profile block title",
+            "description": null,
+            "id": "rq_profile_title",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "ملف رفيقك يختار",
+            "minLength": 0,
+            "maxLength": 120
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "الجزء المميّز من العنوان · Profile title highlight",
+            "description": null,
+            "id": "rq_profile_title_em",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "بدلاً عنك",
+            "minLength": 0,
+            "maxLength": 60
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "شرح البلوك · Profile block description",
+            "description": null,
+            "id": "rq_profile_sub",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "اختر النوع والمرحلة والوزن…",
+            "minLength": 0,
+            "maxLength": 400
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "تنويه المنتقي · Picker disclaimer",
+            "description": "⚠️ هذا التنويه ظاهر دائماً بلا مفتاح إطفاء. التوصيات هنا تسوّقية تعتمد المقاس والوزن فقط. لك أن تعيد صياغته، ولا تحذف منه معنى أنّها ليست بديلاً عن رأي الطبيب البيطري · Always visible with no off switch; recommendations are size/weight based only and must keep the “not a substitute for a vet” meaning",
+            "id": "rq_profile_note",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "هذه توصيات تسوّق تعتمد على المقاس والوزن فقط — وليست بديلاً عن رأي الطبيب البيطري في أي أمر صحي.",
+            "minLength": 0,
+            "maxLength": 300
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "عنوان مجموعة النوع · “Species” group label",
+            "description": null,
+            "id": "rq_profile_group_species",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "النوع",
+            "minLength": 0,
+            "maxLength": 60
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "عنوان مجموعة المرحلة · “Stage” group label",
+            "description": null,
+            "id": "rq_profile_group_stage",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "المرحلة العمرية",
+            "minLength": 0,
+            "maxLength": 60
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "عنوان مجموعة الوزن · “Weight” group label",
+            "description": null,
+            "id": "rq_profile_group_weight",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "الوزن",
+            "minLength": 0,
+            "maxLength": 60
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "تسمية نتيجة المنتقي · Picker result label",
+            "description": null,
+            "id": "rq_profile_result_label",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "الرفّ المقترح",
+            "minLength": 0,
+            "maxLength": 60
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "اسم النوع 1 · Species 1 name",
+            "description": "أنواع الحيوانات التي يتصفّح بها زبونك. الفراغ يعيد نص النموذج. لإسقاط هذا العنصر من العرض اكتب شرطة واحدة «-» فقط · Empty restores the reference text; type a single hyphen “-” to drop this item",
+            "id": "rq_species1_label",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "قطة",
+            "minLength": 0,
+            "maxLength": 40
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "توصية النوع 1 · Species 1 recommendation",
+            "description": "⚠️ توصية تسوّق بالمقاس والوزن فقط — لا تكتب هنا أي ادّعاء علاجي أو صحي · Shopping guidance by size and weight only; no health or treatment claims",
+            "id": "rq_species1_tip",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "رفّ القطط: رمل وأعمدة خدش وألعاب هادئة",
+            "minLength": 0,
+            "maxLength": 180
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "اسم النوع 2 · Species 2 name",
+            "description": null,
+            "id": "rq_species2_label",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "كلب",
+            "minLength": 0,
+            "maxLength": 40
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "توصية النوع 2 · Species 2 recommendation",
+            "description": null,
+            "id": "rq_species2_tip",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "رفّ الكلاب: أطواق وأرسنة وأسرّة عريضة",
+            "minLength": 0,
+            "maxLength": 180
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "اسم النوع 3 · Species 3 name",
+            "description": null,
+            "id": "rq_species3_label",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "طائر",
+            "minLength": 0,
+            "maxLength": 40
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "توصية النوع 3 · Species 3 recommendation",
+            "description": null,
+            "id": "rq_species3_tip",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "رفّ الطيور: بذور ومجاثم خشبية وأدوات تنظيف القفص",
+            "minLength": 0,
+            "maxLength": 180
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "اسم النوع 4 · Species 4 name",
+            "description": null,
+            "id": "rq_species4_label",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "أرنب أو قارض",
+            "minLength": 0,
+            "maxLength": 40
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "توصية النوع 4 · Species 4 recommendation",
+            "description": null,
+            "id": "rq_species4_tip",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "الرفّ الصغير: نشارة آمنة وتبن وبيوت خشبية",
+            "minLength": 0,
+            "maxLength": 180
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "اسم المرحلة 1 · Stage 1 name",
+            "description": "المراحل العمرية في المنتقي. الفراغ يعيد نص النموذج. لإسقاط هذا العنصر من العرض اكتب شرطة واحدة «-» فقط · Empty restores the reference text; type a single hyphen “-” to drop this item",
+            "id": "rq_stage1_label",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "صغير السنّ",
+            "minLength": 0,
+            "maxLength": 40
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "توصية المرحلة 1 · Stage 1 recommendation",
+            "description": "⚠️ توصية تسوّق بالمقاس والوزن فقط — بلا ادّعاءات صحية · Size/weight shopping guidance only",
+            "id": "rq_stage1_tip",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "حصص أصغر وأكثر تكراراً، وطوق قابل للتوسيع مع النمو",
+            "minLength": 0,
+            "maxLength": 180
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "اسم المرحلة 2 · Stage 2 name",
+            "description": null,
+            "id": "rq_stage2_label",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "بالغ",
+            "minLength": 0,
+            "maxLength": 40
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "توصية المرحلة 2 · Stage 2 recommendation",
+            "description": null,
+            "id": "rq_stage2_tip",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "كمية ثابتة بالميزان، ولعبة حركة يومية لتفريغ الطاقة",
+            "minLength": 0,
+            "maxLength": 180
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "اسم المرحلة 3 · Stage 3 name",
+            "description": null,
+            "id": "rq_stage3_label",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "كبير السنّ",
+            "minLength": 0,
+            "maxLength": 40
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "توصية المرحلة 3 · Stage 3 recommendation",
+            "description": null,
+            "id": "rq_stage3_tip",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "حشو سميك للسرير، ووعاء مرتفع يريح الرقبة",
+            "minLength": 0,
+            "maxLength": 180
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "اسم شريحة الوزن 1 · Weight band 1 name",
+            "description": "شرائح الوزن في المنتقي — وهي أهمّ ما يضبطه التاجر لأنها تختلف بين متجر وآخر. الفراغ يعيد نص النموذج. لإسقاط هذا العنصر من العرض اكتب شرطة واحدة «-» فقط · Empty restores the reference text; type a single hyphen “-” to drop this item",
+            "id": "rq_weight1_label",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "أقل من 5 كجم",
+            "minLength": 0,
+            "maxLength": 40
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "توصية شريحة الوزن 1 · Weight band 1 recommendation",
+            "description": "⚠️ توصية تسوّق بالمقاس والوزن فقط — بلا ادّعاءات صحية · Size/weight shopping guidance only",
+            "id": "rq_weight1_tip",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "مقاس طوق صغير، وعاء منخفض الحافة، وحبّة طعام صغيرة",
+            "minLength": 0,
+            "maxLength": 180
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "اسم شريحة الوزن 2 · Weight band 2 name",
+            "description": null,
+            "id": "rq_weight2_label",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "من 5 إلى 15 كجم",
+            "minLength": 0,
+            "maxLength": 40
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "توصية شريحة الوزن 2 · Weight band 2 recommendation",
+            "description": null,
+            "id": "rq_weight2_tip",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "مقاس طوق متوسط، سرير بحواف مرتفعة، وحبّة طعام متوسطة",
+            "minLength": 0,
+            "maxLength": 180
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "اسم شريحة الوزن 3 · Weight band 3 name",
+            "description": null,
+            "id": "rq_weight3_label",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "أكثر من 15 كجم",
+            "minLength": 0,
+            "maxLength": 40
+        },
+        {
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "label": "توصية شريحة الوزن 3 · Weight band 3 recommendation",
+            "description": null,
+            "id": "rq_weight3_tip",
+            "value": null,
+            "required": false,
+            "format": "text",
+            "placeholder": "مقاس طوق كبير مع حزام صدر، سرير عريض، وأوعية ثقيلة لا تنزلق",
+            "minLength": 0,
+            "maxLength": 180
         }
     ],
     "components": [

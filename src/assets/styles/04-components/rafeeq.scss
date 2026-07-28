@@ -26,6 +26,10 @@
 :root {
   /* اللون الأول: الحبر البنّي وأسرته الرملية */
   --rq-ink: #2a211b;
+  /* لون النصّ — قيمته الافتراضية هي --rq-ink نفسه حرفياً. فصله ضروري
+     لأن --rq-ink يخدم أيضاً كخلفية داكنة (الفوتر · شريط الوعود · صندوق
+     العرض)، فلا يصحّ قلبه في السطح الليلي. */
+  --rq-ink-text: #2a211b;
   --rq-ink-2: #5e5148;
   --rq-ink-3: #8b7c70;
   --rq-sand: #f7f1e7;
@@ -43,6 +47,31 @@
   --rq-action-deep: #c85e24;
   --rq-action-soft: #fbe4d4;
   --rq-action-tint: #ffc9a5;
+
+  /* اشتقاقات لون الفعل التي كانت مكتوبة rgba صريحة داخل القواعد.
+     القيم هنا **نفسها حرفياً**، ونقلها إلى رموز يجعلها تتبع لون التاجر
+     حين يغيّره، ولا يغيّر شيئاً إطلاقاً ما دام اللون هو لون النموذج. */
+  --rq-action-glow: rgba(233, 121, 58, 0.75);
+  --rq-action-glow-2: rgba(233, 121, 58, 0.8);
+  --rq-action-line: rgba(233, 121, 58, 0.55);
+  --rq-action-sel: rgba(233, 121, 58, 0.24);
+
+  /* مقاسات العناوين — القيم أدناه هي أرقام النموذج حرفياً، ووجودها
+     كرموز هو ما يسمح لإعداد rq_type_scale بتبديلها بلا لمس أي قاعدة. */
+  --rq-h-hero: clamp(2.4rem, 6.2vw, 5.4rem);
+  --rq-h-sec: clamp(1.9rem, 3.4vw, 3.1rem);
+  --rq-h-offer: clamp(1.8rem, 3.2vw, 2.9rem);
+  --rq-h-profile: clamp(1.7rem, 3vw, 2.7rem);
+
+  /* معامل مسافات الأقسام — 1 = أرقام النموذج بلا أي تغيير */
+  --rq-gap-k: 1;
+
+  /* معامل سرعة الأشرطة المتحركة — 1 = 50s للوعود و60s للماركات كما النموذج */
+  --rq-mq-k: 1;
+
+  /* الكشف عند التمرير — 0.6s ونطاق cover 40% هما رقما النموذج حرفياً */
+  --rq-rv-dur: 0.6s;
+  --rq-rv-range: 40%;
 
   /* أنصاف الأقطار — الشكل العضوي غير المتماثل توقيع الهوية */
   --rq-r-lg: 34px;
@@ -97,7 +126,7 @@ html {
 
 body#app {
   background-color: var(--rq-sand);
-  color: var(--rq-ink);
+  color: var(--rq-ink-text);
   font-family: var(--rq-font-body);
   line-height: 1.8;
   letter-spacing: 0; /* لا تباعد في العربي أبداً */
@@ -109,7 +138,7 @@ body#app h2,
 body#app h3,
 body#app h4 {
   font-family: var(--rq-font-head);
-  color: var(--rq-ink);
+  color: var(--rq-ink-text);
   line-height: 1.32;
   letter-spacing: 0;
   font-weight: 800;
@@ -120,8 +149,8 @@ body#app p {
 }
 
 ::selection {
-  background: rgba(233, 121, 58, 0.24);
-  color: var(--rq-ink);
+  background: var(--rq-action-sel);
+  color: var(--rq-ink-text);
 }
 
 /* ════════════════════════════════════════════════════════════════
@@ -229,7 +258,7 @@ body#app p {
       animation: rq-reveal linear both;   /* both إلزامي */
       animation-timeline: view();          /* بعد المختصر لا قبله! */
       /* تدرّج --i: كل عنصر يبدأ ظهوره أعمق قليلاً داخل النطاق */
-      animation-range: entry calc(var(--i, 0) * 2%) cover 40%;
+      animation-range: entry calc(var(--i, 0) * 2%) cover var(--rq-rv-range, 40%);
     }
   }
 }
@@ -241,8 +270,8 @@ body#app p {
     .rq-js .rq-reveal {
       opacity: 0;
       translate: 0 2rem;
-      transition: opacity var(--rq-t-large) var(--rq-ease-sig),
-        translate var(--rq-t-large) var(--rq-ease-sig);
+      transition: opacity var(--rq-rv-dur, 0.6s) var(--rq-ease-sig),
+        translate var(--rq-rv-dur, 0.6s) var(--rq-ease-sig);
       /* التدرّج (موجز §4): 100ms لكل عنصر — transition-delay أأمن من animation-delay */
       transition-delay: calc(var(--i, 0) * 100ms);
     }
@@ -400,6 +429,10 @@ salla-count-down,
   display: flex;
   width: max-content;
   animation: rq-marquee var(--rq-mq-dur) linear infinite;
+  /* المعامل --rq-mq-k افتراضه 1 ⇒ الناتج هو مدّة النموذج حرفياً. مكتوب
+     في خاصية مستقلة بعد المختصر: متصفح لا يهضم calc داخل المختصر يُسقط
+     هذا السطر وحده ويبقى الشريط يدور بمدّته الأصلية. */
+  animation-duration: calc(var(--rq-mq-dur) * var(--rq-mq-k, 1));
   will-change: transform;
 
   > .rq-marquee__group {
@@ -515,7 +548,7 @@ salla-count-down,
   margin-bottom: 44px;
 
   h2 {
-    font-size: clamp(1.9rem, 3.4vw, 3.1rem);
+    font-size: var(--rq-h-sec, clamp(1.9rem, 3.4vw, 3.1rem));
     font-weight: 900;
     line-height: 1.26;
     margin: 0;
@@ -640,7 +673,7 @@ salla-count-down,
   overflow: clip;
   background: var(--rq-action);
   color: #fff;
-  box-shadow: 0 16px 34px -12px rgba(233, 121, 58, 0.75);
+  box-shadow: 0 16px 34px -12px var(--rq-action-glow);
 
   /* لمعة قطرية دائمة — عنصر صغير فقط (موجز §2 النسخة الأرقى) */
   &::before {
@@ -658,7 +691,7 @@ salla-count-down,
   &:hover {
     background: var(--rq-action-deep);
     transform: translateY(-4px);
-    box-shadow: 0 24px 46px -14px rgba(233, 121, 58, 0.8);
+    box-shadow: 0 24px 46px -14px var(--rq-action-glow-2);
   }
 
   > * {
@@ -669,7 +702,7 @@ salla-count-down,
 
 .rq-btn--ghost {
   background: var(--rq-paper);
-  color: var(--rq-ink);
+  color: var(--rq-ink-text);
   box-shadow: var(--rq-shadow-soft);
 
   &:hover {
@@ -812,7 +845,7 @@ salla-count-down,
 
 .rq-hero__title {
   margin-top: 22px;
-  font-size: clamp(2.4rem, 6.2vw, 5.4rem);
+  font-size: var(--rq-h-hero, clamp(2.4rem, 6.2vw, 5.4rem));
   font-weight: 900;
   line-height: 1.16;
   color: #fff;
@@ -841,7 +874,7 @@ salla-count-down,
     box-decoration-break: clone;
     background: linear-gradient(
       to top,
-      rgba(233, 121, 58, 0.55) 24%,
+      var(--rq-action-line) 24%,
       transparent 24%
     );
   }
@@ -923,7 +956,7 @@ salla-count-down,
    ════════════════════════════════════════════════════════════════ */
 .rq-brands {
   background: var(--rq-sand-2);
-  padding-block: 64px 72px;
+  padding-block: calc(64px * var(--rq-gap-k, 1)) calc(72px * var(--rq-gap-k, 1));
 }
 
 .rq-marquee--brands {
@@ -980,7 +1013,7 @@ salla-count-down,
    15) المزايا (perks) — أشكال عضوية غير متماثلة
    ════════════════════════════════════════════════════════════════ */
 .rq-features {
-  padding-block: 72px 24px;
+  padding-block: calc(72px * var(--rq-gap-k, 1)) calc(24px * var(--rq-gap-k, 1));
 }
 
 .rq-features__grid {
@@ -1080,7 +1113,7 @@ salla-count-down,
 }
 
 .rq-profile__title {
-  font-size: clamp(1.7rem, 3vw, 2.7rem);
+  font-size: var(--rq-h-profile, clamp(1.7rem, 3vw, 2.7rem));
   font-weight: 900;
   line-height: 1.28;
   color: #fff;
@@ -1231,7 +1264,7 @@ salla-count-down,
    17) صندوق العرض + العدّاد
    ════════════════════════════════════════════════════════════════ */
 .rq-offer {
-  padding-block: 64px;
+  padding-block: calc(64px * var(--rq-gap-k, 1));
 }
 
 .rq-offer__box {
@@ -1283,7 +1316,7 @@ salla-count-down,
   display: block;
   margin-top: 6px;
   font-family: var(--rq-font-head);
-  font-size: clamp(1.8rem, 3.2vw, 2.9rem);
+  font-size: var(--rq-h-offer, clamp(1.8rem, 3.2vw, 2.9rem));
   font-weight: 900;
   line-height: 1.26;
   color: #fff;
@@ -1389,7 +1422,7 @@ salla-count-down,
    ════════════════════════════════════════════════════════════════ */
 .rq-featured,
 .rq-products {
-  padding-block: 64px 24px;
+  padding-block: calc(64px * var(--rq-gap-k, 1)) calc(24px * var(--rq-gap-k, 1));
 }
 
 .rq-tabs {
@@ -1435,7 +1468,7 @@ custom-salla-product-card {
    19) التقييمات
    ════════════════════════════════════════════════════════════════ */
 .rq-reviews {
-  padding-block: 64px;
+  padding-block: calc(64px * var(--rq-gap-k, 1));
 }
 
 .rq-tgrid {
@@ -1476,7 +1509,7 @@ custom-salla-product-card {
   z-index: 1;
   font-size: 1rem;
   line-height: 1.9;
-  color: var(--rq-ink);
+  color: var(--rq-ink-text);
 }
 
 .rq-tcard__who {
@@ -1523,7 +1556,7 @@ custom-salla-product-card {
 .rq-tcard__name {
   font-size: 0.98rem;
   font-weight: 800;
-  color: var(--rq-ink);
+  color: var(--rq-ink-text);
 }
 
 /* ════════════════════════════════════════════════════════════════
@@ -1816,4 +1849,340 @@ custom-salla-product-card {
   custom-salla-product-card:hover .s-product-card-entry {
     transform: none;
   }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   24) طبقة خيارات التاجر
+   المصدر: إعدادات twilight.json ⇒ خصائص data ومتغيّرات CSS على ‎#app‎
+   يكتبها master.twig مرة واحدة.
+
+   القاعدة الحاكمة: **لا تُكتب هنا أي قاعدة للقيمة الافتراضية**. كل ما
+   في هذا القسم اختلافات لا تُفعَّل إلا حين يختار التاجر غير الافتراضي،
+   فالمظهر قبل أي حفظ يبقى مطابقاً للنموذج 27 حرفياً.
+
+   الترتيب متعمَّد: هذه الطبقة آخر ما يُكتب في الملف، فتغلب قواعد
+   الأساس عند تساوي النوعية — ولا تُلغي حارس prefers-reduced-motion
+   لأن ما يكتبه هناك إتاحة لا تفضيل.
+   ════════════════════════════════════════════════════════════════ */
+
+/* ──────── لون الفعل (rq_accent) ────────
+   لون واحد يُبدَّل فيسري على الأزرار والشارات وقلم التظليل تحت كلمات
+   عنوان الهيرو وروابط الأقسام. الأخضر المريمي والحبر البنّي يبقيان
+   كما هما لأنهما هوية الثيم لا لون فعل. */
+#app[data-rq-accent="terracotta"] {
+  --rq-action: #c05f3c;
+  --rq-action-deep: #9d4a2c;
+  --rq-action-soft: #f6dfd5;
+  --rq-action-tint: #f0b79c;
+}
+
+#app[data-rq-accent="sage"] {
+  --rq-action: #3f6f5f;
+  --rq-action-deep: #2c5245;
+  --rq-action-soft: #dde9e2;
+  --rq-action-tint: #9bc4b3;
+}
+
+#app[data-rq-accent="honey"] {
+  --rq-action: #c8901f;
+  --rq-action-deep: #a37317;
+  --rq-action-soft: #f8ead0;
+  --rq-action-tint: #edcb8b;
+}
+
+/* الاشتقاقات الشفّافة (ظلّا الزر · قلم التظليل · لون التحديد) تُبنى من
+   اللون المختار بـcolor-mix حتى لا يبقى المشمشي عالقاً في الظلال.
+   القاعدة مشروطة باختيار غير الافتراضي ⇒ باليت النموذج تحتفظ بقيم
+   rgba المكتوبة في التوكنز بلا تحويل ولا تقريب. */
+#app[data-rq-accent="terracotta"],
+#app[data-rq-accent="sage"],
+#app[data-rq-accent="honey"],
+#app[data-rq-accent-custom="on"] {
+  --rq-action-glow: color-mix(in srgb, var(--rq-action) 75%, transparent);
+  --rq-action-glow-2: color-mix(in srgb, var(--rq-action) 80%, transparent);
+  --rq-action-line: color-mix(in srgb, var(--rq-action) 55%, transparent);
+  --rq-action-sel: color-mix(in srgb, var(--rq-action) 24%, transparent);
+}
+
+/* ──────── لون فعل مخصّص (rq_accent_custom) ────────
+   master.twig يتحقّق أن مدخل التاجر hex صالح قبل حقن ‎--rq-action‎ سطرياً
+   على ‎#app‎، وهنا نشتقّ بقية الدرجات فلا يضطر لإدخال أربعة ألوان.
+   القاعدة كلها مشروطة بالسمة ⇒ بلا لون صالح لا أثر إطلاقاً. */
+#app[data-rq-accent-custom="on"] {
+  --rq-action-deep: color-mix(in srgb, var(--rq-action) 82%, #000);
+  --rq-action-soft: color-mix(in srgb, var(--rq-action) 18%, #fff);
+  --rq-action-tint: color-mix(in srgb, var(--rq-action) 46%, #fff);
+}
+
+/* ──────── سطح الأقسام (rq_surface) ────────
+   الافتراضي ‎sand‎ بلا أي قاعدة هنا ⇒ الرملي كما في النموذج حرفياً.
+   السطح الليلي لا يقلب ‎--rq-ink‎ (فهو خلفية الفوتر وشريط الوعود وصندوق
+   العرض) بل يقلب ‎--rq-ink-text‎ وحده، ومعه خلفيات البطاقات والظلال. */
+@mixin rq-night-surface {
+  --rq-sand: #1d1713;
+  --rq-sand-2: #171310;
+  --rq-paper: #29211c;
+  --rq-ink-text: #f2ece2;
+  --rq-ink-2: #c3b6a9;
+  --rq-ink-3: #9d9084;
+  --rq-sage-soft: rgba(155, 196, 179, 0.16);
+  --rq-shadow-soft: 0 12px 30px rgba(0, 0, 0, 0.42), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --rq-shadow-lift: 0 28px 62px rgba(0, 0, 0, 0.55), 0 8px 18px rgba(0, 0, 0, 0.36);
+
+  /* الأسعار المشطوبة كُتبت بلون صريح لا برمز، فنعيدها هنا بنفس الشفافية */
+  del,
+  s,
+  .s-product-card-sale-price span {
+    color: rgba(242, 236, 226, 0.42);
+  }
+}
+
+#app[data-rq-surface="warm"] {
+  --rq-sand: #f3e8d6;
+  --rq-sand-2: #e9dbc4;
+}
+
+#app[data-rq-surface="night"] {
+  @include rq-night-surface;
+}
+
+/* «تلقائي»: يتبع تفضيل نظام الزائر — لا يفرض شيئاً على من لم يطلبه */
+@media (prefers-color-scheme: dark) {
+  #app[data-rq-surface="auto"] {
+    @include rq-night-surface;
+  }
+}
+
+/* خلفية <html> تظهر خلف ‎#app‎ عند التمرير المطّاطي، فنُلبسها نفس
+   الليل. المتصفح الذي لا يدعم ‎:has()‎ يُسقط القاعدة — تدهور آمن. */
+html:has(#app[data-rq-surface="night"]) {
+  background: #171310;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:has(#app[data-rq-surface="auto"]) {
+    background: #171310;
+  }
+}
+
+/* ──────── حجم التايبوغرافي (rq_type_scale) ────────
+   كل مقاس مكتوب صراحة بحدود clamp الثلاثة (أدنى · مرن · أقصى) فيبقى
+   السلوك الاستجابي سليماً ولا ينكسر التدرّج بين الجوال والمكتب.
+   هادئ ≈ 0.88 من الأصل · ضخم ≈ 1.14 منه. */
+#app[data-rq-type="calm"] {
+  --rq-h-hero: clamp(2.1rem, 5.45vw, 4.75rem);
+  --rq-h-sec: clamp(1.67rem, 3vw, 2.73rem);
+  --rq-h-offer: clamp(1.58rem, 2.82vw, 2.55rem);
+  --rq-h-profile: clamp(1.5rem, 2.64vw, 2.38rem);
+}
+
+#app[data-rq-type="bold"] {
+  --rq-h-hero: clamp(2.74rem, 7.07vw, 6.16rem);
+  --rq-h-sec: clamp(2.17rem, 3.88vw, 3.53rem);
+  --rq-h-offer: clamp(2.05rem, 3.65vw, 3.31rem);
+  --rq-h-profile: clamp(1.94rem, 3.42vw, 3.08rem);
+}
+
+/* ──────── إيقاع مسافات الأقسام (rq_section_gap) ────────
+   معامل واحد يضرب كل ‎padding-block‎ في الأقسام. الافتراضي 1 = أرقام
+   النموذج (64/72/24px) ⇒ بلا قاعدة له هنا. */
+#app[data-rq-gap="tight"] {
+  --rq-gap-k: 0.7;
+}
+
+#app[data-rq-gap="airy"] {
+  --rq-gap-k: 1.35;
+}
+
+/* ──────── أسلوب حواف البطاقات (rq_radius) ────────
+   الافتراضي «عضوي» هو الزاوية الواحدة المكسورة — توقيع الثيم ⇒ بلا
+   قاعدة هنا إطلاقاً. البديلان يوحّدان الحواف على كل الأسطح البارزة.
+   الأزرار تبقى أقراصاً (‎--rq-r-pill‎) لأنها توقيع النموذج لا خيار تاجر. */
+#app[data-rq-radius="sharp"] {
+  --rq-r-lg: 4px;
+  --rq-r-md: 4px;
+  --rq-r-sm: 4px;
+  --rq-r-card: 4px;
+  --rq-r-card-alt: 4px;
+  --rq-r-card-rev: 4px;
+  --rq-r-blob: 4px;
+  --rq-r-blob-2: 4px;
+}
+
+#app[data-rq-radius="soft"] {
+  --rq-r-lg: 20px;
+  --rq-r-md: 16px;
+  --rq-r-sm: 12px;
+  --rq-r-card: 18px;
+  --rq-r-card-alt: 18px;
+  --rq-r-card-rev: 18px;
+  --rq-r-blob: 50%;
+  --rq-r-blob-2: 50%;
+}
+
+/* الأسطح التي كُتبت حوافها أرقاماً صريحة في الأساس (الشكل غير المتماثل
+   لا يُختصر في رمز واحد) ⇒ نعيد كتابتها هنا للخيارين غير الافتراضيين فقط. */
+#app[data-rq-radius="sharp"] .rq-perk,
+#app[data-rq-radius="sharp"] .rq-perk__icon,
+#app[data-rq-radius="sharp"] .rq-brand,
+#app[data-rq-radius="sharp"] .rq-count__cell,
+#app[data-rq-radius="sharp"] .rq-picker__out,
+#app[data-rq-radius="sharp"] .rq-footer__mark,
+#app[data-rq-radius="sharp"] salla-product-card .s-product-card-image,
+#app[data-rq-radius="sharp"] custom-salla-product-card .s-product-card-image {
+  border-radius: 4px;
+}
+
+#app[data-rq-radius="sharp"] .rq-profile,
+#app[data-rq-radius="sharp"] .rq-offer__box {
+  border-radius: 6px;
+}
+
+#app[data-rq-radius="sharp"] .rq-footer {
+  border-radius: 6px 6px 0 0;
+}
+
+#app[data-rq-radius="soft"] .rq-perk,
+#app[data-rq-radius="soft"] .rq-brand,
+#app[data-rq-radius="soft"] .rq-count__cell,
+#app[data-rq-radius="soft"] .rq-picker__out,
+#app[data-rq-radius="soft"] salla-product-card .s-product-card-image,
+#app[data-rq-radius="soft"] custom-salla-product-card .s-product-card-image {
+  border-radius: 18px;
+}
+
+#app[data-rq-radius="soft"] .rq-perk__icon,
+#app[data-rq-radius="soft"] .rq-footer__mark {
+  border-radius: 50%;
+}
+
+#app[data-rq-radius="soft"] .rq-profile,
+#app[data-rq-radius="soft"] .rq-offer__box {
+  border-radius: 26px;
+}
+
+#app[data-rq-radius="soft"] .rq-footer {
+  border-radius: 26px 26px 0 0;
+}
+
+/* ──────── خط العناوين (rq_heading_font) ────────
+   لا قاعدة هنا: master.twig يحقن ‎--rq-font-head‎ سطرياً عند اختيار خط
+   غير «خط المتجر» فقط، ولا يطلب أي ملف خطوط في الحالة الافتراضية. */
+
+/* ──────── سرعة الأشرطة المتحركة (rq_marquee_speed) ────────
+   لا قاعدة هنا: master.twig يحقن ‎--rq-mq-k‎ سطرياً، والافتراضي 1
+   ⇒ 50s لشريط الوعود و60s لجدار الماركات كما في النموذج بالضبط. */
+
+/* ──────── زر إيقاف الشريط (rq_marquee_toggle) ────────
+   ⚠️ الإخفاء خيار التاجر ومسؤوليته: WCAG 2.2.2 يوجب وسيلة إيقاف.
+   نُبقي الإيقاف عند المرور وعند التركيز، والتوقف الكامل مع
+   prefers-reduced-motion — فتبقى أدنى درجات الإتاحة قائمة. */
+#app[data-rq-marq-btn="off"] .rq-marquee__toggle {
+  display: none;
+}
+
+/* ──────── الكشف عند التمرير (rq_reveal) ────────
+   نطفئ المسار الحديث (خط زمن التمرير) هنا، ويتكفّل rafeeq-effects.js
+   بعدم تسليح بوابة ‎.rq-js‎ أصلاً ⇒ لا يبقى شيء مخفياً في أي مسار. */
+#app[data-rq-reveal="off"] .rq-reveal,
+#app[data-rq-reveal="off"] salla-product-card,
+#app[data-rq-reveal="off"] custom-salla-product-card {
+  animation: none !important;
+  opacity: 1 !important;
+  translate: none !important;
+  transition: none !important;
+}
+
+/* ──────── سرعة الظهور عند التمرير (rq_reveal_speed) ────────
+   لا قاعدة هنا: master.twig يحقن ‎--rq-rv-dur‎ و‎--rq-rv-range‎ سطرياً،
+   وافتراضهما 0.6s و40% وهما رقما النموذج حرفياً. */
+
+/* ──────── بريق الصور والبطاقات (rq_shine) ──────── */
+#app[data-rq-shine="off"] .rq-shine::after,
+#app[data-rq-shine="off"] salla-product-card .s-product-card-image::before,
+#app[data-rq-shine="off"] .s-product-card-entry .s-product-card-image::before {
+  content: none;
+}
+
+#app[data-rq-shine="off"] .rq-btn--action::before {
+  display: none;
+}
+
+/* ──────── ارتفاع البطاقات عند المرور (rq_hover_lift) ────────
+   نلغي الإزاحة فقط ونُبقي الظل والانتقالات، فالبطاقة تظل تستجيب بلا قفز. */
+#app[data-rq-hover="off"] .rq-perk:hover,
+#app[data-rq-hover="off"] .rq-tcard:hover,
+#app[data-rq-hover="off"] .rq-btn:hover,
+#app[data-rq-hover="off"] .rq-brand:hover,
+#app[data-rq-hover="off"] salla-product-card:hover .s-product-card-entry,
+#app[data-rq-hover="off"] custom-salla-product-card:hover .s-product-card-entry,
+#app[data-rq-hover="off"] .s-product-card-entry:hover {
+  transform: none;
+}
+
+/* ──────── نبض آثار المخالب ونقطة الشارة (rq_paw_motion) ────────
+   مفتاح مستقل عن الطبقة الزخرفية: تلك تُظهر المخالب أو تخفيها، وهذا
+   يوقف نبضها ويُبقيها ظاهرة ساكنة. */
+#app[data-rq-paws="off"] .rq-paw,
+#app[data-rq-paws="off"] .rq-dot::after {
+  animation: none;
+}
+
+/* ──────── الكشّاف التابع للمؤشّر (rq_spotlight) ────────
+   الطبقة نفسها لا يحقنها JS أصلاً عند الإطفاء؛ القاعدة هنا شبكة أمان
+   للصفحات التي رُسمت قبل جهوزية الثيم. */
+#app[data-rq-spot="off"] .rq-spotlight__veil {
+  display: none;
+}
+
+/* ──────── شارة الخصم على بطاقة المنتج (rq_card_badge) ────────
+   الشارة يولّدها مكوّن سلة، فالإخفاء عرضي بحت ولا يمسّ المكوّن. */
+#app[data-rq-card-badge="off"] .s-product-card-promotion-title {
+  display: none;
+}
+
+/* ──────── أسلوب بطاقة المنتج (rq_card_style) ────────
+   الافتراضي elevated = ظل ناعم كما بالنموذج ⇒ بلا قاعدة هنا. */
+#app[data-rq-card-style="outline"] .s-product-card-entry,
+#app[data-rq-card-style="outline"] .rq-perk,
+#app[data-rq-card-style="outline"] .rq-tcard {
+  box-shadow: none;
+  border: 1.5px solid var(--rq-sand-2);
+}
+
+#app[data-rq-card-style="flat"] .s-product-card-entry,
+#app[data-rq-card-style="flat"] .rq-perk,
+#app[data-rq-card-style="flat"] .rq-tcard {
+  box-shadow: none;
+  border-color: transparent;
+  background-color: transparent;
+}
+
+/* ──────── نسبة صورة المنتج (rq_card_img_ratio) ────────
+   الافتراضي natural = نسبة الصورة كما رفعها التاجر ⇒ بلا قاعدة هنا.
+   النسبتان الأخريان توحّدان ارتفاع الشبكة وتمنعان إزاحة التخطيط. */
+#app[data-rq-img-ratio="square"] .s-product-card-image img,
+#app[data-rq-img-ratio="square"] .s-product-card-image-full img {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  object-fit: cover;
+}
+
+#app[data-rq-img-ratio="portrait"] .s-product-card-image img,
+#app[data-rq-img-ratio="portrait"] .s-product-card-image-full img {
+  aspect-ratio: 3 / 4;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* ──────── جملة التاجر داخل شريط الوعود (rq_ribbon_1…5) ────────
+   لا قاعدة هنا: النصوص الخمسة تدخل في نفس ‎.rq-marquee__item‎ ولا تحتاج
+   شكلاً خاصاً. اترك أيّها فارغاً في اللوحة فيسقط من الشريط وحده. */
+
+/* ──────── العدّاد حين يصير حقيقياً (rq_offer_end) ────────
+   rafeeq-effects.js يضيف ‎is-live‎ بعد قراءة تاريخ صالح فيعدّ حتى ذلك
+   الوقت، ويضيف ‎is-ended‎ عند بلوغه. بلا تاريخ لا يُضاف أي كلاس ⇒ يبقى
+   «الوقت المتبقي من اليوم» كما في النموذج حرفياً. */
+#app .rq-count.is-ended .rq-count__cell {
+  opacity: 0.6;
 }

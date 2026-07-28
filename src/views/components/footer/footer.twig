@@ -4,11 +4,16 @@
 وصف + سوشال + شارات الثقة/الضريبة) ثم أعمدة الروابط والتواصل والتطبيقات،
 وشريط سفلي (حقوق + وسائل الدفع) مع تنويه العناية.
 كل مكوّنات salla-* والهوك copyright تبقى كما هي وظيفياً.
+
+إعدادات التاجر: rq_footer_tagline · rq_footer_about · rq_footer_care_note ·
+rq_footer_halo. تنويه العناية ظاهر دائماً بلا مفتاح إطفاء.
 #}
 <footer data-testid="store-footer" class="store-footer rq-footer rq-cv">
 
     {# هالة زخرفية غير وظيفية #}
-    <span class="rq-footer__halo" aria-hidden="true"></span>
+    {% if theme.settings.get('rq_footer_halo', true) %}
+        <span class="rq-footer__halo" aria-hidden="true"></span>
+    {% endif %}
 
     <div aria-label="footer" class="store-footer__inner">
         <div class="container rq-footer__grid">
@@ -25,12 +30,15 @@
                     </span>
                     <span class="rq-footer__names">
                         <h3 class="rq-footer__name">{{ store.name }}</h3>
-                        <span class="rq-footer__tagline">{{ store.slogan|default('') ?: trans('rafeeq.footer_tagline') }}</span>
+                        <span class="rq-footer__tagline">{{ theme.settings.get('rq_footer_tagline')|default('')|trim ?: (store.slogan|default('') ?: trans('rafeeq.footer_tagline')) }}</span>
                     </span>
                 </a>
 
                 <div class="rq-footer__about max-w-sm leading-6 mb-6">
-                    {% if store.description %}
+                    {% set rq_about = theme.settings.get('rq_footer_about')|default('')|trim %}
+                    {% if rq_about %}
+                        <p>{{ rq_about }}</p>
+                    {% elseif store.description %}
                         {{ store.description|raw }}
                     {% else %}
                         <p>{{ trans('rafeeq.footer_about') }}</p>
@@ -103,10 +111,11 @@
         <salla-payments data-testid="store-footer-payments"></salla-payments>
     </div>
 
-    {# تنويه العناية — إرشادي لا بيطري #}
+    {# ⚠️ تنويه العناية — إرشادي لا بيطري. للتاجر أن يعيد صياغته
+       (rq_footer_care_note) ولا مفتاح لإطفائه: ولا شرط عرض يلتفّ حولها البتّة. #}
     <div class="container rq-footer__care">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v6M12 7.4v.2"/></svg>
-        <span>{{ trans('rafeeq.footer_care_note') }}</span>
+        <span>{{ theme.settings.get('rq_footer_care_note')|default('')|trim ?: trans('rafeeq.footer_care_note') }}</span>
     </div>
 
     {# safelist لأدوات Tailwind المستخدمة ديناميكياً — لا تحذف #}
