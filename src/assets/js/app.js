@@ -2,6 +2,7 @@ import MobileMenu from 'mmenu-light';
 import Swal from 'sweetalert2';
 import Anime from './partials/anime';
 import initTootTip from './partials/tooltip';
+import './partials/rafeeq-effects';
 import AppHelpers from "./app-helpers";
 
 class App extends AppHelpers {

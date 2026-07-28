@@ -15,45 +15,56 @@
 | main_product.value       | string    | Product Name                                                        |
 | main_product.product     | Product   |                                                                     |
 | position                 | int       | sorting block                                                       |
+
+رفيق (Rafeeq Pets) — رأس «مختارات الأسبوع» بأسلوب النموذج: شارة مخلب + عنوان
+بخطّين جانبيين + رابط «كل المنتجات». التبويبات (salla-button) وحلقات المنتجات
+وcustom-salla-product-card تبقى كما هي وظيفياً بالكامل.
 #}
 {% set component_id='featured-products-style1-' ~ position %}
-<section data-testid="store-home-featured-products" class="s-block s-block-tabs s-block--special-products container" id="{{ component_id }}">
-    <div class="s-block__title"> 
-      <div class="right-side">
-        <h2>{{ main_product.title }}</h2>
-      </div>
-      {% if items|length > 1 %}
-      <div class="tabs hide-scroll hidden lg:flex">
-          {% for section in items %}
-              <salla-button shape="link"
-                      data-target="{{ component_id }}-{{ section.id }}"
-                      data-component-id="{{ component_id }}"
-                      class="tab-trigger {{ loop.first?'is-active' : '' }}">
-                  {{ section.title }}
-              </salla-button>
-          {% endfor %}
-      </div>
-      {% endif %}
-    </div>
+<section data-testid="store-home-featured-products" class="s-block s-block-tabs s-block--special-products container rq-featured rq-cv" id="{{ component_id }}">
 
-    <div class="grid grid-cols-1 {{ main_product?'lg:grid-cols-2':''}} gap-8">
-        {% if main_product %}
-            <div class="flex flex-col">
-                <custom-salla-product-card shadow-on-hover product="{{main_product.product}}" isSpecial></custom-salla-product-card>  
-            </div>
-        {% endif %}
-        <div class="flex flex-col">
-            {% if items|length > 1 %}
-            <div class="tabs mb-4 sm:mb-8 hide-scroll lg:hidden">
+    <div class="rq-sec-head rq-sec-head--split">
+        <div class="rq-sec-head__text">
+            <span class="rq-eyebrow rq-eyebrow--warm">
+                <svg width="14" height="13" viewBox="0 0 35 32" fill="currentColor" aria-hidden="true"><ellipse cx="7.6" cy="13" rx="3.4" ry="4.4" transform="rotate(-25 7.6 13)"/><ellipse cx="14.6" cy="9" rx="3.5" ry="4.7"/><ellipse cx="21.6" cy="9.5" rx="3.5" ry="4.7"/><ellipse cx="27.6" cy="14.5" rx="3.3" ry="4.3" transform="rotate(25 27.6 14.5)"/><path d="M17.6 16.4c5 0 8.7 3.5 8.7 7.3 0 3.4-3 5.4-6.2 5.4-1.3 0-1.9.6-2.5.6s-1.2-.6-2.5-.6c-3.2 0-6.2-2-6.2-5.4 0-3.8 3.7-7.3 8.7-7.3z"/></svg>
+                {{ trans('rafeeq.featured_eyebrow') }}
+            </span>
+            <h2>{{ main_product.title|default('')|trim ?: trans('rafeeq.featured_title') }}</h2>
+            <p class="rq-sec-head__desc">{{ trans('rafeeq.featured_desc') }}</p>
+        </div>
+
+        {% if items|length > 1 %}
+            <div class="tabs hide-scroll hidden lg:flex rq-tabs">
                 {% for section in items %}
                     <salla-button shape="link"
                             data-target="{{ component_id }}-{{ section.id }}"
                             data-component-id="{{ component_id }}"
-                            class="tab-trigger {{ loop.first?'is-active':'' }}">
+                            class="tab-trigger {{ loop.first?'is-active' : '' }}">
                         {{ section.title }}
-                    </salla-button> 
+                    </salla-button>
                 {% endfor %}
             </div>
+        {% endif %}
+    </div>
+
+    <div class="grid grid-cols-1 {{ main_product?'lg:grid-cols-2':''}} gap-8">
+        {% if main_product %}
+            <div class="flex flex-col rq-featured__main">
+                <custom-salla-product-card shadow-on-hover product="{{main_product.product}}" isSpecial></custom-salla-product-card>
+            </div>
+        {% endif %}
+        <div class="flex flex-col">
+            {% if items|length > 1 %}
+                <div class="tabs mb-4 sm:mb-8 hide-scroll lg:hidden rq-tabs">
+                    {% for section in items %}
+                        <salla-button shape="link"
+                                data-target="{{ component_id }}-{{ section.id }}"
+                                data-component-id="{{ component_id }}"
+                                class="tab-trigger {{ loop.first?'is-active':'' }}">
+                            {{ section.title }}
+                        </salla-button>
+                    {% endfor %}
+                </div>
             {% endif %}
 
             <div class="tabs-wrapper flex flex-1">
@@ -67,4 +78,4 @@
             </div>
         </div>
     </div>
-</section> 
+</section>

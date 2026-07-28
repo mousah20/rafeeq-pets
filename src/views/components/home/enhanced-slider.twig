@@ -7,9 +7,26 @@
 | component.slides[].description | ?string  |                                                                              |
 | component.slides               | object[] | list of slides                                                               |
 | position                       | int      | Sorting number start from zero                                               |
+
+رفيق (Rafeeq Pets) — الهيرو من النموذج 27-حيوانات-أليفة:
+بقع عضوية غير متماثلة + آثار مخالب خافتة + شارة نبض + عنوان تايبوغرافي
+بقلم تظليل يلتفّ مع الأسطر + CTA مزدوج، ثم شريط الوعود المتحرك أسفله.
+salla-slider وحلقة سلايدات التاجر تبقى كما هي وظيفياً (أكثر من سلايد = سلايدر شغّال).
+المزاج: رفقة ورعاية — دفء ودّي لا مرح طفولي.
 #}
-<section data-testid="store-home-slider" class="s-block s-block--hero-slider s-block--full-bg wide-placeholder"> 
-    <salla-slider 
+<section data-testid="store-home-slider" class="s-block s-block--hero-slider s-block--full-bg wide-placeholder rq-hero">
+
+    {# ديكور زخرفي غير وظيفي: بقعتان عضويتان + أربعة آثار مخالب #}
+    <span class="rq-hero__decor" aria-hidden="true">
+        <i class="rq-blob rq-blob--sage"></i>
+        <i class="rq-blob rq-blob--warm"></i>
+        <svg class="rq-paw rq-paw--1" width="30" height="28" viewBox="0 0 35 32" fill="currentColor"><ellipse cx="7.6" cy="13" rx="3.4" ry="4.4" transform="rotate(-25 7.6 13)"/><ellipse cx="14.6" cy="9" rx="3.5" ry="4.7"/><ellipse cx="21.6" cy="9.5" rx="3.5" ry="4.7"/><ellipse cx="27.6" cy="14.5" rx="3.3" ry="4.3" transform="rotate(25 27.6 14.5)"/><path d="M17.6 16.4c5 0 8.7 3.5 8.7 7.3 0 3.4-3 5.4-6.2 5.4-1.3 0-1.9.6-2.5.6s-1.2-.6-2.5-.6c-3.2 0-6.2-2-6.2-5.4 0-3.8 3.7-7.3 8.7-7.3z"/></svg>
+        <svg class="rq-paw rq-paw--2" width="22" height="20" viewBox="0 0 35 32" fill="currentColor"><ellipse cx="7.6" cy="13" rx="3.4" ry="4.4" transform="rotate(-25 7.6 13)"/><ellipse cx="14.6" cy="9" rx="3.5" ry="4.7"/><ellipse cx="21.6" cy="9.5" rx="3.5" ry="4.7"/><ellipse cx="27.6" cy="14.5" rx="3.3" ry="4.3" transform="rotate(25 27.6 14.5)"/><path d="M17.6 16.4c5 0 8.7 3.5 8.7 7.3 0 3.4-3 5.4-6.2 5.4-1.3 0-1.9.6-2.5.6s-1.2-.6-2.5-.6c-3.2 0-6.2-2-6.2-5.4 0-3.8 3.7-7.3 8.7-7.3z"/></svg>
+        <svg class="rq-paw rq-paw--3" width="26" height="24" viewBox="0 0 35 32" fill="currentColor"><ellipse cx="7.6" cy="13" rx="3.4" ry="4.4" transform="rotate(-25 7.6 13)"/><ellipse cx="14.6" cy="9" rx="3.5" ry="4.7"/><ellipse cx="21.6" cy="9.5" rx="3.5" ry="4.7"/><ellipse cx="27.6" cy="14.5" rx="3.3" ry="4.3" transform="rotate(25 27.6 14.5)"/><path d="M17.6 16.4c5 0 8.7 3.5 8.7 7.3 0 3.4-3 5.4-6.2 5.4-1.3 0-1.9.6-2.5.6s-1.2-.6-2.5-.6c-3.2 0-6.2-2-6.2-5.4 0-3.8 3.7-7.3 8.7-7.3z"/></svg>
+        <svg class="rq-paw rq-paw--4" width="20" height="18" viewBox="0 0 35 32" fill="currentColor"><ellipse cx="7.6" cy="13" rx="3.4" ry="4.4" transform="rotate(-25 7.6 13)"/><ellipse cx="14.6" cy="9" rx="3.5" ry="4.7"/><ellipse cx="21.6" cy="9.5" rx="3.5" ry="4.7"/><ellipse cx="27.6" cy="14.5" rx="3.3" ry="4.3" transform="rotate(25 27.6 14.5)"/><path d="M17.6 16.4c5 0 8.7 3.5 8.7 7.3 0 3.4-3 5.4-6.2 5.4-1.3 0-1.9.6-2.5.6s-1.2-.6-2.5-.6c-3.2 0-6.2-2-6.2-5.4 0-3.8 3.7-7.3 8.7-7.3z"/></svg>
+    </span>
+
+    <salla-slider
       id="main-slider-{{ position }}"
       auto-play
       static-when-single
@@ -18,16 +35,79 @@
       type="fullwidth">
         <div slot="items">
             {% for slide in component.slides %}
-                <div class="swiper-slide w-full min-h-[300px] lg:min-h-[528px] bg-dark relative">
-					<div style="background-image: url({{ slide.image }});" class="{{ slide.without_overlay ? '' : 'overlay-bg' }} bg-cover bg-center absolute inset-0"></div>
-                    <div class="flex-center container pb-16 sm:pb-0 home-slider__content relative h-full">
-                        <div class=" w-4/6 text-center md:w-7/12 lg:w-5/12 text-white">
-                            <h2 data-swiper-parallax="-500" class="lg:text-title-size font-bold leading-tight mb-4">{{ slide.title }}</h2>
-                            <p data-swiper-parallax="-300" class="line-clamp-2 description">{{ slide.description }}</p>
+                <div class="swiper-slide w-full min-h-[300px] lg:min-h-[528px] bg-dark relative rq-hero__slide">
+                    <div style="background-image: url({{ slide.image }});" class="{{ slide.without_overlay ? '' : 'overlay-bg' }} bg-cover bg-center absolute inset-0 rq-hero__bg"></div>
+                    <div class="flex-center container pb-16 sm:pb-0 home-slider__content relative h-full rq-hero__content">
+                        <div class="w-full text-center text-white rq-hero__inner">
+
+                            <span data-swiper-parallax="-600" class="rq-kicker rq-reveal" style="--i: 0">
+                                <i class="rq-dot" aria-hidden="true"></i>
+                                {{ store.slogan|default('') ?: trans('rafeeq.hero_kicker') }}
+                            </span>
+
+                            {# قلم التظليل يلتفّ مع الأسطر: آخر كلمتين داخل <em> #}
+                            {% set rq_head = slide.title|default('')|trim ?: trans('rafeeq.hero_title') %}
+                            {% set rq_words = rq_head|split(' ') %}
+                            {% set rq_em = rq_words|length >= 4 ? 2 : (rq_words|length >= 2 ? 1 : 0) %}
+                            <h2 data-swiper-parallax="-500" class="rq-hero__title rq-reveal" style="--i: 1">
+                                <span class="rq-hero__lead">{{ trans('rafeeq.hero_lead') }}</span>
+                                <span class="rq-hero__main">
+                                    {%- if rq_em -%}
+                                        {{ rq_words|slice(0, rq_words|length - rq_em)|join(' ') }}
+                                        <em>{{ rq_words|slice(rq_words|length - rq_em)|join(' ') }}</em>
+                                    {%- else -%}
+                                        {{ rq_head }}
+                                    {%- endif -%}
+                                </span>
+                            </h2>
+
+                            <p data-swiper-parallax="-300" class="line-clamp-2 description rq-hero__lede rq-reveal" style="--i: 2">
+                                {{ slide.description|default('')|trim ?: trans('rafeeq.hero_lede') }}
+                            </p>
+
+                            <div data-swiper-parallax="-200" class="rq-hero__cta rq-reveal" style="--i: 3">
+                                <a class="rq-btn rq-btn--action rq-magnetic" href="#rq-profile">
+                                    {{ trans('rafeeq.cta_profile') }}
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                                </a>
+                                <a class="rq-btn rq-btn--ghost" href="{{ link('/') }}">{{ trans('rafeeq.cta_shop') }}</a>
+                            </div>
+
                         </div>
                     </div>
                 </div>
             {% endfor %}
         </div>
     </salla-slider>
-</section> 
+
+    {# ═══ شريط الوعود المتحرك — ماركي بقناع تلاشٍ وزر إيقاف حقيقي (WCAG 2.2.2) ═══ #}
+    <div class="rq-ribbon-band">
+        <div class="rq-marquee rq-marquee--ribbon" role="group" aria-label="{{ trans('rafeeq.marquee_label') }}">
+            <div class="rq-marquee__viewport">
+                <div class="rq-marquee__track">
+                    {% for rq_copy in 0..1 %}
+                        {# النسخة المكرّرة aria-hidden كي لا ينطق قارئ الشاشة كل عنصر مرتين #}
+                        <div class="rq-marquee__group" {{ rq_copy ? 'aria-hidden="true"' : '' }}>
+                            {% for rq_i in 1..5 %}
+                                <span class="rq-marquee__item">
+                                    <svg width="17" height="16" viewBox="0 0 35 32" fill="currentColor" aria-hidden="true"><ellipse cx="7.6" cy="13" rx="3.4" ry="4.4" transform="rotate(-25 7.6 13)"/><ellipse cx="14.6" cy="9" rx="3.5" ry="4.7"/><ellipse cx="21.6" cy="9.5" rx="3.5" ry="4.7"/><ellipse cx="27.6" cy="14.5" rx="3.3" ry="4.3" transform="rotate(25 27.6 14.5)"/><path d="M17.6 16.4c5 0 8.7 3.5 8.7 7.3 0 3.4-3 5.4-6.2 5.4-1.3 0-1.9.6-2.5.6s-1.2-.6-2.5-.6c-3.2 0-6.2-2-6.2-5.4 0-3.8 3.7-7.3 8.7-7.3z"/></svg>
+                                    {{ trans('rafeeq.ribbon_' ~ rq_i) }}
+                                </span>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <button type="button"
+                    class="rq-marquee__toggle"
+                    aria-pressed="false"
+                    data-rq-marquee-toggle
+                    data-label-pause="{{ trans('rafeeq.pause_motion') }}"
+                    data-label-play="{{ trans('rafeeq.resume_motion') }}">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4.5" height="16" rx="1.6"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.6"/></svg>
+                <span data-rq-marquee-label>{{ trans('rafeeq.pause_motion') }}</span>
+            </button>
+        </div>
+    </div>
+</section>

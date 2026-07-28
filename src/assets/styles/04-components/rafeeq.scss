@@ -1,0 +1,1819 @@
+/**
+ * رفيق — Rafeeq Pets Identity + Motion Layer
+ * ==================================================================
+ * زرع هوية النموذج 27 (حيوانات أليفة) فوق أساس رائد.
+ * الشخصية: **رفقة ورعاية** — دفء ودّي ناضج، لا مرح طفولي ولا ألوان صارخة.
+ * الباليت المقيّدة: حبر بنّي دافئ + أخضر مريمي · لون الفعل الوحيد: مشمشي.
+ * اللغة البصرية: أشكال عضوية غير متماثلة (زاوية واحدة مكسورة في كل بطاقة)،
+ * أيقونات مخالب، وتصفّح حسب النوع/المرحلة/الوزن.
+ *
+ * ⚠️ قاعدة محتوى: لا ادّعاءات بيطرية علاجية في أي مكان. التوصيات مقاس ووزن فقط.
+ *
+ * طبقة الحركة مبنية على «موجز الواو» بالكامل:
+ *   الحُرّاس الأربعة — prefers-reduced-motion · (hover:hover) and (pointer:fine)
+ *   · tabular-nums · عكس الاتجاه في RTL عبر --dir
+ *   الكشف بخاصية `translate`/`scale` المستقلة لا `transform`
+ *   (كي لا يبتلع تعبئة الحركة تحويلات :hover على البطاقة نفسها)
+ *   و`overflow: clip` لا `hidden` في كل غلاف (hidden ينشئ حاوية تمرير
+ *   فيتجمّد `view()` على الأقرب).
+ *
+ * لا مكتبات · لا CDN · لا صور خارجية · كل شيء بادئته `.rq-`.
+ */
+
+/* ════════════════════════════════════════════════════════════════
+   1) التوكنز
+   ════════════════════════════════════════════════════════════════ */
+:root {
+  /* اللون الأول: الحبر البنّي وأسرته الرملية */
+  --rq-ink: #2a211b;
+  --rq-ink-2: #5e5148;
+  --rq-ink-3: #8b7c70;
+  --rq-sand: #f7f1e7;
+  --rq-sand-2: #efe5d6;
+  --rq-paper: #ffffff;
+
+  /* اللون الثاني: الأخضر المريمي */
+  --rq-sage: #3f6f5f;
+  --rq-sage-deep: #2c5245;
+  --rq-sage-soft: #dde9e2;
+  --rq-sage-mist: #9bc4b3;
+
+  /* لون الفعل الوحيد */
+  --rq-action: #e9793a;
+  --rq-action-deep: #c85e24;
+  --rq-action-soft: #fbe4d4;
+  --rq-action-tint: #ffc9a5;
+
+  /* أنصاف الأقطار — الشكل العضوي غير المتماثل توقيع الهوية */
+  --rq-r-lg: 34px;
+  --rq-r-md: 22px;
+  --rq-r-sm: 14px;
+  --rq-r-card: 36px 36px 36px 12px;
+  --rq-r-card-alt: 40px 14px 40px 40px;
+  --rq-r-card-rev: 40px 40px 12px 40px;
+  --rq-r-blob: 56% 44% 48% 52% / 48% 52% 48% 52%;
+  --rq-r-blob-2: 58% 42% 46% 54% / 46% 54% 46% 54%;
+  --rq-r-pill: 999px;
+
+  --rq-shadow-soft: 0 12px 30px rgba(42, 33, 27, 0.08), 0 2px 6px rgba(42, 33, 27, 0.05);
+  --rq-shadow-lift: 0 28px 62px rgba(42, 33, 27, 0.16), 0 8px 18px rgba(42, 33, 27, 0.08);
+
+  /* التوقيت والمنحنيات (موجز §6) — انضباط صارم */
+  --rq-t-color: 180ms;      /* الألوان: 150–200ms */
+  --rq-t-transform: 300ms;  /* التحويلات: 300ms */
+  --rq-t-large: 600ms;      /* الحركات الكبيرة فقط */
+  --rq-ease-color: ease;
+  --rq-ease-std: cubic-bezier(0.4, 0, 0.2, 1);
+  --rq-ease-sig: cubic-bezier(0.2, 1, 0.3, 1); /* المنحنى المميّز */
+  /* نابض بلا JS — linear() مدعومة ~90% وتنحدر إلى ease بأمان */
+  --rq-ease-pop: linear(0, 1.25, 1, 0.9, 1.04, 0.99, 1.005, 0.996, 1.001, 0.999, 1);
+
+  /* الخطوط: نبني فوق خط الثيم — لا استيراد خارجي إطلاقاً */
+  --rq-font-head: var(--font-main, "DINNextLTArabic"), system-ui, sans-serif;
+  --rq-font-body: var(--font-main, "DINNextLTArabic"), system-ui, sans-serif;
+}
+
+/* @property للكشّاف التابع للمؤشر — ومعه قيمة احتياطية عادية على العنصر
+   نفسه (موجز §14): بدون الاحتياطي يصير التدرّج باطلاً بلا خلفية إطلاقاً
+   في متصفح لا يدعم @property. */
+@property --rq-mx {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --rq-my {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   2) الأساس الطباعي — قواعد RTL: line-height ≥ 1.7 وletter-spacing صفر
+   ════════════════════════════════════════════════════════════════ */
+html {
+  background: var(--rq-sand-2);
+}
+
+body#app {
+  background-color: var(--rq-sand);
+  color: var(--rq-ink);
+  font-family: var(--rq-font-body);
+  line-height: 1.8;
+  letter-spacing: 0; /* لا تباعد في العربي أبداً */
+  overflow-x: clip;
+}
+
+body#app h1,
+body#app h2,
+body#app h3,
+body#app h4 {
+  font-family: var(--rq-font-head);
+  color: var(--rq-ink);
+  line-height: 1.32;
+  letter-spacing: 0;
+  font-weight: 800;
+}
+
+body#app p {
+  line-height: 1.85;
+}
+
+::selection {
+  background: rgba(233, 121, 58, 0.24);
+  color: var(--rq-ink);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   3) الحركات المشتركة (Keyframes)
+   ════════════════════════════════════════════════════════════════ */
+
+/* الكشف: خصائص مستقلة لا transform */
+@keyframes rq-reveal {
+  from {
+    opacity: 0;
+    translate: 0 2rem;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+@keyframes rq-fade-up {
+  from {
+    opacity: 0;
+    translate: 0 34px;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+/* بريق يعبر الوسائط — خاصية منطقية فتنقلب مع RTL تلقائياً */
+@keyframes rq-shine {
+  to {
+    inset-inline-start: 125%;
+  }
+}
+
+/* لمعة قطرية دائمة — للعناصر الفاخرة الصغيرة فقط */
+@keyframes rq-shimmer {
+  to {
+    transform: translate(100%, 100%) rotate(45deg);
+  }
+}
+
+/* نبضة المخلب — رادار هادئ */
+@keyframes rq-paw-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  70% {
+    transform: scale(2);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@keyframes rq-float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* الماركي: الفجوة مخزّنة داخل المجموعة (padding-inline-end)، لذلك -50%
+   من عرض المسار = مجموعة كاملة بفجوتها ⇒ لا قفزة كل دورة. */
+@keyframes rq-marquee {
+  to {
+    transform: translateX(calc(var(--dir, 1) * -50%));
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   4) الكشف عند التمرير (موجز §3)
+      القاعدة الحاكمة: **لا تخفِ بشكل افتراضي**.
+   ════════════════════════════════════════════════════════════════ */
+.rq-reveal {
+  opacity: 1;
+  translate: none;
+}
+
+/* نظافة خط التمرير: أي جدّ بـoverflow:hidden ينشئ حاوية تمرير فيتجمّد
+   view() على «الأقرب». نحوّل أغلفتنا إلى clip — ولا نستهدف أي كلاس
+   Tailwind بالاسم، فقط كلاسات .rq- الخاصة بنا. */
+.rq-hero,
+.rq-brands,
+.rq-features,
+.rq-featured,
+.rq-products,
+.rq-offer,
+.rq-reviews,
+.rq-footer {
+  overflow: clip;
+}
+
+/* المسار الحديث: خط زمني للتمرير بلا JS إطلاقاً */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rq-reveal {
+      animation: rq-reveal linear both;   /* both إلزامي */
+      animation-timeline: view();          /* بعد المختصر لا قبله! */
+      /* تدرّج --i: كل عنصر يبدأ ظهوره أعمق قليلاً داخل النطاق */
+      animation-range: entry calc(var(--i, 0) * 2%) cover 40%;
+    }
+  }
+}
+
+/* المسار البديل: IntersectionObserver — الإخفاء مشروط بوجود JS فعلي
+   (بوابة .rq-js يضيفها rafeeq-effects.js بنفسه) ⇒ لا يعلق محتوى مخفياً. */
+@supports not (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rq-js .rq-reveal {
+      opacity: 0;
+      translate: 0 2rem;
+      transition: opacity var(--rq-t-large) var(--rq-ease-sig),
+        translate var(--rq-t-large) var(--rq-ease-sig);
+      /* التدرّج (موجز §4): 100ms لكل عنصر — transition-delay أأمن من animation-delay */
+      transition-delay: calc(var(--i, 0) * 100ms);
+    }
+
+    .rq-js .rq-reveal.is-visible {
+      opacity: 1;
+      translate: none;
+    }
+  }
+}
+
+/* دخول متدرّج طبيعي لبطاقات سلة (لا يمكن تمرير --i إليها) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    salla-product-card,
+    custom-salla-product-card {
+      animation: rq-fade-up 0.5s var(--rq-ease-sig) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 32%;
+    }
+
+    salla-product-card:nth-child(4n + 2),
+    custom-salla-product-card:nth-child(4n + 2) {
+      animation-range: entry 4% entry 36%;
+    }
+    salla-product-card:nth-child(4n + 3),
+    custom-salla-product-card:nth-child(4n + 3) {
+      animation-range: entry 8% entry 40%;
+    }
+    salla-product-card:nth-child(4n + 4),
+    custom-salla-product-card:nth-child(4n + 4) {
+      animation-range: entry 12% entry 44%;
+    }
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   5) بريق التمرير (موجز §2) — أرخص أثر فخامة وأقواه
+      داخل حارس المؤشر الدقيق حصراً، وإلا علق على الجوال.
+   ════════════════════════════════════════════════════════════════ */
+.rq-shine {
+  position: relative;
+  overflow: clip;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rq-shine::after,
+  salla-product-card .s-product-card-image::before,
+  .s-product-card-entry .s-product-card-image::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    inset-inline-start: -100%;
+    width: 50%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(
+      100deg,
+      transparent,
+      rgba(255, 255, 255, 0.42),
+      transparent
+    );
+  }
+
+  .rq-shine:hover::after,
+  .rq-offer__box:hover .rq-offer__bg::after,
+  salla-product-card:hover .s-product-card-image::before,
+  .s-product-card-entry:hover .s-product-card-image::before {
+    animation: rq-shine 1s var(--rq-ease-std);
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   6) كشف الصور بتصغير التكبير (موجز §5) — التوقيع الأكثر خفاءً
+      `.rq-img` يضيفه JS للصورة التي لم تُحمَّل بعد فقط ⇒ لا إخفاء افتراضي.
+      نستخدم خاصية `scale` المستقلة لا transform.
+   ════════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: no-preference) {
+  img.rq-img {
+    opacity: 0;
+    scale: 1.1;
+    transition: opacity var(--rq-t-transform) var(--rq-ease-std),
+      scale 0.45s var(--rq-ease-std);
+  }
+
+  img.rq-img--in {
+    opacity: 1;
+    scale: 1;
+  }
+
+  /* خلفيات lazyload الحالية تستقر بالتصغير أيضاً */
+  .lazy__bg {
+    scale: 1.06;
+    transition: opacity 0.5s var(--rq-ease-std), scale 0.5s var(--rq-ease-std);
+
+    &.loaded {
+      scale: 1;
+    }
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   7) الأرقام: tabular-nums إلزامي (موجز §10) — بدونه ترقص عند التغيّر
+   ════════════════════════════════════════════════════════════════ */
+.rq-tnum,
+.rq-count__num,
+.rq-count__sep,
+.s-product-card-price,
+.s-product-card-sale-price,
+.s-product-card-old-price,
+.s-product-card-starting-price,
+.s-product-price,
+.total-price,
+.s-cart-summary-count,
+[data-cart-total],
+[data-cart-count],
+salla-count-down,
+.s-count-down-item,
+.s-count-down-number,
+.s-quantity-input-input,
+.s-price-format {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* ════════════════════════════════════════════════════════════════
+   8) الشريط المتحرك Marquee (موجز §1) — الميزة رقم واحد
+      .rq-marquee            ← الغلاف (مرجع التموضع + --dir + زر الإيقاف)
+        .rq-marquee__viewport ← القصّ + قناع تلاشي الحواف
+          .rq-marquee__track  ← مساران متطابقان، الثاني aria-hidden
+   ════════════════════════════════════════════════════════════════ */
+.rq-marquee {
+  --dir: 1;
+  --rq-mq-gap: 2.6rem;
+  --rq-mq-dur: 50s;
+  position: relative;
+}
+
+/* وعي RTL: transform فيزيائي ولا ينقلب مع dir ⇒ نعكسه بالمتغيّر، لا
+   بـanimation-direction: reverse (تبدأ من موضع بلا نسخة فيُرى إطار فارغ). */
+[dir="rtl"] .rq-marquee {
+  --dir: -1;
+}
+
+.rq-marquee__viewport {
+  /* clip لا hidden: hidden ينشئ حاوية تمرير فيتجمّد view() على الأجداد */
+  overflow: clip;
+  /* تلاشي الحواف — توقيع الفخامة، Baseline منذ ديسمبر 2023 */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+
+.rq-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: rq-marquee var(--rq-mq-dur) linear infinite;
+  will-change: transform;
+
+  > .rq-marquee__group {
+    flex: none;
+  }
+}
+
+.rq-marquee__group {
+  display: flex;
+  align-items: center;
+  gap: var(--rq-mq-gap);
+  padding-inline-end: var(--rq-mq-gap);
+  white-space: nowrap;
+}
+
+/* الإيقاف عند المرور وعند التركيز — إلزامي */
+.rq-marquee:hover .rq-marquee__track,
+.rq-marquee:focus-within .rq-marquee__track,
+.rq-marquee.is-paused .rq-marquee__track {
+  animation-play-state: paused;
+}
+
+/* WCAG 2.2.2 (مستوى A): زر إيقاف حقيقي.
+   خارج __viewport عمداً كي لا يبتلعه قناع التلاشي. */
+.rq-marquee__toggle {
+  position: absolute;
+  z-index: 4;
+  inset-block-end: 0.4rem;
+  inset-inline-end: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.9rem;
+  border-radius: var(--rq-r-pill);
+  border: 1.5px solid rgba(42, 33, 27, 0.16);
+  background: rgba(247, 241, 231, 0.82);
+  color: var(--rq-ink-2);
+  font-family: var(--rq-font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.6;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity var(--rq-t-color) var(--rq-ease-color),
+    color var(--rq-t-color) var(--rq-ease-color),
+    border-color var(--rq-t-color) var(--rq-ease-color),
+    background-color var(--rq-t-color) var(--rq-ease-color);
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+    color: var(--rq-sage-deep);
+    border-color: var(--rq-sage);
+    background: var(--rq-sage-soft);
+  }
+
+  &[aria-pressed="true"] {
+    opacity: 1;
+    background: var(--rq-ink);
+    border-color: var(--rq-ink);
+    color: var(--rq-sand);
+  }
+
+  svg {
+    flex: none;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   9) الكشّاف التابع للمؤشر + الزر المغناطيسي (موجز §7)
+      JS يكتب متغيّرين فقط داخل rAF واحد، وCSS يتولّى الرسم.
+   ════════════════════════════════════════════════════════════════ */
+.rq-spotlight {
+  position: relative;
+  /* القيمة الاحتياطية العادية إلى جانب @property */
+  --rq-mx: 50%;
+  --rq-my: 50%;
+}
+
+.rq-spotlight__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--rq-t-transform) var(--rq-ease-std);
+  background: radial-gradient(
+    340px circle at var(--rq-mx, 50%) var(--rq-my, 50%),
+    rgba(255, 255, 255, 0.13),
+    transparent 66%
+  );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rq-spotlight.is-lit .rq-spotlight__veil {
+    opacity: 1;
+  }
+}
+
+.rq-magnetic {
+  translate: var(--rq-magx, 0px) var(--rq-magy, 0px);
+  transition: translate 0.35s var(--rq-ease-sig);
+
+  &.is-pulling {
+    transition-duration: 0.08s;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   10) رؤوس الأقسام — الشارة + العنوان بخطوط جانبية + الرابط
+   ════════════════════════════════════════════════════════════════ */
+.rq-sec-head {
+  margin-bottom: 44px;
+
+  h2 {
+    font-size: clamp(1.9rem, 3.4vw, 3.1rem);
+    font-weight: 900;
+    line-height: 1.26;
+    margin: 0;
+  }
+}
+
+.rq-sec-head--center {
+  text-align: center;
+
+  .rq-sec-head__text {
+    margin-inline: auto;
+  }
+
+  /* عنوان بخطوط جانبية (موجز §9) */
+  h2 {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+
+    &::before,
+    &::after {
+      content: "";
+      flex: none;
+      width: 38px;
+      height: 3px;
+      border-radius: var(--rq-r-pill);
+      background: rgba(63, 111, 95, 0.35);
+    }
+  }
+}
+
+.rq-sec-head--split {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.rq-sec-head__desc {
+  margin-top: 10px;
+  max-width: 620px;
+  color: var(--rq-ink-2);
+  font-size: 1rem;
+}
+
+.rq-sec-head--center .rq-sec-head__desc {
+  margin-inline: auto;
+}
+
+.rq-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 16px;
+  padding: 8px 18px;
+  border-radius: var(--rq-r-pill);
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.7;
+  color: var(--rq-sage-deep);
+  background: var(--rq-sage-soft);
+
+  svg {
+    flex: none;
+  }
+}
+
+.rq-eyebrow--warm {
+  color: var(--rq-action-deep);
+  background: var(--rq-action-soft);
+}
+
+.rq-eyebrow--onDark {
+  color: #eaf3ee;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.rq-sec-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding-bottom: 6px;
+  border-bottom: 2.5px solid var(--rq-action);
+  color: var(--rq-action-deep);
+  font-size: 0.96rem;
+  font-weight: 800;
+  transition: gap var(--rq-t-transform) var(--rq-ease-sig);
+
+  &:hover {
+    gap: 15px;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   11) الأزرار
+   ════════════════════════════════════════════════════════════════ */
+.rq-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 16px 34px;
+  border: none;
+  border-radius: var(--rq-r-pill);
+  cursor: pointer;
+  font-family: var(--rq-font-body);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.6;
+  transition: transform var(--rq-t-transform) var(--rq-ease-sig),
+    box-shadow var(--rq-t-transform) var(--rq-ease-std),
+    background-color var(--rq-t-color) var(--rq-ease-color);
+
+  svg {
+    flex: none;
+  }
+}
+
+.rq-btn--action {
+  position: relative;
+  overflow: clip;
+  background: var(--rq-action);
+  color: #fff;
+  box-shadow: 0 16px 34px -12px rgba(233, 121, 58, 0.75);
+
+  /* لمعة قطرية دائمة — عنصر صغير فقط (موجز §2 النسخة الأرقى) */
+  &::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    inset-inline-start: -50%;
+    width: 200%;
+    height: 200%;
+    pointer-events: none;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+    animation: rq-shimmer 3.4s infinite;
+  }
+
+  &:hover {
+    background: var(--rq-action-deep);
+    transform: translateY(-4px);
+    box-shadow: 0 24px 46px -14px rgba(233, 121, 58, 0.8);
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.rq-btn--ghost {
+  background: var(--rq-paper);
+  color: var(--rq-ink);
+  box-shadow: var(--rq-shadow-soft);
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--rq-shadow-lift);
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   12) الهيرو
+   ════════════════════════════════════════════════════════════════ */
+.rq-hero {
+  position: relative;
+}
+
+.rq-hero__decor {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.rq-blob {
+  position: absolute;
+  display: block;
+  border-radius: 52% 48% 44% 56% / 50% 44% 56% 50%;
+}
+
+.rq-blob--sage {
+  width: 760px;
+  height: 520px;
+  top: -120px;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  background: radial-gradient(
+    60% 60% at 40% 35%,
+    rgba(221, 233, 226, 0.5) 0%,
+    rgba(247, 241, 231, 0) 72%
+  );
+}
+
+.rq-blob--warm {
+  width: 340px;
+  height: 300px;
+  bottom: 20px;
+  inset-inline-start: -90px;
+  background: radial-gradient(
+    circle at 40% 40%,
+    rgba(251, 228, 212, 0.45),
+    rgba(247, 241, 231, 0) 70%
+  );
+}
+
+.rq-paw {
+  position: absolute;
+  color: rgba(247, 241, 231, 0.28);
+}
+
+.rq-paw--1 {
+  top: 16%;
+  inset-inline-start: 7%;
+  rotate: -18deg;
+}
+.rq-paw--2 {
+  top: 42%;
+  inset-inline-start: 13%;
+  rotate: 6deg;
+}
+.rq-paw--3 {
+  top: 24%;
+  inset-inline-end: 9%;
+  rotate: 22deg;
+}
+.rq-paw--4 {
+  top: 56%;
+  inset-inline-end: 15%;
+  rotate: -8deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rq-paw {
+    animation: rq-float-y 9s ease-in-out infinite;
+  }
+  .rq-paw--2 {
+    animation-delay: 1.4s;
+  }
+  .rq-paw--3 {
+    animation-delay: 2.6s;
+  }
+  .rq-paw--4 {
+    animation-delay: 3.8s;
+  }
+}
+
+.rq-hero__slide,
+.rq-hero__content {
+  position: relative;
+  z-index: 2;
+}
+
+.rq-hero__inner {
+  max-width: 860px;
+  margin-inline: auto;
+  padding-block: 28px;
+}
+
+.rq-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 20px;
+  border-radius: var(--rq-r-pill);
+  border: 1.5px solid rgba(63, 111, 95, 0.28);
+  background: var(--rq-paper);
+  color: var(--rq-sage-deep);
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.7;
+  box-shadow: var(--rq-shadow-soft);
+}
+
+/* نقطة نبض مخلبية — رادار هادئ */
+.rq-dot {
+  position: relative;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--rq-action);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--rq-action);
+    animation: rq-paw-pulse 2.6s ease-out infinite;
+  }
+}
+
+.rq-hero__title {
+  margin-top: 22px;
+  font-size: clamp(2.4rem, 6.2vw, 5.4rem);
+  font-weight: 900;
+  line-height: 1.16;
+  color: #fff;
+  text-shadow: 0 2px 26px rgba(42, 33, 27, 0.4);
+}
+
+.rq-hero__lead {
+  display: block;
+  font-size: 0.36em;
+  font-weight: 700;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.rq-hero__main {
+  display: block;
+
+  /* قلم تظليل يلتفّ مع الأسطر (موجز §9) —
+     box-decoration-break: clone هو ما يجعله يستمر صحيحاً عبر أسطر متعددة */
+  em {
+    font-style: normal;
+    display: inline;
+    padding-inline: 10px;
+    color: #fff;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    background: linear-gradient(
+      to top,
+      rgba(233, 121, 58, 0.55) 24%,
+      transparent 24%
+    );
+  }
+}
+
+.rq-hero__lede {
+  max-width: 660px;
+  margin: 20px auto 0;
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.rq-hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   13) شريط الوعود المتحرك — الميلان بخاصية rotate المستقلة
+       كي لا تتصارع مع transform المتحرك في المسار.
+   ════════════════════════════════════════════════════════════════ */
+.rq-ribbon-band {
+  position: relative;
+  z-index: 5;
+  margin-top: -14px;
+  padding-block: 15px;
+  background: var(--rq-ink);
+  color: var(--rq-sand);
+  rotate: -1.1deg;
+  scale: 1.03; /* تغطية زوايا الميلان */
+  overflow: clip;
+  box-shadow: 0 18px 36px -18px rgba(42, 33, 27, 0.8);
+}
+
+.rq-marquee--ribbon {
+  --rq-mq-dur: 50s;
+
+  .rq-marquee__toggle {
+    inset-block-end: auto;
+    inset-block-start: 50%;
+    translate: 0 -50%;
+    background: rgba(42, 33, 27, 0.72);
+    border-color: rgba(247, 241, 231, 0.24);
+    color: var(--rq-sand);
+  }
+}
+
+.rq-marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  font-family: var(--rq-font-head);
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.7;
+
+  svg {
+    flex: none;
+    opacity: 0.95;
+  }
+
+  &:nth-child(3n + 1) svg {
+    color: var(--rq-action);
+  }
+  &:nth-child(3n + 2) svg {
+    color: var(--rq-sage-mist);
+  }
+  &:nth-child(3n + 3) svg {
+    color: var(--rq-sand-2);
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   14) الماركات
+   ════════════════════════════════════════════════════════════════ */
+.rq-brands {
+  background: var(--rq-sand-2);
+  padding-block: 64px 72px;
+}
+
+.rq-marquee--brands {
+  --rq-mq-gap: 1.6rem;
+  --rq-mq-dur: 60s; /* جدار الماركات أبطأ من الشريط النصي */
+  padding-bottom: 34px;
+}
+
+.rq-brand {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 178px;
+  padding: 20px 18px 22px;
+  border-radius: 30px 30px 30px 10px; /* الزاوية المكسورة — التوقيع العضوي */
+  background: var(--rq-paper);
+  box-shadow: var(--rq-shadow-soft);
+  transition: transform var(--rq-t-transform) var(--rq-ease-sig),
+    box-shadow var(--rq-t-transform) var(--rq-ease-std);
+
+  &:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--rq-shadow-lift);
+  }
+}
+
+.rq-brand__art {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 66px;
+
+  img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+}
+
+.rq-brand__name {
+  font-family: var(--rq-font-head);
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--rq-ink-2);
+  text-align: center;
+  white-space: nowrap;
+  overflow: clip;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   15) المزايا (perks) — أشكال عضوية غير متماثلة
+   ════════════════════════════════════════════════════════════════ */
+.rq-features {
+  padding-block: 72px 24px;
+}
+
+.rq-features__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+}
+
+.rq-perk {
+  padding: 30px 26px;
+  border-radius: 30px 30px 30px 10px;
+  background: var(--rq-paper);
+  box-shadow: var(--rq-shadow-soft);
+  transition: transform 0.4s var(--rq-ease-sig), box-shadow 0.4s var(--rq-ease-std);
+
+  &:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--rq-shadow-lift);
+  }
+
+  &:nth-child(3n + 2) .rq-perk__icon {
+    background: var(--rq-action-soft);
+    color: var(--rq-action-deep);
+  }
+
+  &:nth-child(3n + 3) .rq-perk__icon {
+    background: var(--rq-sand-2);
+    color: var(--rq-ink-2);
+  }
+}
+
+.rq-perk__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 18px;
+  border-radius: 50% 50% 50% 15px;
+  background: var(--rq-sage-soft);
+  color: var(--rq-sage-deep);
+  font-size: 1.5rem;
+
+  i {
+    line-height: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rq-perk__icon {
+    animation: rq-float-y 5.6s ease-in-out infinite;
+    will-change: transform;
+  }
+  .rq-perk:nth-child(2) .rq-perk__icon {
+    animation-delay: 0.8s;
+  }
+  .rq-perk:nth-child(3) .rq-perk__icon {
+    animation-delay: 1.6s;
+  }
+  .rq-perk:nth-child(4) .rq-perk__icon {
+    animation-delay: 2.4s;
+  }
+}
+
+.rq-perk__title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.rq-perk__text {
+  margin-top: 7px;
+  font-size: 0.92rem;
+  color: var(--rq-ink-2);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   16) البلوك المميّز — «ملف رفيقك»
+       التوصيات مقاس ووزن فقط + تنويه صريح بعدم استبدال الطبيب البيطري.
+   ════════════════════════════════════════════════════════════════ */
+.rq-profile {
+  position: relative;
+  overflow: clip;
+  margin-top: 64px;
+  padding: 56px 48px;
+  border-radius: 52px 52px 52px 18px;
+  background: linear-gradient(158deg, var(--rq-sage) 0%, var(--rq-sage-deep) 100%);
+  color: #eaf3ee;
+}
+
+.rq-profile__grid {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.rq-profile__title {
+  font-size: clamp(1.7rem, 3vw, 2.7rem);
+  font-weight: 900;
+  line-height: 1.28;
+  color: #fff;
+  margin: 0;
+
+  em {
+    font-style: normal;
+    color: var(--rq-action-tint);
+  }
+}
+
+.rq-profile__sub {
+  margin-top: 14px;
+  max-width: 430px;
+  font-size: 1.02rem;
+  line-height: 1.9;
+  color: rgba(234, 243, 238, 0.82);
+}
+
+.rq-profile__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 24px;
+  max-width: 430px;
+  font-size: 0.88rem;
+  line-height: 1.8;
+  color: rgba(234, 243, 238, 0.74);
+
+  svg {
+    flex: none;
+    margin-top: 5px;
+    opacity: 0.72;
+  }
+}
+
+.rq-picker {
+  padding: 30px 30px 26px;
+  border-radius: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.rq-picker__row {
+  margin-bottom: 22px;
+}
+
+.rq-picker__legend {
+  display: block;
+  margin-bottom: 11px;
+  font-family: var(--rq-font-head);
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.rq-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.rq-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--rq-r-pill);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #eaf3ee;
+  font-family: var(--rq-font-body);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.6;
+  cursor: pointer;
+  transition: background-color var(--rq-t-color) var(--rq-ease-color),
+    border-color var(--rq-t-color) var(--rq-ease-color),
+    color var(--rq-t-color) var(--rq-ease-color),
+    transform var(--rq-t-transform) var(--rq-ease-sig);
+
+  svg {
+    flex: none;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--rq-action-tint);
+    outline-offset: 2px;
+  }
+
+  &[aria-pressed="true"] {
+    background: var(--rq-action);
+    border-color: var(--rq-action);
+    color: #fff;
+  }
+}
+
+.rq-picker__out {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.rq-picker__out-ic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50% 50% 50% 14px;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--rq-action-tint);
+}
+
+.rq-picker__out-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  color: rgba(234, 243, 238, 0.6);
+}
+
+.rq-picker__out-title {
+  display: block;
+  font-family: var(--rq-font-head);
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.rq-picker__out-text {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: rgba(234, 243, 238, 0.8);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   17) صندوق العرض + العدّاد
+   ════════════════════════════════════════════════════════════════ */
+.rq-offer {
+  padding-block: 64px;
+}
+
+.rq-offer__box {
+  position: relative;
+  display: block;
+  overflow: clip;
+  padding: 56px 48px;
+  border-radius: 52px 52px 18px 52px;
+  color: var(--rq-sand);
+  background:
+    radial-gradient(circle 320px at 90% 10%, rgba(233, 121, 58, 0.22), transparent 70%),
+    radial-gradient(circle 260px at 6% 92%, rgba(63, 111, 95, 0.3), transparent 70%),
+    linear-gradient(150deg, #332821 0%, var(--rq-ink) 60%, #221a15 100%);
+  transition: box-shadow var(--rq-t-large) var(--rq-ease-std);
+
+  &:hover {
+    box-shadow: var(--rq-shadow-lift);
+  }
+}
+
+.rq-offer__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: clip;
+  opacity: 0.22;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.rq-offer__grid {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.rq-offer__text {
+  display: block;
+}
+
+.rq-offer__title {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--rq-font-head);
+  font-size: clamp(1.8rem, 3.2vw, 2.9rem);
+  font-weight: 900;
+  line-height: 1.26;
+  color: #fff;
+
+  em {
+    display: block;
+    font-style: normal;
+    color: var(--rq-action-tint);
+  }
+}
+
+.rq-offer__desc {
+  display: block;
+  margin-top: 14px;
+  max-width: 440px;
+  font-size: 1rem;
+  line-height: 1.9;
+  color: rgba(247, 241, 231, 0.78);
+}
+
+.rq-offer__cta {
+  margin-top: 26px;
+}
+
+.rq-count {
+  display: block;
+  text-align: center;
+}
+
+.rq-count__note {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: rgba(247, 241, 231, 0.6);
+}
+
+.rq-count__row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.rq-count__cell {
+  position: relative;
+  display: block;
+  width: 118px;
+  padding: 20px 0 14px;
+  border-radius: 28px;
+  border: 1px solid rgba(247, 241, 231, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  text-align: center;
+}
+
+.rq-count__ring {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  pointer-events: none;
+  opacity: 0.55;
+  color: var(--rq-action);
+
+  circle {
+    transition: stroke-dashoffset 0.35s linear;
+  }
+}
+
+.rq-count__cell:nth-of-type(3) .rq-count__ring {
+  color: var(--rq-sage-mist);
+}
+.rq-count__cell:nth-of-type(5) .rq-count__ring {
+  color: var(--rq-sand-2);
+}
+
+.rq-count__num {
+  position: relative;
+  z-index: 1;
+  display: block;
+  font-family: var(--rq-font-head);
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.rq-count__label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: rgba(247, 241, 231, 0.62);
+}
+
+.rq-count__sep {
+  font-family: var(--rq-font-head);
+  font-size: 2rem;
+  font-weight: 800;
+  color: rgba(247, 241, 231, 0.35);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   18) المنتجات — الشكل العضوي على بطاقات سلة كما هي وظيفياً
+   ════════════════════════════════════════════════════════════════ */
+.rq-featured,
+.rq-products {
+  padding-block: 64px 24px;
+}
+
+.rq-tabs {
+  .tab-trigger {
+    font-weight: 800;
+  }
+}
+
+salla-product-card,
+custom-salla-product-card {
+  .s-product-card-entry,
+  &.s-product-card-entry {
+    border-radius: var(--rq-r-card);
+    overflow: clip;
+    box-shadow: var(--rq-shadow-soft);
+    transition: transform 0.45s var(--rq-ease-sig), box-shadow 0.45s var(--rq-ease-std);
+  }
+
+  .s-product-card-image {
+    position: relative;
+    overflow: clip;
+    border-radius: 28px 28px 28px 10px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  salla-product-card:hover .s-product-card-entry,
+  custom-salla-product-card:hover .s-product-card-entry,
+  .s-product-card-entry:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--rq-shadow-lift);
+  }
+}
+
+/* زر السلة داخل البطاقة: شكل مخلبي يميل عند المرور */
+.s-product-card-entry .s-button-element,
+.s-product-card-entry .s-product-card-add-to-cart {
+  border-radius: var(--rq-r-pill);
+  font-weight: 800;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   19) التقييمات
+   ════════════════════════════════════════════════════════════════ */
+.rq-reviews {
+  padding-block: 64px;
+}
+
+.rq-tgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.rq-tcard {
+  position: relative;
+  padding: 34px 30px;
+  border-radius: var(--rq-r-card-rev);
+  background: var(--rq-paper);
+  box-shadow: var(--rq-shadow-soft);
+  transition: transform 0.45s var(--rq-ease-sig), box-shadow 0.45s var(--rq-ease-std);
+
+  &:hover {
+    transform: translateY(-9px);
+    box-shadow: var(--rq-shadow-lift);
+  }
+}
+
+.rq-tcard__quote {
+  position: absolute;
+  top: 24px;
+  inset-inline-end: 26px;
+  color: var(--rq-sage-soft);
+  pointer-events: none;
+}
+
+.rq-tcard__stars {
+  margin-bottom: 14px;
+  color: var(--rq-action);
+}
+
+.rq-tcard__text {
+  position: relative;
+  z-index: 1;
+  font-size: 1rem;
+  line-height: 1.9;
+  color: var(--rq-ink);
+}
+
+.rq-tcard__who {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(42, 33, 27, 0.09);
+}
+
+.rq-tcard__ava {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  overflow: clip;
+  border-radius: var(--rq-r-blob);
+  font-family: var(--rq-font-head);
+  font-size: 1.2rem;
+  font-weight: 800;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.rq-tcard__ava--1 {
+  background: linear-gradient(135deg, var(--rq-sage-soft), var(--rq-sage-mist));
+  color: var(--rq-sage-deep);
+}
+.rq-tcard__ava--2 {
+  background: linear-gradient(135deg, var(--rq-action-soft), #f0a272);
+  color: #8a3d10;
+}
+.rq-tcard__ava--3 {
+  background: linear-gradient(135deg, var(--rq-sand-2), #c9b294);
+  color: #4a3a28;
+}
+
+.rq-tcard__name {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--rq-ink);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   20) الفوتر
+   ════════════════════════════════════════════════════════════════ */
+.rq-footer {
+  position: relative;
+  margin-top: 48px;
+  border-radius: 56px 56px 0 0;
+  background: var(--rq-ink);
+  color: rgba(247, 241, 231, 0.72);
+
+  h3,
+  h4 {
+    color: #fff;
+  }
+
+  a {
+    transition: color var(--rq-t-color) var(--rq-ease-color),
+      padding-inline-start var(--rq-t-transform) var(--rq-ease-sig);
+
+    &:hover {
+      color: var(--rq-action);
+    }
+  }
+}
+
+.rq-footer__halo {
+  position: absolute;
+  top: -140px;
+  inset-inline-end: -120px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(63, 111, 95, 0.35), transparent 68%);
+}
+
+.rq-footer .store-footer__inner {
+  position: relative;
+  z-index: 2;
+  padding-top: 66px;
+}
+
+.rq-footer__grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+  gap: 44px;
+  padding-bottom: 52px;
+}
+
+.rq-footer__logo {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 18px;
+}
+
+.rq-footer__mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  overflow: clip;
+  border-radius: var(--rq-r-blob-2);
+  background: linear-gradient(140deg, var(--rq-sage) 0%, var(--rq-sage-deep) 100%);
+  color: var(--rq-sand);
+  box-shadow: 0 10px 22px -8px rgba(44, 82, 69, 0.55);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.rq-footer__name {
+  font-size: 1.6rem;
+  font-weight: 900;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.rq-footer__tagline {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: rgba(247, 241, 231, 0.5);
+}
+
+.rq-footer__about {
+  font-size: 0.95rem;
+  line-height: 1.9;
+}
+
+.rq-footer__tax-label {
+  color: rgba(247, 241, 231, 0.55);
+}
+
+.rq-footer__col-title {
+  margin-bottom: 18px;
+  font-family: var(--rq-font-head);
+  font-size: 1.16rem;
+  font-weight: 800;
+}
+
+.rq-footer__bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-block: 22px;
+  border-top: 1px solid rgba(247, 241, 231, 0.12);
+  font-size: 0.87rem;
+  font-weight: 700;
+}
+
+.rq-footer__care {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding-bottom: 26px;
+  font-size: 0.78rem;
+  line-height: 1.8;
+  color: rgba(247, 241, 231, 0.45);
+
+  svg {
+    flex: none;
+    margin-top: 4px;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   21) الأداء (موجز §14): content-visibility للبلوكات أسفل الطيّة
+       ×7 في أداء الرسم. نستثني ما يحوي سلايدر (swiper يقيس العرض عند
+       التهيئة)؛ لو لم يدعم المتصفح :has() سقطت القاعدة كاملة — تدهور آمن.
+   ════════════════════════════════════════════════════════════════ */
+.rq-cv:not(:has(salla-slider)):not(:has(.swiper)) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   22) الاستجابة
+   ════════════════════════════════════════════════════════════════ */
+@media (max-width: 1023px) {
+  .rq-profile__grid,
+  .rq-offer__grid {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .rq-footer__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .rq-profile {
+    padding: 40px 28px;
+    border-radius: 40px 40px 40px 14px;
+  }
+
+  .rq-offer__box {
+    padding: 40px 28px;
+    border-radius: 40px 40px 14px 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  .rq-sec-head {
+    margin-bottom: 30px;
+  }
+
+  .rq-sec-head--center h2::before,
+  .rq-sec-head--center h2::after {
+    width: 20px;
+  }
+
+  .rq-hero__cta .rq-btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .rq-footer__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rq-footer,
+  .rq-profile {
+    border-radius: 34px 34px 0 0;
+  }
+
+  .rq-profile {
+    border-radius: 34px 34px 34px 12px;
+  }
+
+  .rq-count__cell {
+    width: 92px;
+    padding: 14px 0 10px;
+  }
+
+  .rq-count__num {
+    font-size: 1.9rem;
+  }
+
+  .rq-marquee--brands {
+    --rq-mq-gap: 1rem;
+  }
+
+  .rq-brand {
+    width: 142px;
+  }
+
+  .rq-paw {
+    display: none; /* آثار المخالب زخرفية — نوفّرها على الشاشات الصغيرة */
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   23) الحارس الأهم — prefers-reduced-motion بصرامة
+       نحترم التفضيل قبل أي أثر بصري.
+   ════════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .rq-reveal,
+  .rq-paw,
+  .rq-dot::after,
+  .rq-perk__icon,
+  .rq-marquee__track,
+  salla-product-card,
+  custom-salla-product-card {
+    animation: none !important;
+  }
+
+  /* لمعة الأزرار والكوبونات تختفي تماماً */
+  .rq-btn--action::before {
+    display: none;
+  }
+
+  .rq-reveal,
+  img.rq-img,
+  .lazy__bg {
+    opacity: 1 !important;
+    translate: none !important;
+    scale: none !important;
+    transition: none !important;
+  }
+
+  /* الماركي يتوقف ويصير قابلاً للتمرير يدوياً، وقناع التلاشي يُرفع
+     كي لا تختفي الحواف على مستخدم يمرّره بنفسه */
+  .rq-marquee__viewport {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .rq-marquee__toggle {
+    display: none;
+  }
+
+  .rq-ribbon-band {
+    rotate: none;
+    scale: 1;
+  }
+
+  .rq-magnetic {
+    translate: none;
+    transition: none;
+  }
+
+  .rq-spotlight__veil {
+    display: none;
+  }
+
+  .rq-brand:hover,
+  .rq-perk:hover,
+  .rq-tcard:hover,
+  .rq-btn:hover,
+  .rq-chip:hover,
+  salla-product-card:hover .s-product-card-entry,
+  custom-salla-product-card:hover .s-product-card-entry {
+    transform: none;
+  }
+}

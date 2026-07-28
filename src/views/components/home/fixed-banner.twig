@@ -7,28 +7,87 @@
 | image.small_url | ?string |                                                                  |
 | position        | Int     | Sorting number start from zero                                   |
 
+رفيق (Rafeeq Pets) — صندوق العرض من النموذج: بطاقة عضوية داكنة بكشّاف يتبع
+المؤشر + كوبون بلمعة قطرية دائمة + عدّاد بحلقات SVG وأرقام جدولية (tabular-nums).
+العدّاد يعرض «الوقت المتبقي من اليوم» — حقيقة زمنية لا وعد تسويقي.
+صورة التاجر تصير خلفية الصندوق مع بريق مرور. الرابط والصورة يبقيان وظيفيَّين.
 #}
-<section data-testid="store-home-fixed-banner" class="s-block s-block--fixed-banner wide-placeholder">
+<section data-testid="store-home-fixed-banner" class="s-block s-block--fixed-banner wide-placeholder rq-offer rq-cv">
     <div class="container">
-        {% set alt_text = image.alt|trim ? image.alt : 'fixed banner' %}
-        <a href="{{ url }}" class="banner banner--fixed overflow-hidden" aria-label="Banner {{ alt_text }}">
-            <picture>
-                {% if image.small_url %}
-                    <source
-                        media="(max-width: 767px)"
-                        srcset="{{ image.small_url }}"
+        {% set rq_offer_title = image.alt|default('')|trim ?: trans('rafeeq.offer_title') %}
+
+        <a href="{{ url }}" class="rq-offer__box rq-spotlight" aria-label="{{ rq_offer_title }}">
+
+            {# صورة التاجر كخلفية خافتة خلف الطبقة الدافئة #}
+            <span class="rq-offer__bg rq-shine" aria-hidden="true">
+                <picture>
+                    {% if image.small_url %}
+                        <source media="(max-width: 767px)" srcset="{{ image.small_url }}"/>
+                    {% endif %}
+                    <img
+                        width="1200"
+                        height="300"
+                        src="{{ image.url }}"
+                        loading="lazy"
+                        alt=""
+                        fetchpriority="high"
                     />
-                {% endif %}
-                <img
-                    width="1200"
-                    height="300"
-                    src="{{ image.url }}"
-                    loading="lazy"
-                    alt="{{ alt_text }}"
-                    style="height:auto;max-width:100%;object-fit: contain;"
-                    fetchpriority="high"
-                />
-            </picture>
+                </picture>
+            </span>
+
+            <span class="rq-offer__grid">
+                <span class="rq-offer__text">
+                    <span class="rq-eyebrow rq-eyebrow--warm">
+                        <svg width="14" height="13" viewBox="0 0 35 32" fill="currentColor" aria-hidden="true"><ellipse cx="7.6" cy="13" rx="3.4" ry="4.4" transform="rotate(-25 7.6 13)"/><ellipse cx="14.6" cy="9" rx="3.5" ry="4.7"/><ellipse cx="21.6" cy="9.5" rx="3.5" ry="4.7"/><ellipse cx="27.6" cy="14.5" rx="3.3" ry="4.3" transform="rotate(25 27.6 14.5)"/><path d="M17.6 16.4c5 0 8.7 3.5 8.7 7.3 0 3.4-3 5.4-6.2 5.4-1.3 0-1.9.6-2.5.6s-1.2-.6-2.5-.6c-3.2 0-6.2-2-6.2-5.4 0-3.8 3.7-7.3 8.7-7.3z"/></svg>
+                        {{ trans('rafeeq.offer_eyebrow') }}
+                    </span>
+
+                    <span class="rq-offer__title">
+                        {{ rq_offer_title }}
+                        <em>{{ trans('rafeeq.offer_highlight') }}</em>
+                    </span>
+
+                    <span class="rq-offer__desc">{{ trans('rafeeq.offer_desc') }}</span>
+
+                    <span class="rq-offer__cta rq-btn rq-btn--action">
+                        {{ trans('rafeeq.offer_cta') }}
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                    </span>
+                </span>
+
+                {# العدّاد: الوقت المتبقي من اليوم — يقوده rafeeq-effects.js #}
+                <span class="rq-count" data-rq-countdown>
+                    <span class="rq-count__note">{{ trans('rafeeq.offer_timer_note') }}</span>
+                    <span class="rq-count__row">
+                        <span class="rq-count__cell">
+                            <svg class="rq-count__ring" width="112" height="112" viewBox="0 0 112 112" fill="none" aria-hidden="true">
+                                <circle cx="56" cy="56" r="50" stroke="currentColor" stroke-opacity=".16" stroke-width="3"/>
+                                <circle data-rq-ring="h" cx="56" cy="56" r="50" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="0" transform="rotate(-90 56 56)"/>
+                            </svg>
+                            <b class="rq-count__num" data-rq-unit="h">00</b>
+                            <span class="rq-count__label">{{ trans('rafeeq.hours') }}</span>
+                        </span>
+                        <span class="rq-count__sep" aria-hidden="true">:</span>
+                        <span class="rq-count__cell">
+                            <svg class="rq-count__ring" width="112" height="112" viewBox="0 0 112 112" fill="none" aria-hidden="true">
+                                <circle cx="56" cy="56" r="50" stroke="currentColor" stroke-opacity=".16" stroke-width="3"/>
+                                <circle data-rq-ring="m" cx="56" cy="56" r="50" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="0" transform="rotate(-90 56 56)"/>
+                            </svg>
+                            <b class="rq-count__num" data-rq-unit="m">00</b>
+                            <span class="rq-count__label">{{ trans('rafeeq.minutes') }}</span>
+                        </span>
+                        <span class="rq-count__sep" aria-hidden="true">:</span>
+                        <span class="rq-count__cell">
+                            <svg class="rq-count__ring" width="112" height="112" viewBox="0 0 112 112" fill="none" aria-hidden="true">
+                                <circle cx="56" cy="56" r="50" stroke="currentColor" stroke-opacity=".16" stroke-width="3"/>
+                                <circle data-rq-ring="s" cx="56" cy="56" r="50" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="0" transform="rotate(-90 56 56)"/>
+                            </svg>
+                            <b class="rq-count__num" data-rq-unit="s">00</b>
+                            <span class="rq-count__label">{{ trans('rafeeq.seconds') }}</span>
+                        </span>
+                    </span>
+                </span>
+            </span>
         </a>
     </div>
 </section>

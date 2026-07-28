@@ -4,39 +4,65 @@
 | component                      | object  | Contains merchant settings for fields from twilight.json `component` section |
 | component.brands               | Brand[] | list of selected brands @see views/pages/brands/single.twig                  |
 | position                       | int     | Sorting number start from zero                                               |
+
+رفيق (Rafeeq Pets) — جدار الماركات كشريط متحرك بطيء (60s) بقناع تلاشي الحواف،
+كل ماركة داخل بطاقة عضوية غير متماثلة مع بريق مرور. زر إيقاف حقيقي (WCAG 2.2.2)
+ووعي RTL عبر --dir. حلقة `component.brands` وروابطها تبقى كما هي وظيفياً.
 #}
 {% set display_all_url = theme.settings.get('is_more_button_enabled') %}
-<section data-testid="store-home-brands" class="s-block s-block--logos-slider s-block--full-bg bg-gray-100 pt-8 sm:pt-12 pb-8 sm:pb-20">
+<section data-testid="store-home-brands" class="s-block s-block--logos-slider s-block--full-bg rq-brands rq-cv">
     <div class="container">
-    
-        {% if component.title or component.show_all %}
-          <div class="s-block__title">
-            {% if component.title %}
-              <div class="right-side">
-                <h2>{{ component.title }}</h2>
-                {# <p>عنوان فرعي توصيفي صغير</p> #}
-              </div>
-            {% endif %}
+        <div class="rq-sec-head">
+            <div class="rq-sec-head__text">
+                <span class="rq-eyebrow">
+                    <svg width="14" height="13" viewBox="0 0 35 32" fill="currentColor" aria-hidden="true"><ellipse cx="7.6" cy="13" rx="3.4" ry="4.4" transform="rotate(-25 7.6 13)"/><ellipse cx="14.6" cy="9" rx="3.5" ry="4.7"/><ellipse cx="21.6" cy="9.5" rx="3.5" ry="4.7"/><ellipse cx="27.6" cy="14.5" rx="3.3" ry="4.3" transform="rotate(25 27.6 14.5)"/><path d="M17.6 16.4c5 0 8.7 3.5 8.7 7.3 0 3.4-3 5.4-6.2 5.4-1.3 0-1.9.6-2.5.6s-1.2-.6-2.5-.6c-3.2 0-6.2-2-6.2-5.4 0-3.8 3.7-7.3 8.7-7.3z"/></svg>
+                    {{ trans('rafeeq.brands_eyebrow') }}
+                </span>
+                <h2>{{ component.title|default('')|trim ?: trans('rafeeq.brands_title') }}</h2>
+            </div>
             {% if display_all_url %}
-              <a href="{{ link('brands') }}" class="s-block__display-all"> {{ trans('blocks.home.display_all') }} <i class="sicon-arrow-left"></i></a>
+                <a href="{{ link('brands') }}" class="rq-sec-link">
+                    {{ trans('blocks.home.display_all') }}
+                    <i class="sicon-arrow-left" aria-hidden="true"></i>
+                </a>
             {% endif %}
-          </div>
-        {% endif %}
-
-        <div class="grid grid-cols-2 {{ component.brands|length > 5 ? 'md:grid-cols-4' : 'md:grid-cols-5' }} grid-flow-row gap-4 lg:gap-8">
-            {% for brand in component.brands %}
-                {% if loop.first or loop.index0%3==0 %}
-                    <a href="{{ brand.url }}"
-                       class="brand-item {{ component.brands|length > 5  ? 'sm:row-span-2 sm:h-auto': '' }}">
-                        <img class="max-h-full" width="400" height="300" src="{{ brand.logo }}" alt="{{ brand.name }}"/>
-                    </a>
-                {% else %}
-                    <a href="{{ brand.url }}"
-                       class="brand-item">
-                        <img class="max-h-full" width="400" height="300" src="{{ brand.logo }}" alt="{{ brand.name }}"/>
-                    </a>
-                {% endif %}
-            {% endfor %}
         </div>
     </div>
+
+    {% if component.brands|length %}
+        <div class="rq-marquee rq-marquee--brands" role="group" aria-label="{{ trans('rafeeq.marquee_label') }}">
+            <div class="rq-marquee__viewport">
+                <div class="rq-marquee__track">
+                    {% for rq_copy in 0..1 %}
+                        {# النسخة الثانية مخفية عن قارئ الشاشة وخارج مسار التركيز #}
+                        <div class="rq-marquee__group" {{ rq_copy ? 'aria-hidden="true"' : '' }}>
+                            {% for brand in component.brands %}
+                                <a href="{{ brand.url }}"
+                                   class="rq-brand rq-shine"
+                                   {{ rq_copy ? 'tabindex="-1"' : '' }}>
+                                    {% if brand.logo %}
+                                        <span class="rq-brand__art">
+                                            <img src="{{ brand.logo }}" alt="{{ brand.name }}" width="120" height="72" loading="lazy"/>
+                                        </span>
+                                    {% endif %}
+                                    <span class="rq-brand__name">{{ brand.name }}</span>
+                                </a>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            {# WCAG 2.2.2 (مستوى A): الإيقاف عند المرور وحده غير مقبول — زر حقيقي #}
+            <button type="button"
+                    class="rq-marquee__toggle"
+                    aria-pressed="false"
+                    data-rq-marquee-toggle
+                    data-label-pause="{{ trans('rafeeq.pause_motion') }}"
+                    data-label-play="{{ trans('rafeeq.resume_motion') }}">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4.5" height="16" rx="1.6"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.6"/></svg>
+                <span data-rq-marquee-label>{{ trans('rafeeq.pause_motion') }}</span>
+            </button>
+        </div>
+    {% endif %}
 </section>
