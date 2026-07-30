@@ -2182,3 +2182,82 @@ html:has(#app[data-rq-surface="night"]) {
 #app .rq-count.is-ended .rq-count__cell {
   opacity: 0.6;
 }
+
+/* ════════════════════════════════════════════════════════════════
+   23) وضوح الفوتر — تباين النص والأيقونات
+       المعيار: نص ‎≥ 4.5:1‎ · أيقونة ‎≥ 3:1‎.
+
+       سطح الفوتر حبريّ ‎--rq-ink‎ (#2a211b) في كل أوضاع ‎rq_surface‎
+       (السطح الليلي لا يقلب ‎--rq-ink‎ عمداً)، لكن أساس «رائد» يفرض
+       فوقه ثلاثة ألوان لا تتبع هذا السطح:
+         • ‎.store-footer__inner‎ → ‎bg-dark‎ (#1D1F1F): لوح ثانٍ فوق الحبر.
+         • ‎.copyright-text p‎ → ‎text-gray-700‎ (#374151) = 1.53:1.
+         • ‎.footer-is-light .store-footer‎ (0,2,0) يغلب ‎.rq-footer‎ (0,1,0)
+           فيقلب الخلفية رمادياً فاتحاً بينما تبقى العناوين بيضاء = 1.02:1.
+       لذلك نثبّت السطح والمقدّمة على خصوصية ‎#app‎ فيبقى الفوتر لوحاً
+       حبرياً واحداً في حالتَي ‎footer_is_dark‎، ثم نرفع ما يقل عن المعيار.
+
+       أيقونات ‎salla-social‎ و‎salla-contacts‎ متجهة وترث ‎fill: currentColor‎
+       من أساس سلة ⇒ تتبع لون الفوتر وحدها ولا تحتاج تدخّلاً.
+       أما صور الألوان الثابتة (شارة الثقة · الشهادة الضريبية · شارات
+       متاجر التطبيقات) فلا تقبل ‎currentColor‎ ⇒ لوحة بيضاء خلفها بدل
+       إعادة تلوينها. وسائل الدفع تأتي أصلاً على ‎.s-payments-list-item‎
+       بخلفية بيضاء من أساس سلة ⇒ سليمة بلا قاعدة هنا.
+   ════════════════════════════════════════════════════════════════ */
+#app .rq-footer {
+  background: var(--rq-ink);
+  color: rgba(247, 241, 231, 0.72); /* 7.9:1 */
+}
+
+/* لوح «رائد» الداكن الثاني يُزاح فيعود الفوتر إلى الحبر وحده */
+#app .rq-footer .store-footer__inner {
+  background: transparent;
+}
+
+/* ⚠️ العطب الأكبر: ‎body#app h3‎ (1,0,2) يغلب ‎.rq-footer h3‎ (0,1,1) لأن
+   المُعرِّف يسبق أي عدد من الكلاسات، فكانت كل عناوين الفوتر — اسم المتجر
+   وعناوين الأعمدة وعنوانا ‎salla-contacts‎ و‎salla-apps-icons‎ — تأخذ
+   ‎--rq-ink-text‎ = #2a211b وهو نفسه ‎--rq-ink‎ خلفية الفوتر ⇒ 1.00:1،
+   نصّ غير مرئي في وضعَي ‎sand‎ و‎warm‎ (والليلي وحده كان يقلب
+   ‎--rq-ink-text‎ فينجو). قاعدة (1,1,1) هنا تغلبها في الأوضاع الأربعة. */
+#app .rq-footer h3,
+#app .rq-footer h4 {
+  color: #fff; /* 15.8:1 */
+}
+
+/* حقوق النشر: كانت ‎text-gray-700‎ = 1.53:1 */
+#app .rq-footer .copyright-text,
+#app .rq-footer .copyright-text * {
+  color: rgba(247, 241, 231, 0.82); /* 9.9:1 */
+}
+
+/* جملة الشعار كانت 4.6:1 على 12px، وتنويه العناية كان 3.98:1 */
+#app .rq-footer .rq-footer__tagline,
+#app .rq-footer .rq-footer__care {
+  color: rgba(247, 241, 231, 0.62); /* 6.2:1 — وأيقونة التنويه ترث currentColor */
+}
+
+/* لون الفعل عند المرور: «سلمي» يهبط إلى 2.7:1 و«طينيّ» إلى 3.7:1 على
+   الحبر، فنمزجهما ببياض حتى تعبر خيارات ‎rq_accent‎ كلها حدّ 4.5:1.
+   المتصفح بلا ‎color-mix()‎ يُسقط السطر الثاني ويبقى على الأول. */
+#app .rq-footer a:hover {
+  color: var(--rq-action);
+  color: color-mix(in srgb, var(--rq-action) 62%, #fff); /* 6.0:1 – 8.5:1 */
+  opacity: 1; /* يبطل ‎hover:opacity-75‎ من الأساس: كان يقتطع ربع التباين */
+}
+
+/* لوحة فاتحة تحت الصور ذات الألوان الثابتة — لا إعادة تلوين لها */
+#app .rq-footer .s-apps-icons-item {
+  display: inline-flex;
+  padding: 4px 6px;
+  border-radius: 10px;
+  background: #fff;
+}
+
+#app .rq-footer .s-trust-badges-image[src*='commercial-register'],
+#app .rq-footer .s-trust-badges-image[src*='/freelance.'],
+#app .rq-footer .rq-footer__badges .load-img-onclick img {
+  padding: 2px;
+  border-radius: 6px;
+  background: #fff;
+}
