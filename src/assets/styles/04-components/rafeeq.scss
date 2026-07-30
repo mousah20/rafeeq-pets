@@ -897,18 +897,14 @@ salla-count-down,
 }
 
 /* ════════════════════════════════════════════════════════════════
-   13) شريط الوعود المتحرك — الميلان بخاصية rotate المستقلة
-       كي لا تتصارع مع transform المتحرك في المسار.
+   13) شريط الوعود المتحرك — أفقي مستوٍ.
    ════════════════════════════════════════════════════════════════ */
 .rq-ribbon-band {
   position: relative;
   z-index: 5;
-  margin-top: -14px;
   padding-block: 15px;
   background: var(--rq-ink);
   color: var(--rq-sand);
-  rotate: -1.1deg;
-  scale: 1.03; /* تغطية زوايا الميلان */
   overflow: clip;
   box-shadow: 0 18px 36px -18px rgba(42, 33, 27, 0.8);
 }

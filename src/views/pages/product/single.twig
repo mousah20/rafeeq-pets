@@ -99,9 +99,9 @@
     #}
     <div class="s-blocks-wrapper s-before-product-info !mt-0">{% hook 'product.single.before_product_info' %}</div>
 
-    <div class="container container--product-details">
+    <div class="container container--product-details rq-product">
         <div class="flex flex-col items-start md:flex-row" id="product-{{ product.id }}">
-            <div class="sidebar md:sticky top-24 w-full md:!w-2/4 rtl:ml-8 ltr:mr-8 mb-5 md:mb-0 overflow-hidden shrink-0">
+            <div class="sidebar rq-product__gallery md:sticky top-24 w-full md:!w-2/4 rtl:ml-8 ltr:mr-8 mb-5 md:mb-0 overflow-hidden shrink-0">
                 {% set has_many_images = product.images|length > 1 %}
                 <salla-slider
                         data-testid="store-product-image-slider"
@@ -193,8 +193,16 @@
                 </salla-slider>
             </div>
 
-            <div class="main-content md:sticky md:overflow-hidden top-24 w-full md:w-2/4">
+            <div class="main-content rq-product__info md:sticky md:overflow-hidden top-24 w-full md:w-2/4">
                 {% hook 'product:single.description.start' %}
+
+                {# سطر تمهيدي بهوية رفيق — بيانات حقيقية فقط (اسم التصنيف) بلا أي نص مختلق #}
+                {% if product.category.name %}
+                    <a href="{{ product.category.url }}" class="rq-eyebrow rq-product__kicker">
+                        <svg width="14" height="13" viewBox="0 0 35 32" fill="currentColor" aria-hidden="true"><ellipse cx="7.6" cy="13" rx="3.4" ry="4.4" transform="rotate(-25 7.6 13)"/><ellipse cx="14.6" cy="9" rx="3.5" ry="4.7"/><ellipse cx="21.6" cy="9.5" rx="3.5" ry="4.7"/><ellipse cx="27.6" cy="14.5" rx="3.3" ry="4.3" transform="rotate(25 27.6 14.5)"/><path d="M17.6 16.4c5 0 8.7 3.5 8.7 7.3 0 3.4-3 5.4-6.2 5.4-1.3 0-1.9.6-2.5.6s-1.2-.6-2.5-.6c-3.2 0-6.2-2-6.2-5.4 0-3.8 3.7-7.3 8.7-7.3z"/></svg>
+                        {{ product.category.name }}
+                    </a>
+                {% endif %}
 
                 {% if product.brand.name %}
                     <div class="product-brand mb-5 w-12">
@@ -207,7 +215,7 @@
                     </div>
                 {% endif %}
 
-                <h1 data-testid="store-product-title" class="text-xl md:text-2xl leading-10 font-bold mb-6 text-gray-800">{{ product.name }}</h1>
+                <h1 data-testid="store-product-title" class="rq-product__title text-xl md:text-2xl leading-10 font-bold mb-6 text-gray-800">{{ product.name }}</h1>
 
                 {% if product.subtitle %}
                     <h2 class="product-entry__sub-title text-sm text-gray-500 leading-6 mb-2.5">
@@ -224,7 +232,7 @@
                     <small class="color-grey">{{ trans('pages.products.tax_included') }}</small>
                 {% endif %}
                 {# Price #}
-                <div data-testid="store-product-price" class="flex whitespace-nowrap gap-4 items-center">
+                <div data-testid="store-product-price" class="rq-product__price flex whitespace-nowrap gap-4 items-center">
                   <div class="{{ product.is_on_sale ? '' : 'hidden' }} space-x-2 rtl:space-x-reverse whitespace-nowrap">
                       <p class="text-red-800 font-bold text-xl inline-block">{{product.sale_price|money}}</p>
                       <span class="text-gray-500 line-through">{{product.regular_price|money}}</span>
@@ -283,7 +291,7 @@
                 </div>
 
                 {% if product.sold_quantity or product.can_show_remained_quantity %}
-                    <div class="bg-white py-2.5 mb-5 rounded-md inline-flex text-sm">
+                    <div class="rq-chip bg-white py-2.5 mb-5 rounded-md inline-flex text-sm">
                         {% if product.sold_quantity %}
                             <div class="px-4 !text-red-800">
                                 <i class="sicon-fire rtl:ml-1.5 ltr:mr-1.5"></i> {{ trans('pages.products.sold') }}
@@ -300,7 +308,7 @@
                     </div>
                 {% endif %}
                 {% if product.sku %}
-                    <div class="mb-4 flex justify-between sm:grid sm:grid-cols-3 bg-white rounded-md px-4 py-2">
+                    <div class="rq-chip mb-4 flex justify-between sm:grid sm:grid-cols-3 bg-white rounded-md px-4 py-2">
                         <div class="flex items-center">
                             <i class="sicon-barcode mx-1"></i>
                             {{ trans('pages.products.sku') }}
@@ -317,7 +325,7 @@
                 {% endif %}
 
                 {% if product.show_availability %}
-                    <section class="bg-white p-5 rounded-md mb-5 last:mb-0">
+                    <section class="rq-panel bg-white p-5 rounded-md mb-5 last:mb-0">
                         <div class="center-between">
                             <label class="flex items-center text-base">
                                 <span class="sicon-location rtl:ml-1 ltr:mr-1"></span>
@@ -355,7 +363,7 @@
 
                     {% hook 'product:single.form.end' %}
 
-                    <section class="flex bg-white p-5 sm:pb-0 rounded-md rounded-b-none">
+                    <section class="rq-panel rq-panel--price flex bg-white p-5 sm:pb-0 rounded-md rounded-b-none">
                         <div class="center-between w-full">
                             <label class="form-label">
                                 <b class="block">

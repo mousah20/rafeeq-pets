@@ -105,6 +105,13 @@
     "footer_about": "A store for cat, dog, bird and small-pet supplies. We sort everything by species, life stage and weight — because the right choice starts with knowing your companion.",
     "footer_contact_title": "Contact us",
     "footer_apps_title": "Our apps",
-    "footer_care_note": "The care guide included with orders is informational only and does not replace a visit to the veterinarian."
+    "footer_care_note": "The care guide included with orders is informational only and does not replace a visit to the veterinarian.",
+
+    "page_products_kicker": "Rafeeq shelves",
+    "page_cart_kicker": "Ready to check out",
+    "page_blog_kicker": "Rafeeq journal",
+    "page_single_kicker": "Store pages",
+    "page_thanks_kicker": "Your order is on its way",
+    "account_kicker": "Your Rafeeq account"
   }
 }

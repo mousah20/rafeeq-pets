@@ -8,16 +8,17 @@
 #}
 {% extends "layouts.master" %}
 {% block content %}
-    <div class="container mb-20">
+    <div class="container rq-brands-page mb-20">
 
         {# add breadcumbs container in pages to make a space in case breadcrumbs is off #}
         <nav class="breadcrumbs w-full py-5">
             <salla-breadcrumb></salla-breadcrumb>
         </nav>
 
-        <div class="flex justify-between pt-2 pb-6">
-            <h2 class="font-bold mb-6 md:mb-0">{{ page.title }}</h2>
-        </div>
+        {% include 'pages.partials.rafeeq-page-head' with {
+            rq_kicker: trans('rafeeq.brands_eyebrow'),
+            rq_title: page.title
+        } %}
 
         {% if brands|length %}
             <!-- brands nav -->

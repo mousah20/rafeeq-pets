@@ -6,7 +6,9 @@
 | cart.total       | string  | Formatted total ex: "١٠٠ ر.س"   |
 #}
 {% set important_links = theme.settings.get('important_links') %}
-<header data-testid="store-header" class="store-header">
+{# رفيق: نفس الهيكل الوظيفي، مضاف إليه كلاس rq-header للتنسيق
+   واسم المتجر ظاهراً بجانب الشعار كما بهيدر النموذج. #}
+<header data-testid="store-header" class="store-header rq-header">
   {# Top Nav #}
   <div class="top-navbar">
     <div class="container flex justify-between">
@@ -50,13 +52,20 @@
                       <a data-testid="store-header-mobile-toggle" class="lg:hidden mburger mburger--collapse leading-none rtl:ml-4 ltr:mr-4" href="#mobile-menu" aria-label="Open-menu">
                         <i class="sicon-menu text-primary text-2xl"></i>
                       </a>
-                      <a data-testid="store-header-logo" class="navbar-brand" href="{{ store.url }}">
+                      <a data-testid="store-header-logo" class="navbar-brand rq-brand" href="{{ store.url }}">
                           <img fetchpriority="high" width="100%" height="100%" loading="eager" src="{{ store.logo|cdn(175) }}" alt="{{ store.name }} logo">
                           {% if is_page('index') %}
                             <h1 class="sr-only">{{ store.name }}</h1>
                           {% else %}
                             <h2 class="sr-only">{{ store.name }}</h2>
                           {% endif %}
+                          {# اسم المتجر وشعاره النصي — زخرفة مرئية فقط، الدلالة في العنوان المخفي أعلاه #}
+                          <span class="rq-brand__text" aria-hidden="true">
+                              <span class="rq-brand__name">{{ store.name }}</span>
+                              {% if store.slogan %}
+                                  <span class="rq-brand__sub">{{ store.slogan }}</span>
+                              {% endif %}
+                          </span>
                       </a>
                       <custom-main-menu></custom-main-menu>
                   </div>

@@ -30,7 +30,11 @@
             </nav>
             <div class="main-content w-full flex-1 lg:pt-10 max-w-3xl">
                 {% block inner_title %}
-                    <h1 class="font-bold text-lg text-center sm:rtl:text-right sm:ltr:text-left mb-2">{{ page.title }}</h1>
+                    {# رأس موحد بهوية رفيق لكل صفحات العميل — بنية النماذج والجداول تبقى كما هي #}
+                    {% include 'pages.partials.rafeeq-page-head' with {
+                        rq_kicker: trans('rafeeq.account_kicker'),
+                        rq_title: page.title
+                    } %}
                 {% endblock %}
                 {#
                 All customer pages have same header, this layout will wrap the different content.

@@ -1,0 +1,1140 @@
+/* ============================================================
+   رفيق (Rafeeq Pets) — الصفحات الداخلية
+   امتداد هوية النموذج 27 (مستلزمات الحيوانات الأليفة) إلى: الهيدر،
+   قوائم المنتجات، صفحة المنتج، السلة، الشكر، المدونة، الماركات،
+   التقييمات، الولاء، الصفحات التعريفية وصفحات العميل.
+
+   القواعد الحاكمة (نفس عهد rafeeq.scss):
+   · كل الرموز من rafeeq.scss — لا لون جديد ولا نظام موازٍ.
+     الحبر البنّي + الأخضر المريمي، ولون الفعل المشمشي وحده للفعل.
+   · المحددات بخصوصية ‎#app .rq-…‎ لتتجاوز طبقات الأساس وutilities
+     بلا أي استهداف لكلاس Tailwind بالاسم (وإلا نشأت تبعية دائرية).
+   · خلفيات الأسطح عبر ‎--rq-paper‎/‎--rq-sand‎ فتتبع خيار التاجر
+     (رملي/دافئ/ليلي/تلقائي) تلقائياً بلا قاعدة إضافية.
+   · الأشكال العضوية غير المتماثلة (‎--rq-r-card‎ وأخواتها) هي التوقيع،
+     وتتبع خيار ‎rq_radius‎ من غير كتابة أرقام جديدة.
+   · الكشف بخصائص ‎translate‎/‎scale‎ المستقلة لا ‎transform‎،
+     و‎overflow: clip‎ لا ‎hidden‎ في كل غلاف يسبق عنصر كشف.
+   · لا إعداد جديد في twilight.json — الطبقة تتبع مفاتيح التاجر القائمة.
+   · prefers-reduced-motion يسكّن كل ما يتحرك في نهاية الملف.
+   ============================================================ */
+
+/* ════════════════════════ مقاس عنوان الصفحة الداخلية ════════════════════════
+   أهدأ من عنوان قسم الرئيسية بدرجة، ويتبع مفتاح ‎rq_type_scale‎ نفسه
+   فلا يخرج عن سُلّم الثيم حين يغيّره التاجر. */
+#app {
+  --rq-h-page: clamp(1.6rem, 2.8vw, 2.6rem);
+}
+
+#app[data-rq-type="calm"] {
+  --rq-h-page: clamp(1.41rem, 2.46vw, 2.29rem);
+}
+
+#app[data-rq-type="bold"] {
+  --rq-h-page: clamp(1.82rem, 3.19vw, 2.96rem);
+}
+
+/* ════════════════════════ رأس الصفحة الموحد ════════════════════════ */
+#app .rq-page-head {
+  margin-block: 8px 36px;
+  overflow: clip; /* لا hidden: hidden ينشئ حاوية تمرير فيتجمّد view() */
+}
+
+#app .rq-page-head--center {
+  text-align: center;
+}
+
+#app .rq-page-head--center .rq-eyebrow {
+  justify-content: center;
+}
+
+/* صيغة «مقسومة»: العنوان بطرف وشريط الأدوات بالطرف الآخر (قوائم المنتجات) */
+#app .rq-page-head--split {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 28px;
+  flex-wrap: wrap;
+}
+
+#app .rq-page-head__text {
+  min-width: 0;
+}
+
+#app .rq-page-head__title {
+  font-family: var(--rq-font-head);
+  font-weight: 900;
+  font-size: var(--rq-h-page);
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--rq-ink-text);
+  margin: 0;
+}
+
+#app .rq-page-head__desc {
+  margin-block-start: 10px;
+  max-width: 620px;
+  color: var(--rq-ink-2);
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+#app .rq-page-head--center .rq-page-head__desc {
+  margin-inline: auto;
+}
+
+/* الزخرفة: «أثر مخلب» — قرص مشمشي عريض ثم قرصان أصغر يتلاشيان.
+   نفس منطق الخطّين الجانبيين برؤوس الرئيسية لكن بإيقاع الهوية العضوي. */
+#app .rq-page-head__rule {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-block-start: 14px;
+}
+
+#app .rq-page-head__rule::before {
+  content: "";
+  width: 42px;
+  height: 4px;
+  border-radius: var(--rq-r-pill);
+  background-color: var(--rq-action);
+}
+
+#app .rq-page-head__rule::after {
+  content: "";
+  width: 16px;
+  height: 4px;
+  border-radius: var(--rq-r-pill);
+  background-color: var(--rq-sage-mist);
+}
+
+#app .rq-page-head--center .rq-page-head__rule {
+  justify-content: center;
+}
+
+/* ════════════════════════ فتات الخبز ════════════════════════ */
+#app .breadcrumbs {
+  font-family: var(--rq-font-body);
+  font-size: 0.84rem;
+  line-height: 1.7;
+}
+
+#app .breadcrumbs a {
+  color: var(--rq-ink-3);
+  transition: color var(--rq-t-color) var(--rq-ease-color);
+}
+
+#app .breadcrumbs a:hover {
+  color: var(--rq-action-deep);
+}
+
+/* ════════════════════════ الهيدر ════════════════════════ */
+/* اسم المتجر بجانب الشعار — كما بهيدر النموذج (شعار + اسم + سطر تعريفي).
+   يظهر من الشاشات الكبيرة فقط حتى لا يزاحم أزرار الجوال. */
+#app .rq-header .rq-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#app .rq-header .rq-brand__text {
+  display: none;
+  flex-direction: column;
+  line-height: 1.35;
+}
+
+@media (min-width: 1024px) {
+  #app .rq-header .rq-brand__text {
+    display: flex;
+  }
+}
+
+#app .rq-header .rq-brand__name {
+  font-family: var(--rq-font-head);
+  font-size: 1.06rem;
+  font-weight: 900;
+  color: var(--rq-ink-text);
+}
+
+#app .rq-header .rq-brand__sub {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--rq-sage);
+}
+
+/* الشريط العلوي: أهدأ وأقرب لإيقاع الهوية */
+#app .rq-header .top-navbar {
+  font-size: 0.86rem;
+}
+
+/* أيقونات الهيدر (السلة/الحساب): قرص رملي يخضرّ عند المرور.
+   خاصية ‎scale‎ مستقلة كي لا تبتلع تعبئة الحركة تحويلات أخرى. */
+#app .rq-header .header-btn__icon {
+  border-radius: var(--rq-r-pill);
+  transition: color var(--rq-t-color) var(--rq-ease-color),
+    background-color var(--rq-t-color) var(--rq-ease-color),
+    scale var(--rq-t-transform) var(--rq-ease-sig);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #app .rq-header .header-btn__icon:hover {
+    background-color: var(--rq-sage-soft);
+    color: var(--rq-sage-deep);
+    scale: 1.06;
+  }
+}
+
+/* ════════════════════════ قوائم المنتجات (الأقسام) ════════════════════════ */
+/* شريط الأدوات: مُشغّل الفلاتر + الفرز، بلغة أقراص الهوية */
+#app .rq-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+#app .rq-toolbar__sort {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 6px 16px;
+  border-radius: var(--rq-r-pill);
+  border: 1.5px solid var(--rq-sand-2);
+  background-color: var(--rq-paper);
+  box-shadow: var(--rq-shadow-soft);
+}
+
+#app .rq-toolbar__sort label {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--rq-ink-2);
+}
+
+/* الـselect نفسه يبقى عنصراً أصلياً بلا زخرفة زائدة كي لا نكسر الوظيفة */
+#app .rq-toolbar__sort .form-input {
+  border: none;
+  background-color: transparent;
+  box-shadow: none;
+  padding-block: 0;
+  padding-inline: 4px 24px;
+  min-height: auto;
+  font-weight: 800;
+  color: var(--rq-ink-text);
+}
+
+/* مُشغّل الفلاتر على الجوال — قرص بلون الفعل الهادئ. الكلاس
+   ‎filters-trigger‎ يعتمد عليه JS فيبقى كما هو في القالب. */
+#app .rq-toolbar__filters {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: var(--rq-r-pill);
+  background-color: var(--rq-sage-soft);
+  color: var(--rq-sage-deep);
+  transition: background-color var(--rq-t-color) var(--rq-ease-color);
+}
+
+#app .rq-toolbar__filters i {
+  margin: 0;
+  color: inherit;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #app .rq-toolbar__filters:hover {
+    background-color: var(--rq-action-soft);
+    color: var(--rq-action-deep);
+  }
+}
+
+/* لوح الفلاتر: بطاقة بهوية رفيق حول مكوّن سلة كما هو داخلياً */
+#app .rq-filters {
+  border-radius: var(--rq-r-md);
+  background-color: var(--rq-paper);
+  box-shadow: var(--rq-shadow-soft);
+  padding: 6px 14px;
+}
+
+@media (max-width: 1023px) {
+  /* على الجوال يتحول اللوح لقائمة منزلقة يديرها JS ⇒ نرفع الزينة */
+  #app .rq-filters {
+    box-shadow: none;
+    padding: 0;
+  }
+}
+
+/* ════════════════════════ اللبنات المشتركة: لوح وشريحة ════════════════════════ */
+/* rq-panel: كل صندوق أبيض داخلي يصير بطاقة رفيق القياسية — الشكل
+   العضوي غير المتماثل + الظل الناعم + خلفية تتبع سطح التاجر. */
+#app .rq-panel {
+  position: relative;
+  border-radius: var(--rq-r-card);
+  background-color: var(--rq-paper);
+  color: var(--rq-ink-text);
+  box-shadow: var(--rq-shadow-soft);
+  overflow: clip;
+}
+
+/* لوح السعر ولوح الشراء يُقرآن كبطاقة واحدة ⇒ نُسقط الحافة السفلى */
+#app .rq-panel--price {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+  box-shadow: none;
+}
+
+/* rq-chip: الصناديق المعلوماتية الصغيرة (SKU، المباع/المتبقي) */
+#app .rq-chip {
+  border-radius: var(--rq-r-pill);
+  background-color: var(--rq-paper);
+  color: var(--rq-ink-2);
+  border: 1.5px solid var(--rq-sand-2);
+  box-shadow: none;
+}
+
+/* كل رقم متغيّر جدولي — وإلا رقص عرضه عند التحديث */
+#app .rq-chip span,
+#app .rq-chip .product-sku {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ════════════════════════ صفحة المنتج ════════════════════════ */
+/* معرض الصور: إطار البطاقة القياسي حول سلايدر سلة بلا لمس داخله */
+#app .rq-product__gallery {
+  border-radius: var(--rq-r-card-alt);
+  background-color: var(--rq-paper);
+  box-shadow: var(--rq-shadow-soft);
+  padding: 10px;
+}
+
+/* التصنيف فوق العنوان — نفس شارة الرئيسية لكنه رابط حقيقي */
+#app .rq-product__kicker {
+  margin-bottom: 14px;
+  transition: background-color var(--rq-t-color) var(--rq-ease-color),
+    color var(--rq-t-color) var(--rq-ease-color);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #app .rq-product__kicker:hover {
+    background-color: var(--rq-action-soft);
+    color: var(--rq-action-deep);
+  }
+}
+
+#app .rq-product__title {
+  font-family: var(--rq-font-head);
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: var(--rq-ink-text);
+}
+
+/* السعر البارز أعلى الوصف: أرقام جدولية وحضور أقوى للسعر الحالي */
+#app .rq-product__price {
+  margin-block: 6px 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+#app .rq-product__price p,
+#app .rq-product__price h2 {
+  font-family: var(--rq-font-head);
+  font-weight: 900;
+}
+
+/* سعر النموذج داخل لوح الشراء: الحالي مشمشي بارز والقديم هادئ مشطوب.
+   لون زر الشراء نفسه يبقى للون تاجر سلة فلا نلمسه. */
+#app .rq-panel--price .total-price {
+  font-family: var(--rq-font-head);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: var(--rq-action-deep);
+}
+
+#app .rq-panel--price .before-price {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}
+
+#app .rq-panel--price .starting-price-title {
+  color: var(--rq-ink-3);
+  font-size: 0.86rem;
+}
+
+/* لوح الشراء الملاصق للوح السعر — نفس عائلة البطاقة */
+#app .rq-product .sticky-product-bar {
+  border-radius: 0 0 var(--rq-r-md) var(--rq-r-md);
+  background-color: var(--rq-paper);
+  box-shadow: var(--rq-shadow-soft);
+}
+
+/* وصف المنتج وبقية النصوص: إيقاع قراءة رفيق */
+#app .rq-product__info .content-entry,
+#app .rq-product__info p {
+  line-height: 1.85;
+}
+
+/* ════════════════════════ السلة ════════════════════════ */
+#app .rq-cart .cart-item {
+  border-radius: var(--rq-r-card);
+  background-color: var(--rq-paper);
+  box-shadow: var(--rq-shadow-soft);
+  transition: box-shadow var(--rq-t-transform) var(--rq-ease-std);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #app .rq-cart .cart-item:hover {
+    box-shadow: var(--rq-shadow-lift);
+  }
+}
+
+/* اسم المنتج داخل السلة: خط النص لا خط العناوين — فهو سطر بضاعة
+   لا عنوان صفحة، وإلا زاحم رأس الصفحة على الانتباه. */
+#app .rq-cart .cart-item h1 {
+  font-family: var(--rq-font-body);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.7;
+  color: var(--rq-ink-text);
+}
+
+#app .rq-cart .cart-item h1 a {
+  transition: color var(--rq-t-color) var(--rq-ease-color);
+}
+
+#app .rq-cart .cart-item h1 a:hover {
+  color: var(--rq-action-deep);
+}
+
+/* كل الأرقام المتغيرة جدولية — وإلا رقصت عند تحديث الكمية */
+#app .rq-cart .item-price,
+#app .rq-cart .item-original-price,
+#app .rq-cart .item-regular-price,
+#app .rq-cart__aside {
+  font-variant-numeric: tabular-nums;
+}
+
+/* شريط الشحن المجاني: القرص المشمشي هو الفعل، والمسار رملي */
+#app .rq-cart__aside #free-shipping-bar {
+  border-radius: var(--rq-r-pill);
+  background-color: var(--rq-sand-2);
+}
+
+#app .rq-cart__aside .progress-bg {
+  border-radius: var(--rq-r-pill);
+}
+
+/* ملخص الطلب: غلاف بطاقة حول مكوّن سلة دون المساس بداخله */
+#app .rq-cart__aside salla-cart-summary-card {
+  display: block;
+  border-radius: var(--rq-r-card-rev);
+  background-color: var(--rq-paper);
+  box-shadow: var(--rq-shadow-soft);
+  overflow: clip;
+}
+
+/* ════════════════════════ صفحة الشكر ════════════════════════ */
+/* هالة مشمشية فوق لوح الاحتفال — لون اللوح نفسه يبقى للون تاجر سلة */
+#app .rq-thanks-band {
+  position: relative;
+  overflow: clip;
+}
+
+#app .rq-thanks-band::after {
+  content: "";
+  position: absolute;
+  inset-block-start: -40%;
+  inset-inline-end: -10%;
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: var(--rq-r-blob);
+  background: radial-gradient(circle, var(--rq-action-glow) 0%, transparent 68%);
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+/* شريط مشمشي رفيع أعلى بطاقة الشكر — خاتم الهوية على أفرح صفحة بالمتجر */
+#app .rq-thanks-card {
+  position: relative;
+  border-radius: var(--rq-r-card);
+  background-color: var(--rq-paper);
+  box-shadow: var(--rq-shadow-soft);
+  overflow: clip;
+}
+
+#app .rq-thanks-card::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 5px;
+  background: linear-gradient(
+    to right,
+    var(--rq-action),
+    var(--rq-action-tint),
+    var(--rq-sage-mist)
+  );
+}
+
+#app .rq-thanks__kicker {
+  margin-bottom: 12px;
+}
+
+#app .rq-thanks__title {
+  font-family: var(--rq-font-head);
+  font-size: var(--rq-h-page);
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--rq-ink-text);
+}
+
+#app .rq-thanks .thankyou-block {
+  border-radius: var(--rq-r-card-alt);
+  background-color: var(--rq-paper);
+  box-shadow: var(--rq-shadow-soft);
+}
+
+#app .rq-thanks salla-order-shipments,
+#app .rq-thanks salla-next-order-coupon,
+#app .rq-thanks salla-order-branch {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ════════════════════════ المدونة — القائمة ════════════════════════ */
+#app .rq-blog {
+  overflow: clip;
+}
+
+/* بطاقة التدوينة: نفس عائلة بطاقات الرئيسية — زاوية واحدة مكسورة
+   وارتفاع لطيف عند المرور. الإزاحة بخاصية ‎translate‎ المستقلة. */
+#app .rq-blog .post-entry {
+  border-radius: var(--rq-r-card);
+  background-color: var(--rq-paper);
+  box-shadow: var(--rq-shadow-soft);
+  overflow: clip;
+  transition: translate var(--rq-t-transform) var(--rq-ease-sig),
+    box-shadow var(--rq-t-transform) var(--rq-ease-std);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #app .rq-blog .post-entry:hover {
+    translate: 0 -6px;
+    box-shadow: var(--rq-shadow-lift);
+  }
+}
+
+#app .rq-blog .post-entry__image {
+  border-radius: var(--rq-r-md) var(--rq-r-md) 0 0;
+  overflow: clip;
+}
+
+#app .rq-blog .post-entry__image img {
+  transition: scale var(--rq-t-large) var(--rq-ease-sig);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #app .rq-blog .post-entry:hover .post-entry__image img {
+    scale: 1.05;
+  }
+}
+
+#app .rq-blog .post-entry__title {
+  font-family: var(--rq-font-head);
+  font-size: 1.02rem;
+  font-weight: 900;
+  line-height: 1.55;
+  color: var(--rq-ink-text);
+}
+
+#app .rq-blog .post-entry__title a {
+  transition: color var(--rq-t-color) var(--rq-ease-color);
+}
+
+#app .rq-blog .post-entry__title a:hover {
+  color: var(--rq-action-deep);
+}
+
+/* شرائح المدونة: تظليل حبري سفلي حتى يُقرأ العنوان الأبيض دائماً */
+#app .rq-blog .blog-slider {
+  border-radius: var(--rq-r-lg);
+  overflow: clip;
+}
+
+#app .rq-blog .blog-slider__slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(42, 33, 27, 0.82) 0%,
+    rgba(42, 33, 27, 0.32) 46%,
+    transparent 74%
+  );
+}
+
+/* عمود التصنيفات: قائمة أقراص هادئة */
+#app .rq-blog-cats h2 {
+  font-family: var(--rq-font-head);
+  font-size: 1.02rem;
+  font-weight: 900;
+  color: var(--rq-ink-text);
+}
+
+#app .rq-blog-cats ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#app .rq-blog-cats li a {
+  display: block;
+  padding: 10px 16px;
+  border-radius: var(--rq-r-pill);
+  color: var(--rq-ink-2);
+  font-weight: 700;
+  transition: background-color var(--rq-t-color) var(--rq-ease-color),
+    color var(--rq-t-color) var(--rq-ease-color);
+}
+
+#app .rq-blog-cats li a:hover {
+  background-color: var(--rq-sage-soft);
+  color: var(--rq-sage-deep);
+}
+
+/* التصنيف الحالي يضع كلاسه على العنصر لا الرابط ⇒ نستهدفه عبر كلاسنا
+   ‎rq-is-current‎ المضاف بجانب كلاس الأساس (لا نستهدف utility بالاسم) */
+#app .rq-blog-cats li.rq-is-current > a {
+  background-color: var(--rq-action-soft);
+  color: var(--rq-action-deep);
+}
+
+/* ════════════════════════ المدونة — المقال ════════════════════════ */
+#app .rq-article {
+  border-radius: var(--rq-r-card);
+  background-color: var(--rq-paper);
+  box-shadow: var(--rq-shadow-soft);
+  overflow: clip;
+}
+
+#app .rq-article > .rq-eyebrow {
+  margin-block-end: 14px;
+}
+
+#app .rq-article__title {
+  font-family: var(--rq-font-head);
+  font-size: var(--rq-h-page);
+  font-weight: 900;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--rq-ink-text);
+}
+
+/* إيقاع قراءة المقال — القواعد على وسوم المحتوى لا على utilities */
+#app .rq-article article {
+  font-size: 1rem;
+  line-height: 1.95;
+  color: var(--rq-ink-text);
+}
+
+#app .rq-article article p {
+  margin-block-end: 1.1em;
+  line-height: 1.95;
+}
+
+#app .rq-article article h2,
+#app .rq-article article h3 {
+  font-family: var(--rq-font-head);
+  font-weight: 900;
+  line-height: 1.4;
+  margin-block: 1.5em 0.6em;
+  color: var(--rq-ink-text);
+}
+
+#app .rq-article article a {
+  color: var(--rq-action-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#app .rq-article article img {
+  border-radius: var(--rq-r-md);
+}
+
+#app .rq-article article blockquote {
+  margin-block: 1.4em;
+  padding: 18px 22px;
+  border-inline-start: 4px solid var(--rq-action);
+  border-radius: var(--rq-r-sm);
+  background-color: var(--rq-sage-soft);
+  color: var(--rq-ink-text);
+}
+
+/* العمود الجانبي: بطاقات المقالات ذات الصلة */
+#app .rq-article-aside h2 {
+  font-family: var(--rq-font-head);
+  font-size: 1.02rem;
+  font-weight: 900;
+  color: var(--rq-ink-text);
+}
+
+#app .rq-article-aside .rq-panel {
+  transition: translate var(--rq-t-transform) var(--rq-ease-sig),
+    box-shadow var(--rq-t-transform) var(--rq-ease-std);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #app .rq-article-aside .rq-panel:hover {
+    translate: 0 -4px;
+    box-shadow: var(--rq-shadow-lift);
+  }
+}
+
+#app .rq-article-aside .rq-panel h3 {
+  font-family: var(--rq-font-head);
+  font-weight: 900;
+  line-height: 1.6;
+  color: var(--rq-ink-text);
+}
+
+/* ════════════════════════ الماركات ════════════════════════ */
+#app .rq-brands-page {
+  overflow: clip;
+}
+
+/* شريط حروف التنقّل: أقراص صغيرة بلغة الهوية */
+#app .rq-brands-page .brands-nav {
+  gap: 6px;
+}
+
+#app .rq-brands-page .brands-nav__item {
+  border-radius: var(--rq-r-pill);
+  color: var(--rq-ink-2);
+  font-weight: 800;
+  transition: background-color var(--rq-t-color) var(--rq-ease-color),
+    color var(--rq-t-color) var(--rq-ease-color);
+}
+
+#app .rq-brands-page .brands-nav__item:hover,
+#app .rq-brands-page .brands-nav__item.is-active {
+  background-color: var(--rq-action-soft);
+  color: var(--rq-action-deep);
+}
+
+/* حرف المجموعة: قرص أخضر مريمي بدل الرمادي الافتراضي */
+#app .rq-brands-page .brand-char {
+  border-radius: var(--rq-r-pill);
+  background-color: var(--rq-sage-soft);
+  color: var(--rq-sage-deep);
+  font-family: var(--rq-font-head);
+  font-weight: 900;
+}
+
+/* بطاقة الماركة: نفس عائلة جدار ماركات الرئيسية */
+#app .rq-brands-page .brand-item {
+  border-radius: var(--rq-r-card);
+  background-color: var(--rq-paper);
+  box-shadow: var(--rq-shadow-soft);
+  overflow: clip;
+  transition: translate var(--rq-t-transform) var(--rq-ease-sig),
+    box-shadow var(--rq-t-transform) var(--rq-ease-std);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #app .rq-brands-page .brand-item:hover {
+    translate: 0 -6px;
+    box-shadow: var(--rq-shadow-lift);
+  }
+}
+
+/* صفحة الماركة الواحدة */
+#app .rq-brand-head .rq-eyebrow {
+  margin-bottom: 12px;
+}
+
+#app .rq-brand-head__logo {
+  border-radius: var(--rq-r-md);
+  background-color: var(--rq-paper);
+  box-shadow: var(--rq-shadow-soft);
+}
+
+#app .rq-brand-head__name {
+  font-family: var(--rq-font-head);
+  font-size: var(--rq-h-page);
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--rq-ink-text);
+}
+
+#app .rq-brand-head__desc {
+  font-family: var(--rq-font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.85;
+  color: var(--rq-ink-2);
+  max-width: 68ch;
+}
+
+/* ════════════════════════ التقييمات والصفحات التعريفية ════════════════════════ */
+#app .rq-testimonials-page,
+#app .rq-static-page {
+  overflow: clip;
+}
+
+/* شريط الهوية أعلى اللوحين — نفس خاتم بطاقة الشكر */
+#app .rq-testimonials-page::before,
+#app .rq-static-page::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 5px;
+  background: linear-gradient(
+    to right,
+    var(--rq-action),
+    var(--rq-action-tint),
+    var(--rq-sage-mist)
+  );
+}
+
+/* محتوى الصفحات التعريفية: نفس إيقاع قراءة المقال */
+#app .rq-static-page .content-entry {
+  font-size: 1rem;
+  line-height: 1.95;
+  color: var(--rq-ink-text);
+}
+
+#app .rq-static-page .content-entry p {
+  margin-block-end: 1.1em;
+  line-height: 1.95;
+}
+
+#app .rq-static-page .content-entry h2,
+#app .rq-static-page .content-entry h3 {
+  font-family: var(--rq-font-head);
+  font-weight: 900;
+  line-height: 1.4;
+  margin-block: 1.5em 0.6em;
+  color: var(--rq-ink-text);
+}
+
+#app .rq-static-page .content-entry a {
+  color: var(--rq-action-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#app .rq-static-page .content-entry img {
+  border-radius: var(--rq-r-md);
+}
+
+/* ════════════════════════ صفحات العميل ════════════════════════ */
+/* لوح رأس الحساب: تدرّج مريمي بدل التدرّج الافتراضي + أثر مخلب مشمشي.
+   ‎gradient-bg‎ كلاس الثيم لا utility ⇒ نتجاوزه بخصوصية ‎#app‎. */
+#app .profile-header {
+  position: relative;
+  background-image: linear-gradient(
+    135deg,
+    var(--rq-sage-deep) 0%,
+    var(--rq-sage) 62%,
+    var(--rq-sage-mist) 130%
+  );
+  overflow: clip;
+}
+
+#app .profile-header::after {
+  content: "";
+  position: absolute;
+  inset-block-end: -55%;
+  inset-inline-start: -6%;
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: var(--rq-r-blob-2);
+  background: radial-gradient(circle, var(--rq-action-glow) 0%, transparent 70%);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* قائمة الحساب الجانبية تصير بطاقة رفيق.
+   المحدد يمرّ بالـdiv الشقيق لا بكلاس تخطيطي — فلا نستهدف utility بالاسم،
+   ولا نطال ‎.sidebar‎ الخاص بمعرض صفحة المنتج. */
+#app .profile-header + div .sidebar {
+  border-radius: var(--rq-r-card);
+  background-color: var(--rq-paper);
+  box-shadow: var(--rq-shadow-soft);
+  overflow: clip;
+}
+
+/* رأس صفحات العميل يبدأ من البداية لا من الوسط (الرأس الموحد يتكفّل) */
+#app .rq-page-head .rq-eyebrow {
+  margin-bottom: 14px;
+}
+
+/* ════════════════════════ الولاء — تنسيق فقط بلا لمس القالب ════════════════════════ */
+#app .loyalty__banner {
+  border-radius: var(--rq-r-card);
+  background-color: var(--rq-paper);
+  box-shadow: var(--rq-shadow-soft);
+  overflow: clip;
+}
+
+#app .loyalty__banner::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 5px;
+  z-index: 1;
+  background: linear-gradient(
+    to right,
+    var(--rq-action),
+    var(--rq-action-tint),
+    var(--rq-sage-mist)
+  );
+}
+
+#app .loyalty__banner-content .info h1 {
+  font-family: var(--rq-font-head);
+  font-size: var(--rq-h-page);
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--rq-ink-text);
+}
+
+#app .loyalty__banner .loyalty-points {
+  color: var(--rq-ink-2);
+}
+
+#app .loyalty__banner .loyalty-points .count-number {
+  font-family: var(--rq-font-head);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: var(--rq-action-deep);
+}
+
+/* نجوم الخلفية الزخرفية بلون الهوية الرملي بدل الرمادي */
+#app .loyalty-star i {
+  color: var(--rq-sand-2);
+}
+
+/* بطاقات طرق كسب النقاط */
+#app .points-ways__list .way-item {
+  border-radius: var(--rq-r-card);
+  background-color: var(--rq-paper);
+  box-shadow: var(--rq-shadow-soft);
+  transition: translate var(--rq-t-transform) var(--rq-ease-sig),
+    box-shadow var(--rq-t-transform) var(--rq-ease-std);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #app .points-ways__list .way-item:hover {
+    translate: 0 -6px;
+    box-shadow: var(--rq-shadow-lift);
+  }
+}
+
+#app .points-ways__list .way-item__content h4 {
+  font-family: var(--rq-font-head);
+  font-weight: 900;
+  line-height: 1.4;
+  color: var(--rq-ink-text);
+}
+
+#app .points-ways__list .way-item__content p {
+  color: var(--rq-ink-2);
+  line-height: 1.8;
+}
+
+/* ════════════════════════ حالات الفراغ ════════════════════════ */
+#app .no-content-placeholder {
+  border-radius: var(--rq-r-card);
+  background-color: var(--rq-paper);
+  color: var(--rq-ink-2);
+  box-shadow: var(--rq-shadow-soft);
+  padding-block: 48px;
+}
+
+#app .no-content-placeholder h1,
+#app .no-content-placeholder p {
+  color: var(--rq-ink-text);
+}
+
+/* ════════════════════════ طبقة خيارات التاجر ════════════════════════ */
+/* حواف حادة/ناعمة (rq_radius): الأسطح الجديدة تتبع نفس المفتاح.
+   الافتراضي «عضوي» بلا قاعدة هنا إطلاقاً — هو التوقيع. */
+#app[data-rq-radius="sharp"] .rq-panel,
+#app[data-rq-radius="sharp"] .rq-article,
+#app[data-rq-radius="sharp"] .rq-thanks-card,
+#app[data-rq-radius="sharp"] .rq-product__gallery,
+#app[data-rq-radius="sharp"] .rq-cart .cart-item,
+#app[data-rq-radius="sharp"] .rq-cart__aside salla-cart-summary-card,
+#app[data-rq-radius="sharp"] .rq-blog .post-entry,
+#app[data-rq-radius="sharp"] .rq-brands-page .brand-item,
+#app[data-rq-radius="sharp"] .loyalty__banner,
+#app[data-rq-radius="sharp"] .points-ways__list .way-item,
+#app[data-rq-radius="sharp"] .no-content-placeholder {
+  border-radius: 4px;
+}
+
+#app[data-rq-radius="soft"] .rq-panel,
+#app[data-rq-radius="soft"] .rq-article,
+#app[data-rq-radius="soft"] .rq-thanks-card,
+#app[data-rq-radius="soft"] .rq-product__gallery,
+#app[data-rq-radius="soft"] .rq-cart .cart-item,
+#app[data-rq-radius="soft"] .rq-cart__aside salla-cart-summary-card,
+#app[data-rq-radius="soft"] .rq-blog .post-entry,
+#app[data-rq-radius="soft"] .rq-brands-page .brand-item,
+#app[data-rq-radius="soft"] .loyalty__banner,
+#app[data-rq-radius="soft"] .points-ways__list .way-item,
+#app[data-rq-radius="soft"] .no-content-placeholder {
+  border-radius: 18px;
+}
+
+/* إيقاف ارتفاع البطاقات (rq_hover_lift) يشمل بطاقات الصفحات الداخلية.
+   نُلغي الإزاحة فقط ونُبقي الظل — فتظل البطاقة تستجيب بلا قفز. */
+#app[data-rq-hover="off"] .rq-blog .post-entry:hover,
+#app[data-rq-hover="off"] .rq-brands-page .brand-item:hover,
+#app[data-rq-hover="off"] .rq-article-aside .rq-panel:hover,
+#app[data-rq-hover="off"] .points-ways__list .way-item:hover {
+  translate: none;
+}
+
+#app[data-rq-hover="off"] .rq-header .header-btn__icon:hover {
+  scale: none;
+}
+
+/* إيقاف البريق (rq_shine): تكبير صورة التدوينة يتبع نفس المفتاح
+   لأنه أثر «حياة الصورة» نفسه في نظر التاجر. */
+#app[data-rq-shine="off"] .rq-blog .post-entry:hover .post-entry__image img {
+  scale: none;
+}
+
+/* إيقاف الكشف (rq_reveal): رأس الصفحة يحمل ‎.rq-reveal‎ فتشمله قاعدة
+   الأساس تلقائياً ⇒ لا قاعدة إضافية هنا. */
+
+/* ════════════════════════ السطح الليلي ════════════════════════ */
+/* الرموز تتكفّل بالخلفيات والظلال؛ يبقى ما ورثه القالب من ألوان نصّ
+   فاتحة الأصل (رمادي على أبيض) فنعيده إلى حبر الثيم كي يبقى مقروءاً.
+   المحددات على وسوم المحتوى داخل أسطحنا فقط — لا استهداف utilities. */
+@mixin rq-pages-night {
+  .rq-eyebrow {
+    color: var(--rq-sage-mist);
+  }
+
+  .rq-panel p,
+  .rq-panel small,
+  .rq-panel label,
+  .rq-chip,
+  .rq-article p,
+  .rq-article small,
+  .rq-article time,
+  .rq-article-aside p,
+  .rq-static-page p,
+  .rq-product__info p,
+  .rq-product__info small,
+  .rq-product__info label,
+  .rq-cart .cart-item p,
+  .rq-cart .cart-item small,
+  .rq-thanks-card p,
+  .rq-blog .post-entry p,
+  .rq-blog-cats li a,
+  .rq-brand-head__desc {
+    color: var(--rq-ink-2);
+  }
+
+  .rq-panel h1,
+  .rq-panel h2,
+  .rq-panel h3,
+  .rq-panel h4,
+  .rq-blog .post-entry h3,
+  .rq-cart .cart-item h1 {
+    color: var(--rq-ink-text);
+  }
+
+  /* الحدود الرملية الفاتحة تصير أهدأ حتى لا تلمع على الليل */
+  .rq-chip,
+  .rq-toolbar__sort {
+    border-color: rgba(242, 236, 226, 0.14);
+  }
+}
+
+#app[data-rq-surface="night"] {
+  @include rq-pages-night;
+}
+
+@media (prefers-color-scheme: dark) {
+  #app[data-rq-surface="auto"] {
+    @include rq-pages-night;
+  }
+}
+
+/* ════════════════════════ الشاشات الصغيرة ════════════════════════ */
+@media (max-width: 640px) {
+  #app .rq-page-head {
+    margin-block: 4px 24px;
+  }
+
+  #app .rq-page-head--split {
+    align-items: flex-start;
+  }
+
+  #app .rq-toolbar {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  #app .rq-toolbar__sort {
+    flex: 1;
+    min-width: 0;
+  }
+
+  #app .rq-product__gallery {
+    padding: 6px;
+  }
+
+  /* حين يتحول لوح الشراء لشريط سفلي ثابت (product.scss) نُسقط عنه
+     الحواف والظل كي لا يبدو بطاقة طافية فوق حافة الشاشة. */
+  #app .is-sticky-product-bar .rq-product .sticky-product-bar {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  #app .rq-thanks-card::before,
+  #app .rq-testimonials-page::before,
+  #app .rq-static-page::before,
+  #app .loyalty__banner::before {
+    height: 4px;
+  }
+}
+
+/* ════════════════════════ تفضيل تقليل الحركة ════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  #app .rq-blog .post-entry,
+  #app .rq-blog .post-entry__image img,
+  #app .rq-brands-page .brand-item,
+  #app .rq-article-aside .rq-panel,
+  #app .points-ways__list .way-item,
+  #app .rq-cart .cart-item,
+  #app .rq-header .header-btn__icon,
+  #app .rq-product__kicker,
+  #app .rq-toolbar__filters,
+  #app .rq-blog-cats li a,
+  #app .rq-brands-page .brands-nav__item {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  #app .rq-blog .post-entry:hover,
+  #app .rq-brands-page .brand-item:hover,
+  #app .rq-article-aside .rq-panel:hover,
+  #app .points-ways__list .way-item:hover {
+    translate: none !important;
+  }
+
+  #app .rq-blog .post-entry:hover .post-entry__image img,
+  #app .rq-header .header-btn__icon:hover {
+    scale: none !important;
+  }
+}

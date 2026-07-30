@@ -14,7 +14,7 @@
 {% extends "layouts.master" %}
 
 {% block content %}
-    <div class=" container mb-8 sm:mb-24">
+    <div class=" container rq-blog mb-8 sm:mb-24">
       <div class="center-between">
 
         {# add breadcumbs container in pages to make a space in case breadcrumbs is off #}
@@ -54,11 +54,11 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-8 gap-8">
-            <nav data-testid="store-blog-categories" aria-label="Sidebar" class="hidden lg:block lg:sticky shrink-0 top-24 col-span-2" id="filters-menu">
+            <nav data-testid="store-blog-categories" aria-label="Sidebar" class="rq-blog-cats hidden lg:block lg:sticky shrink-0 top-24 col-span-2" id="filters-menu">
                 <h2 class="font-bold mb-3">{{ trans('pages.blog_categories.categories') }}</h2>
                 <ul>
                     {% for category in categories %}
-                        <li {{ category.is_current ? ' class="text-primary"' : '' }}>
+                        <li {{ category.is_current ? ' class="text-primary rq-is-current"' : '' }}>
                             <a class="py-3 block text-sm hover:text-primary" href="{{ category.url }}">
                                 {{ category.name }}
                             </a>
@@ -110,9 +110,10 @@
                         </div>
                     </salla-slider>
                 {% else %}
-                    <div class="sr-only lg:not-sr-only ">
-                        <h1 class="blog-category__title font-bold text-lg mb-8">{{ page.title }}</h1>
-                    </div>
+                    {% include 'pages.partials.rafeeq-page-head' with {
+                        rq_kicker: trans('rafeeq.page_blog_kicker'),
+                        rq_title: page.title
+                    } %}
                 {% endif %}
                 {% if articles|length %}
                     {% hook 'blog:index.items.start' %}
