@@ -1,7 +1,7 @@
 {
     "name": {
         "ar": "رفيق",
-        "en": "Rafeeq Pets"
+        "en": "Rafeeq"
     },
     "repository": "https://github.com/mousah20/rafeeq-pets",
     "author_email": "mousah20@gmail.com",
@@ -2597,9 +2597,9 @@
             ]
         }
     ],
-    "support_url": null,
+    "support_url": "https://mousah20.github.io/salla-themes-support/",
     "description": {
-        "ar": "",
-        "en": ""
+        "ar": null,
+        "en": null
     }
 }
