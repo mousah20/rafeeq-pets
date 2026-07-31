@@ -2662,11 +2662,16 @@
                     "label": "عنوان رئيسي",
                     "multilanguage": true,
                     "id": "title",
+                    "key": "a1c0d100-1111-4a11-9e7b-0ffe25d15c01",
                     "value": null,
                     "required": false,
                     "format": "text",
                     "description": null,
-                    "placeholder": "اتركه فارغاً لاستخدام العنوان الافتراضي"
+                    "labelHTML": null,
+                    "placeholder": "اتركه فارغاً لاستخدام العنوان الافتراضي",
+                    "hide": false,
+                    "minLength": 0,
+                    "maxLength": "80"
                 },
                 {
                     "type": "string",
@@ -2674,35 +2679,50 @@
                     "label": "نص توضيحي",
                     "multilanguage": true,
                     "id": "description",
+                    "key": "a1c0d100-2222-4a11-9e7b-0ffe25d15c02",
                     "value": null,
                     "required": false,
                     "format": "textarea",
                     "description": null,
-                    "placeholder": "سطر قصير يشرح العرض"
+                    "labelHTML": null,
+                    "placeholder": "سطر قصير يشرح العرض",
+                    "hide": false,
+                    "minLength": 0,
+                    "maxLength": "256"
                 },
                 {
                     "type": "string",
                     "icon": "sicon-clock",
                     "label": "تاريخ انتهاء العرض",
                     "id": "ends_at",
+                    "key": "a1c0d100-3333-4a11-9e7b-0ffe25d15c03",
                     "value": null,
                     "required": false,
                     "format": "text",
-                    "description": "بصيغة YYYY-MM-DD HH:MM — يظهر عدّاد تنازلي عند تعبئته، ويختفي عند تركه فارغاً.",
-                    "placeholder": "2026-12-31 23:59"
+                    "description": "يظهر عدّاد تنازلي عند تعبئته، ويختفي عند تركه فارغاً.",
+                    "labelHTML": "بصيغة YYYY-MM-DD HH:MM",
+                    "placeholder": "2026-12-31 23:59",
+                    "hide": false,
+                    "minLength": 0,
+                    "maxLength": "20"
                 },
                 {
                     "type": "number",
-                    "icon": "sicon-hashtag",
+                    "icon": "sicon-pencil-ruler",
                     "label": "عدد المنتجات",
                     "id": "limit",
+                    "key": "a1c0d100-4444-4a11-9e7b-0ffe25d15c04",
                     "value": 8,
                     "required": false,
                     "format": "integer",
                     "description": null,
-                    "placeholder": "8"
+                    "labelHTML": "من 2 إلى 20",
+                    "placeholder": "القيمة",
+                    "minimum": 2,
+                    "maximum": 20
                 }
-            ]
+            ],
+            "is_default": false
         }
     ],
     "support_url": "https://mousah20.github.io/salla-themes-support/",
