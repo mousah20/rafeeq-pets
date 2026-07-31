@@ -2646,6 +2646,63 @@
                     "maxLength": 30
                 }
             ]
+        },
+        {
+            "key": "f1a5h0d1-5c00-4a11-9e7b-0ffe25d15c07",
+            "title": {
+                "en": "Flash Discount",
+                "ar": "الخصم السريع"
+            },
+            "icon": "sicon-bolt",
+            "path": "home.flash-discount",
+            "fields": [
+                {
+                    "type": "string",
+                    "icon": "sicon-format-text-alt",
+                    "label": "عنوان رئيسي",
+                    "multilanguage": true,
+                    "id": "title",
+                    "value": null,
+                    "required": false,
+                    "format": "text",
+                    "description": null,
+                    "placeholder": "اتركه فارغاً لاستخدام العنوان الافتراضي"
+                },
+                {
+                    "type": "string",
+                    "icon": "sicon-typography",
+                    "label": "نص توضيحي",
+                    "multilanguage": true,
+                    "id": "description",
+                    "value": null,
+                    "required": false,
+                    "format": "textarea",
+                    "description": null,
+                    "placeholder": "سطر قصير يشرح العرض"
+                },
+                {
+                    "type": "string",
+                    "icon": "sicon-clock",
+                    "label": "تاريخ انتهاء العرض",
+                    "id": "ends_at",
+                    "value": null,
+                    "required": false,
+                    "format": "text",
+                    "description": "بصيغة YYYY-MM-DD HH:MM — يظهر عدّاد تنازلي عند تعبئته، ويختفي عند تركه فارغاً.",
+                    "placeholder": "2026-12-31 23:59"
+                },
+                {
+                    "type": "number",
+                    "icon": "sicon-hashtag",
+                    "label": "عدد المنتجات",
+                    "id": "limit",
+                    "value": 8,
+                    "required": false,
+                    "format": "integer",
+                    "description": null,
+                    "placeholder": "8"
+                }
+            ]
         }
     ],
     "support_url": "https://mousah20.github.io/salla-themes-support/",

@@ -1,0 +1,31 @@
+{#
+| Variable    | Type    | Description                                       |
+|-------------|---------|---------------------------------------------------|
+| title       | ?string | Section heading                                   |
+| description | ?string | Short supporting line under the heading           |
+| ends_at     | ?string | Offer end datetime; drives the section countdown  |
+| limit       | ?int    | How many discounted products to render            |
+| position    | Int     | Sorting number start from zero                    |
+
+UI/UX 3.2 — renders the products that currently carry an offer, newest expiry first,
+via Salla's own `offers` source. The countdown only renders when the merchant sets
+an end date, so an unconfigured block degrades to a plain offers grid.
+#}
+<section data-testid="store-home-flash-discount" class="s-block s-block--flash-discount container">
+    <div class="s-block__title">
+        <div class="right-side">
+            <h2>{{ title ?: trans('theme_pages.flash_title') }}</h2>
+            <p>{{ description ?: trans('theme_pages.flash_desc') }}</p>
+        </div>
+        {% if ends_at %}
+            <salla-count-down data-testid="store-home-flash-countdown"
+                              date="{{ ends_at }}"
+                              box-theme="primary"
+                              boxed labeled></salla-count-down>
+        {% endif %}
+    </div>
+
+    <salla-products-list data-testid="store-home-flash-discount-list"
+                         source="offers"
+                         limit="{{ limit|default(8) }}"></salla-products-list>
+</section>
