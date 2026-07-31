@@ -286,3 +286,38 @@ isElementLoaded(selector){
 }
 
 salla.onReady(() => (new App).loadTheApp());
+
+
+// UI/UX Review 5.1 — reveal the empty state when a listing/search returns nothing.
+document.addEventListener('DOMContentLoaded', () => {
+  const box = document.querySelector('.s-no-results');
+  const list = document.querySelector('salla-products-list');
+  if (!box || !list) return;
+  const check = () => {
+    const hasCards = list.querySelectorAll('custom-salla-product-card, salla-product-card, .s-product-card-entry').length > 0;
+    box.classList.toggle('hidden', hasCards);
+  };
+  new MutationObserver(check).observe(list, { childList: true, subtree: true });
+  setTimeout(check, 1200);
+});
+
+// Salla components use rgba(var(--color-primary-rgb), a) for tinted surfaces.
+// The triplet has no Twig helper, so derive it from the resolved primary colour
+// once at load: this keeps the tint in sync with whatever colour the merchant picks.
+(() => {
+  const root = document.documentElement;
+  const raw = getComputedStyle(root).getPropertyValue('--color-primary').trim();
+  if (!raw) return;
+  let r, g, b;
+  const hex = raw.replace('#', '');
+  if (/^[0-9a-f]{3}$/i.test(hex)) {
+    [r, g, b] = [...hex].map((c) => parseInt(c + c, 16));
+  } else if (/^[0-9a-f]{6}$/i.test(hex)) {
+    [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  } else {
+    const m = raw.match(/(\d+)[,\s]+(\d+)[,\s]+(\d+)/);
+    if (!m) return;
+    [r, g, b] = m.slice(1, 4).map(Number);
+  }
+  root.style.setProperty('--color-primary-rgb', r + ', ' + g + ', ' + b);
+})();

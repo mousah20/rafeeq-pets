@@ -77,6 +77,12 @@
 
 			<div class="flex">
 				<salla-products-list data-testid="store-products-list" class="flex-1 min-w-0 overflow-auto " source="{{ page.slug }}" source-value="{{ page.id }}" {{ filters ?'filters-Results':'' }}></salla-products-list>
+				{# UI/UX Review 5.1 — explicit empty state for listing & search results #}
+				<div class="s-no-results hidden" data-testid="no-results" role="status" aria-live="polite">
+					<p class="s-no-results__title">{{ trans('theme_pages.no_results_title') }}</p>
+					<p class="s-no-results__hint">{{ trans('theme_pages.no_results_hint') }}</p>
+					<a class="s-no-results__back" href="{{ page('home') }}">{{ trans('theme_pages.no_results_back') }}</a>
+				</div>
 			</div>
 
 			{% hook 'product:index.items.end' %}

@@ -1737,6 +1737,57 @@
             "placeholder": "مقاس طوق كبير مع حزام صدر، سرير عريض، وأوعية ثقيلة لا تنزلق",
             "minLength": 0,
             "maxLength": 180
+        },
+        {
+            "type": "static",
+            "id": "static-bg-line",
+            "format": "line"
+        },
+        {
+            "type": "static",
+            "format": "title",
+            "id": "static-bg-title",
+            "value": "خلفيات الأقسام"
+        },
+        {
+            "type": "string",
+            "format": "image",
+            "icon": "sicon-image",
+            "id": "bg_topbar_image",
+            "label": "خلفية الشريط العلوي",
+            "description": "صورة تظهر خلف الشريط العلوي لرأس الصفحة. المقاس المناسب 1920×160 بكسل.",
+            "value": null,
+            "required": false
+        },
+        {
+            "type": "string",
+            "format": "image",
+            "icon": "sicon-image",
+            "id": "bg_header_image",
+            "label": "خلفية رأس الصفحة",
+            "description": "صورة تظهر خلف رأس الصفحة كاملاً. المقاس المناسب 1920×400 بكسل.",
+            "value": null,
+            "required": false
+        },
+        {
+            "type": "string",
+            "format": "image",
+            "icon": "sicon-image",
+            "id": "bg_breadcrumb_image",
+            "label": "خلفية شريط مسار التنقّل",
+            "description": "صورة تظهر خلف مسار التنقّل في الصفحات الداخلية. المقاس المناسب 1920×200 بكسل.",
+            "value": null,
+            "required": false
+        },
+        {
+            "type": "string",
+            "format": "image",
+            "icon": "sicon-image",
+            "id": "bg_footer_image",
+            "label": "خلفية تذييل الصفحة",
+            "description": "صورة تظهر خلف تذييل الصفحة. المقاس المناسب 1920×600 بكسل.",
+            "value": null,
+            "required": false
         }
     ],
     "components": [

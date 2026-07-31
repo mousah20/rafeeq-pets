@@ -134,7 +134,18 @@
             --color-primary-dark: {{ theme.color.darker(0.15) }};
             --color-primary-light: {{ theme.color.lighter(0.15) }};
             --color-primary-reverse: {{ theme.color.reverse_text }};
+            /* Consumed by Salla's own components but not declared by Raed.
+               --color-main drives the selected-option border on radio pickers
+               (115 selectors); leaving it undefined hides the selected state. */
+            --color-text: #7c8082;
+            --color-main: {{ theme.color.primary }};
         }
+        /* Merchant-set section backgrounds. Emitted only when a value exists,
+           so a theme with no backgrounds ships zero extra bytes. */
+        {% if theme.settings.get('bg_topbar_image') %}.top-navbar{background-image:url('{{ theme.settings.get('bg_topbar_image') }}');background-size:cover;background-position:center;background-repeat:no-repeat}{% endif %}
+        {% if theme.settings.get('bg_header_image') %}.store-header{background-image:url('{{ theme.settings.get('bg_header_image') }}');background-size:cover;background-position:center;background-repeat:no-repeat}{% endif %}
+        {% if theme.settings.get('bg_breadcrumb_image') %}.breadcrumbs{background-image:url('{{ theme.settings.get('bg_breadcrumb_image') }}');background-size:cover;background-position:center;background-repeat:no-repeat}{% endif %}
+        {% if theme.settings.get('bg_footer_image') %}.store-footer{background-image:url('{{ theme.settings.get('bg_footer_image') }}');background-size:cover;background-position:center;background-repeat:no-repeat}{% endif %}
     </style>
     {# tracking services, custom css feature. #}
     {% hook 'head:end' %}
