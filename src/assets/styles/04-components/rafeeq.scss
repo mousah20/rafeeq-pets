@@ -888,6 +888,47 @@ salla-count-down,
   color: rgba(255, 255, 255, 0.88);
 }
 
+/* الشريحة بلا طبقة معتمة: كل نصوص الهيرو أبيض مصمَّم لصورة معتمة، فتختفي فوق
+   الصور الرملية الفاتحة. هنا نقلب الطقم كاملاً إلى الحبري ونلغي الظل الفاتح.
+   نستدلّ على الحالة بغياب `overlay-bg` لا بصنف جديد على الشريحة — لأن القوالب
+   تُرسم من نسخة الخادم بينما الأصول تُبنى محلياً، فأي تعديل markup لا يظهر
+   في المعاينة. المحدِّد المركّب يتغلّب أيضاً على قواعد اللون أحادية الصنف. */
+.rq-hero .rq-hero__slide--plain,
+.rq-hero .rq-hero__slide:has(> .rq-hero__bg:not(.overlay-bg)) {
+  .rq-hero__title {
+    color: var(--rq-ink);
+    text-shadow: 0 1px 18px rgba(247, 241, 231, 0.55);
+  }
+
+  .rq-hero__lead {
+    color: var(--rq-ink-2);
+  }
+
+  .rq-hero__lede {
+    color: var(--rq-ink-2);
+  }
+
+  .rq-kicker {
+    color: var(--rq-ink);
+  }
+
+  /* شريط التظليل يبقى برتقالياً لكن نصّه يصير حبرياً ليقرأ فوق الفاتح */
+  .rq-hero__main em {
+    color: var(--rq-ink);
+    background: linear-gradient(
+      to top,
+      var(--rq-action-tint) 26%,
+      transparent 26%
+    );
+  }
+
+  .rq-btn--ghost {
+    color: var(--rq-ink);
+    border-color: rgba(42, 33, 27, 0.28);
+    background: rgba(255, 255, 255, 0.72);
+  }
+}
+
 .rq-hero__cta {
   display: flex;
   flex-wrap: wrap;
@@ -2204,8 +2245,11 @@ html:has(#app[data-rq-surface="night"]) {
        إعادة تلوينها. وسائل الدفع تأتي أصلاً على ‎.s-payments-list-item‎
        بخلفية بيضاء من أساس سلة ⇒ سليمة بلا قاعدة هنا.
    ════════════════════════════════════════════════════════════════ */
+/* ‎background-color‎ لا ‎background‎: الاختصار يصفّر ‎background-image‎، وخصوصية
+   ‎#app‎ تتغلّب على القاعدة السطرية في ‎master.twig‎ ⇒ إعداد التاجر «خلفية تذييل
+   الصفحة» كان لا يظهر إطلاقاً. */
 #app .rq-footer {
-  background: var(--rq-ink);
+  background-color: var(--rq-ink);
   color: rgba(247, 241, 231, 0.72); /* 7.9:1 */
 }
 

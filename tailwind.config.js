@@ -4,7 +4,8 @@ module.exports = {
         "src/views/**/*.twig",
         "src/assets/js/**/*.js",
         //todo:: inject it via the plugin or easier way
-        'node_modules/@salla.sa/twilight-tailwind-theme/safe-list-css.txt',
+        // filtered from Salla's safe-list: only components this theme renders
+        'src/assets/safe-list-filtered.txt',
     ],
     darkMode: 'class', // or 'media' or 'class'
     theme   : {

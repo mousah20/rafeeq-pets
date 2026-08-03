@@ -45,7 +45,8 @@ rq_hero_decor · rq_marquee_enabled · rq_ribbon_1…5.
       type="fullwidth">
         <div slot="items">
             {% for slide in component.slides %}
-                <div class="swiper-slide w-full min-h-[300px] lg:min-h-[528px] bg-dark relative rq-hero__slide">
+                {# بلا طبقة معتمة ⇒ النص الأبيض يختفي على الصور الفاتحة، فنقلبه إلى الحبري #}
+                <div class="swiper-slide w-full min-h-[300px] lg:min-h-[528px] bg-dark relative rq-hero__slide{{ slide.without_overlay ? ' rq-hero__slide--plain' : '' }}">
                     <div style="background-image: url({{ slide.image }});" class="{{ slide.without_overlay ? '' : 'overlay-bg' }} bg-cover bg-center absolute inset-0 rq-hero__bg"></div>
                     <div class="flex-center container pb-16 sm:pb-0 home-slider__content relative h-full rq-hero__content">
                         <div class="w-full text-center text-white rq-hero__inner">
