@@ -41,8 +41,19 @@ export function productText(product) {
   return [product.name, tags, product.description, product.subtitle].filter(Boolean).join(' ');
 }
 
-/** سعرات لكل ١٠٠ غرام */
+/** هل يبدو المنتج طعاما؟ نحتاجها قبل ان نستعمل وزن الشحن كوزن عبوة */
+export function looksLikeFood(product) {
+  return /(طعام|علف|دراي|دري فود|رطب|كرواكيت|dry food|wet food|kibble)/.test(norm(productText(product)));
+}
+
+/**
+ * سعرات لكل ١٠٠ غرام.
+ * ‼ الترتيب مقصود: **حقل سلة الاصلي ‎calories‎ اولا** ثم الوسوم. فالتاجر الذي
+ *   يملأ حقول سلة لا يُطالب باصطلاح وسوم، والوسم يبقى للمتاجر التي لم تملأه.
+ */
 export function kcalOf(product) {
+  const native = Number(product && product.calories);
+  if (Number.isFinite(native) && native > 0) return native;
   const t = norm(productText(product));
   const m = t.match(/(?:سعرات|كالوري|kcal|calorie)\D{0,6}(\d{2,4})/);
   if (m) return Number(m[1]);
@@ -50,13 +61,23 @@ export function kcalOf(product) {
   return m2 ? Number(m2[1]) : null;
 }
 
-/** وزن العبوة بالكيلو — يقبل «كيس ٢ كجم» و«500 جرام» و«1.5kg» */
+/**
+ * وزن العبوة بالكيلو — يقبل «كيس ٢ كجم» و«500 جرام» و«1.5kg».
+ * ‼ وزن الشحن ‎product.weight‎ يُستعمل اخر شيء، **وللطعام وحده**: طوق وزنه
+ *   ٢٠٠ غرام ليس عبوة طعام، ولو اخذناه لخرجنا بجرعة سخيفة.
+ */
 export function bagKgOf(product) {
   const t = norm(productText(product));
   const kg = t.match(/(\d+(?:[.,]\d+)?)\s*(?:كجم|كيلو|kg)/);
   if (kg) return parseFloat(String(kg[1]).replace(',', '.'));
   const g = t.match(/(\d{3,4})\s*(?:جرام|جم|g\b)/);
   if (g) return Number(g[1]) / 1000;
+
+  // وزن الشحن اخر مصدر، وللطعام وحده وبحدود معقولة
+  const shipping = Number(product && product.weight);
+  if (Number.isFinite(shipping) && shipping > 0.2 && shipping <= 25 && looksLikeFood(product)) {
+    return shipping;
+  }
   return null;
 }
 
