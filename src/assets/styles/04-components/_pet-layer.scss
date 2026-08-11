@@ -251,6 +251,12 @@ $rq-line: rgba(0, 0, 0, 0.08);
   display: grid;
   gap: 0.8rem;
 
+  @media (min-width: 520px) {
+    grid-template-columns: 1fr 1fr;
+
+    fieldset, &__save { grid-column: 1 / -1; }
+  }
+
   label { display: grid; gap: 0.3rem; font-size: 0.86rem; }
 
   input[type='text'], input[type='number'], input[type='date'], input:not([type]), select {
@@ -270,13 +276,37 @@ $rq-line: rgba(0, 0, 0, 0.08);
     legend { padding-inline: 0.4rem; font-size: 0.8rem; color: #6b7280; }
   }
 
+  /* ‼ اساس رائد يفرض width:100% على كل input، فمربع الاختيار يمتد سطرا
+       كاملا ويهبط اسمه تحته. نحصره صريحا ونجعل الصف افقيا فعلا. */
   &__chk {
     display: inline-flex;
     align-items: center;
-    gap: 0.3rem;
-    margin-inline-end: 0.8rem;
+    gap: 0.35rem;
+    margin: 0;
     font-size: 0.86rem;
+    white-space: nowrap;
+
+    input[type='checkbox'] {
+      flex: 0 0 auto;
+      inline-size: 1.05rem !important;
+      block-size: 1.05rem !important;
+      min-height: 0 !important;
+      margin: 0;
+      padding: 0;
+      accent-color: var(--color-primary);
+    }
   }
+
+  /* الحساسيات تُصفّ في شبكة لا تتراكب */
+  fieldset > .rq-petform__chk { display: inline-flex; }
+
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+
+  fieldset legend { flex: 1 0 100%; }
 
   &__save {
     margin-top: 0.3rem;

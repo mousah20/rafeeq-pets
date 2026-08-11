@@ -156,11 +156,9 @@ export function gearSize({ species = 'dog', weight }) {
     return rng && w >= rng[0] && w <= rng[1];
   });
   if (!row) return null;
-  return {
-    size: row.key,
-    neck: `${row.neck[0]} — ${row.neck[1]} سم`,
-    chest: `${row.chest[0]} — ${row.chest[1]} سم`,
-  };
+  // نرجع ارقاما خاما لا نصا مصاغا: التصيير مسؤولية الواجهة وحدها،
+  // والا خرجت الشاشة بارقام مختلطة هندية وغربية.
+  return { size: row.key, neck: row.neck, chest: row.chest };
 }
 
 /**

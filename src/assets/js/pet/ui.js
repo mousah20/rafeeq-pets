@@ -164,7 +164,7 @@ function productPanel(product, pet) {
   if (gear && /طوق|حماله|حمالة|قفص|harness|collar/i.test(txt)) {
     const g = el('div', 'rq-petpanel__gear');
     g.appendChild(el('strong', null, `المقاس المناسب: ${gear.size}`));
-    g.appendChild(el('span', null, `الرقبة ${gear.neck} · الصدر ${gear.chest}`));
+    g.appendChild(el('span', null, `الرقبة ${AR(gear.neck[0])} — ${AR(gear.neck[1])} سم · الصدر ${AR(gear.chest[0])} — ${AR(gear.chest[1])} سم`));
     box.appendChild(g);
   }
 
@@ -376,7 +376,7 @@ export function mountPetsPage(root) {
     }
 
     const gear = gearSize({ species: p.species, weight: p.weight });
-    if (gear) c.appendChild(el('p', 'rq-pets__gear', `مقاس الطوق ${gear.size} · الرقبة ${gear.neck}`));
+    if (gear) c.appendChild(el('p', 'rq-pets__gear', `مقاس الطوق ${gear.size} · الرقبة ${AR(gear.neck[0])} — ${AR(gear.neck[1])} سم`));
 
     const acts = el('div', 'rq-pets__acts');
     const ed = el('button', null, 'تعديل');
