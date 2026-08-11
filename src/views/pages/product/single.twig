@@ -359,7 +359,12 @@
 
                     {% hook 'product:single.form.start' %}
 
-                    {% include 'pages.partials.product.options' %}
+                    {#
+  بيانات المنتج لطبقة رفيق: الجرعة والسلامة تُحسب من هنا لا من نداء شبكة.
+  الاصطلاح مشروح في صفحة الدعم: وسوم «سعرات ٣٨٠» و«كيس ٢ كجم» و«قطط/كلاب».
+#}
+<script type="application/json" data-rq-product>{{ product|json_encode|raw }}</script>
+{% include 'pages.partials.product.options' %}
 
                     {% hook 'product:single.form.end' %}
 

@@ -4,6 +4,7 @@ import Anime from './partials/anime';
 import initTootTip from './partials/tooltip';
 import './partials/rafeeq-effects';
 import AppHelpers from "./app-helpers";
+import { mountPetLayer } from './pet/ui';
 
 class App extends AppHelpers {
   constructor() {
@@ -285,7 +286,11 @@ isElementLoaded(selector){
   }
 }
 
-salla.onReady(() => (new App).loadTheApp());
+salla.onReady(() => {
+  (new App).loadTheApp();
+  // طبقة رفيق: محرك الجرعة والسلامة والملف — تقلع بعد جهوز الثيم
+  try { mountPetLayer(); } catch (e) { salla.logger?.warn('pet layer', e); }
+});
 
 
 // UI/UX Review 5.1 — reveal the empty state when a listing/search returns nothing.
