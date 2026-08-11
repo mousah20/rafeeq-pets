@@ -13,6 +13,7 @@ import {
 } from './engine';
 import { activePet, allPets, savePet, setActive, removePet, weightDelta, recordPurchase, purchases } from './profile';
 import { kcalOf, bagKgOf, speciesOf, isForOtherSpecies, productText } from './read';
+import { mountMonthlyBundle, mountCompare, mountReminderFromOrders } from './extras';
 
 const AR = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
 const el = (tag, cls, text) => {
@@ -326,30 +327,7 @@ function mountRail() {
 }
 
 /* ═════════ ٥ · تذكير اعادة الشراء ═════════ */
-
-function mountReminder() {
-  const pet = activePet();
-  if (!pet) return;
-  const buys = purchases(pet.id);
-  if (!buys.length) return;
-  const last = buys[buys.length - 1];
-  const days = bagDuration({ bagKg: last.bagKg, grams: last.grams });
-  const when = refillDate(last.at, days);
-  if (!when) return;
-  const left = Math.ceil((when - Date.now()) / 86400000);
-  if (left > 7 || left < -30) return;
-
-  const bar = el('div', 'rq-petremind');
-  bar.appendChild(el('strong', null, left > 0 ? `كيس ${pet.name || 'حيوانك'} يخلص بعد ${AR(left)} ايام` : `كيس ${pet.name || 'حيوانك'} خلص`));
-  const b = el('a', 'rq-petremind__btn', 'اعد الشراء');
-  b.href = last.productId ? `/p${last.productId}` : '#';
-  bar.appendChild(b);
-  const x = el('button', 'rq-petremind__x', '×');
-  x.type = 'button';
-  x.addEventListener('click', () => bar.remove());
-  bar.appendChild(x);
-  document.body.appendChild(bar);
-}
+/* انتقل الى extras.js ليقرأ طلبات سلة الحقيقية، ويسقط الى سجل المتصفح للزائر. */
 
 /* ═════════ ٦ · صفحة «حيواناتي» ═════════ */
 
@@ -423,7 +401,14 @@ export function mountPetLayer() {
   scanCards();
   mountProduct();
   mountRail();
-  mountReminder();
+  mountReminderFromOrders();
+
+  // الطبقة التجارية على صفحة المنتج: سلة الشهر ثم المقارنة
+  const panel = document.querySelector('.rq-petpanel');
+  if (panel) {
+    mountMonthlyBundle(panel.parentNode);
+    mountCompare(panel.parentNode);
+  }
   document.querySelectorAll('[data-rq-pets-page]').forEach(mountPetsPage);
 
   // البطاقات ترندر بعد نداء الشبكة
