@@ -14,6 +14,7 @@ import {
 import { activePet, allPets, savePet, setActive, removePet, weightDelta, recordPurchase, purchases } from './profile';
 import { kcalOf, bagKgOf, speciesOf, isForOtherSpecies, productText } from './read';
 import { mountMonthlyBundle, mountCompare, mountReminderFromOrders } from './extras';
+import { t, registerPetI18n } from './i18n';
 
 const AR = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
 const el = (tag, cls, text) => {
@@ -306,7 +307,7 @@ function mountRail() {
         wrap.hidden = cb.checked && m === 'no';
       });
       note.hidden = !(cb.checked && unknown);
-      if (unknown) note.textContent = `${AR(unknown)} منتجاً لم يُعلن النوع الذي يناسبه — ابقيناها ظاهرة.`;
+      if (unknown) note.textContent = t('rafeeq.rail_unknown_kept', { count: AR(unknown) });
     });
 
     if (pet.species) {
@@ -398,6 +399,7 @@ export function mountPetsPage(root) {
 /* ═════════ الاقلاع ═════════ */
 
 export function mountPetLayer() {
+  registerPetI18n();
   scanCards();
   mountProduct();
   mountRail();

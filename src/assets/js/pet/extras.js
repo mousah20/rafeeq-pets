@@ -8,6 +8,7 @@
 import { dailyGrams, bagDuration, refillDate } from './engine';
 import { activePet, purchases } from './profile';
 import { kcalOf, bagKgOf, speciesOf, toAscii, productText } from './read';
+import { t } from './i18n';
 
 const AR = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
 const el = (t, c, x) => {
@@ -63,13 +64,13 @@ export function mountMonthlyBundle(root) {
   btn.type = 'button';
   btn.addEventListener('click', async () => {
     btn.disabled = true;
-    btn.textContent = 'نضيف…';
+    btn.textContent = t('rafeeq.bundle_adding');
     try {
       await salla.cart.addItem({ id: product.id, quantity: need.bags });
-      btn.textContent = `اضفنا ${AR(need.bags)} — يكفي ${AR(need.days || 30)} يوماً`;
+      btn.textContent = t('rafeeq.bundle_added', { bags: AR(need.bags), days: AR(need.days || 30) });
     } catch (e) {
       btn.disabled = false;
-      btn.textContent = 'تعذر الاضافة — حاول مرة اخرى';
+      btn.textContent = t('rafeeq.bundle_failed');
     }
   });
   box.appendChild(btn);
@@ -122,7 +123,7 @@ export async function mountCompare(root) {
   all.forEach((x, i) => {
     const tr = el('tr', i === 0 ? 'is-me' : '');
     const name = el('td');
-    if (i === 0) name.textContent = `${x.p.name} (هذا المنتج)`;
+    if (i === 0) name.textContent = t('rafeeq.compare_this_product', { name: x.p.name });
     else {
       const a = el('a', null, x.p.name);
       a.href = x.p.url || '#';

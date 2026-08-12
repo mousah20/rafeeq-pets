@@ -25,6 +25,11 @@
         "bank_offer_sub_title_single": "Pay for your purchases via :bank_name bank card and get discount"
     },
     "rafeeq": {
+        "bundle_adding": "Adding…",
+        "bundle_added": "Added :bags — enough for :days days",
+        "bundle_failed": "Could not add it — please try again",
+        "compare_this_product": ":name (this product)",
+        "rail_unknown_kept": ":count products do not declare a suitable species — we kept them visible.",
         "hero_kicker": "Browse by species, life stage and weight",
         "hero_lead": "Because their company is priceless",
         "hero_title": "We look after the ones who look after you",

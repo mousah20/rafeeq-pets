@@ -25,6 +25,11 @@
         "bank_offer_sub_title_single": "ادفع قيمة مشترياتك عبر أحد بطاقات بنك :bank_name واحصل على خصم بنسبة "
     },
     "rafeeq": {
+        "bundle_adding": "نضيف…",
+        "bundle_added": "اضفنا :bags — يكفي :days يوماً",
+        "bundle_failed": "تعذر الاضافة — حاول مرة اخرى",
+        "compare_this_product": ":name (هذا المنتج)",
+        "rail_unknown_kept": ":count منتجاً لم يُعلن النوع الذي يناسبه — ابقيناها ظاهرة.",
         "hero_kicker": "تصفَّح حسب النوع والمرحلة والوزن",
         "hero_lead": "لأن رفقتهم لا تُقاس",
         "hero_title": "نعتني بمن يعتني بك",

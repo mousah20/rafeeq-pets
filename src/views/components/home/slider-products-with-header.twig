@@ -1,12 +1,14 @@
 {#
-| Variable              | Type                  | Description                                                                  |
-|-----------------------|-----------------------|------------------------------------------------------------------------------|
-| component             | object                | Contains merchant settings for fields from twilight.json `component` section |
-| component.background  | string                |                                                                              |
-| component.title       | ?string               |                                                                              |
-| component.description | ?string               |                                                                              |
-| component.products    | Product[] *Collection | @see views/pages/product.twig                                                |
-| position              | int                   | Sorting number start from zero                                               |
+| Variable                        | Type      | Description                                                                  |
+|---------------------------------|-----------|------------------------------------------------------------------------------|
+| component                       | object    | Contains merchant settings for fields from twilight.json `component` section |
+| component.background            | string    |                                                                              |
+| component.title                 | ?string   |                                                                              |
+| component.description           | ?string   |                                                                              |
+| component.products.source       | string    | products source (selected, categories, ...)                                 |
+| component.products.source_value | ?int[]    | ids of sources (product_ids, categories_ids, brands_ids ...)                |
+| component.products.limit        | int       | Number of products to be shown                                              |
+| position                        | int       | Sorting number start from zero                                               |
 #}
 <section data-testid="store-home-slider-products-header" class="s-block s-block--slider-with-bg s-block--full-bg">
     <div class="slider-bg" style="background-image: url('{{ component.background }}');">
@@ -26,9 +28,15 @@
     <div class="container -mt-62 relative overflow-hidden">
         <salla-products-slider
             data-testid="store-home-slider-header-products"
-            {% if component.products|length %}
-              source="selected" 
-              source-value="[{{ component.products|map((product) => product.id)|join(',') }}]" 
+            {% if component.products.source is defined %}
+              source="{{ component.products.source }}"
+              {% if component.products.limit %}limit="{{ component.products.limit }}"{% endif %}
+              source-value="{{ component.products.source_value|json_encode }}"
+            {% elseif component.products|length %}
+              {# legacy payload shape: a Product[] collection instead of {source, source_value, limit} #}
+              source="selected"
+              limit="{{ component.products|length }}"
+              source-value="{{ component.products|map((product) => product.id)|json_encode }}"
             {% endif %}
             {% if display_all != '' and  display_all != '#' %}
                 display-all-url="{{display_all}}" 
