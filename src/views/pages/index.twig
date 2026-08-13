@@ -4,10 +4,56 @@
 | page             | object     |                                                                     |
 | page.title       | string     | *could be html                                                      |
 | page.slug        | string     | ex: "cat.show"                                                      |
+
+  رفيق — الرئيسية. قبل مكوّنات التاجر: هيرو رفيق التوقيعي «اضبط حيوانك»،
+  وهو انطباع أوّل يكسر شكل رائد ويجعل وظيفة الثيم (محرك ملف الحيوان) هي
+  الواجهة. الزر يفتح ملف الحيوان عبر [data-rq-pet-open] (المحرك).
 #}
 {% extends "layouts.master" %}
 {% block content %}
+
+  {# ═══════════ هيرو «اضبط حيوانك» ═══════════ #}
+  <section class="rq-hero rq-cv" aria-label="ابدأ برفيقك">
+    <span class="rq-hero__blob" aria-hidden="true"></span>
+    <span class="rq-hero__paw rq-hero__paw--a" aria-hidden="true"></span>
+    <span class="rq-hero__paw rq-hero__paw--b" aria-hidden="true"></span>
+
+    <div class="container rq-hero__in">
+      <div class="rq-hero__copy">
+        <span class="rq-hero__eyebrow"><i class="sicon-pets"></i> متجرٌ يعرف رفيقك</span>
+        <h2 class="rq-hero__title">عرّفنا بحيوانك،<br>ونفصّل المتجر عليه</h2>
+        <p class="rq-hero__lede">
+          دقيقةٌ واحدة — النوع والوزن والعمر — فنحسب له الجرعة اليومية،
+          ونحذّرك مما لا يناسبه، ونخبرك كم يكفيه كلّ كيس.
+        </p>
+        <div class="rq-hero__cta">
+          <button type="button" class="rq-hero__go" data-rq-pet-open>
+            <span class="rq-hero__go-paw"><i class="sicon-pets"></i></span>
+            اضبط حيوانك
+          </button>
+          <a class="rq-hero__browse" href="#rq-shop">تصفّح المتجر</a>
+        </div>
+        <ul class="rq-hero__points">
+          <li><i class="sicon-check-alt"></i> جرعة علمية معتمدة</li>
+          <li><i class="sicon-shield"></i> تنبيهات سلامة</li>
+          <li><i class="sicon-heart"></i> يتذكّر حيوانك</li>
+        </ul>
+      </div>
+
+      <div class="rq-hero__art" aria-hidden="true">
+        <div class="rq-hero__tagcard">
+          <span class="rq-hero__tagcard-ring"></span>
+          <span class="rq-hero__tagcard-emoji">🐾</span>
+          <span class="rq-hero__tagcard-name">رفيقك هنا</span>
+          <span class="rq-hero__tagcard-meta">جرعة · سلامة · طزاجة</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="rq-shop">
     {% component home %}
+  </div>
 {% endblock %}
 {% block scripts %}
     <script defer src="{{ 'home.js' | asset }}"></script>
