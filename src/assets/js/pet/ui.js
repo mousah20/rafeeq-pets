@@ -405,6 +405,18 @@ export function mountPetLayer() {
   mountRail();
   mountReminderFromOrders();
 
+  // زر رفيق التوقيعي في الهيدر «حيواني» — تفويض النقر لفتح ملف الحيوان.
+  // مندوب على المستند فيعمل مهما أُعيد رسم الهيدر، ولا يكرّر الربط.
+  if (!document.body.dataset.rqPetOpenBound) {
+    document.body.dataset.rqPetOpenBound = '1';
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('[data-rq-pet-open]');
+      if (!trigger) return;
+      e.preventDefault();
+      openSheet();
+    });
+  }
+
   // الطبقة التجارية على صفحة المنتج: سلة الشهر ثم المقارنة
   const panel = document.querySelector('.rq-petpanel');
   if (panel) {

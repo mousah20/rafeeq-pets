@@ -153,7 +153,7 @@
 {# خصائص data ومتغيّرات CSS مبنية من الإعدادات المقروءة أعلاه في <head>.
    كل قيمة هنا افتراضها هو حال النموذج، وطبقة «خيارات التاجر» في rafeeq.scss
    لا تكتب أي قاعدة للقيمة الافتراضية أصلاً. #}
-<body id="app" class="theme-raed overflow-x-hidden {% hook 'body:classes' %}
+<body id="app" class="theme-raed theme-rafeeq overflow-x-hidden {% hook 'body:classes' %}
   {{ theme.settings.get('footer_is_dark') ? ' footer-is-dark' : ' footer-is-light' }}
   {{ theme.settings.get('topnav_is_dark') ? ' topnav-is-dark' : '' }}
   {{ theme.settings.get('sticky_add_to_cart') ? ' is-sticky-product-bar' : '' }}

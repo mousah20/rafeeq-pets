@@ -1,0 +1,165 @@
+/* ═══════════════════════════════════════════════════════════════════
+   رفيق — هيدر «بطاقة الرفيق».
+   كسرٌ تامّ لهيدر رائد ثنائي الطبقة: شريط ترحيب رفيع فوق رأسٍ عائم
+   على شكل بطاقة مدوّرة مرتفعة، وزر «حيواني» عنصرٌ توقيعي.
+   يعتمد رموز رفيق (--rq-*) المعرّفة في rafeeq.scss، وله بدائل صريحة
+   فلا ينكسر لو غاب رمز.
+   ═══════════════════════════════════════════════════════════════════ */
+
+.rq-hd {
+  position: relative;
+  z-index: 40;
+  --rq-hd-ink: var(--rq-ink, #2a211b);
+  --rq-hd-paper: var(--rq-paper, #fff);
+  --rq-hd-sand: var(--rq-sand, #f7f1e7);
+  --rq-hd-act: var(--rq-action, #e9793a);
+
+  /* ── الشريط الرفيع ── */
+  &__ribbon {
+    background: var(--rq-sand-2, #efe5d6);
+    color: var(--rq-ink-2, #5e5148);
+    font-size: 0.8rem;
+    border-bottom: 1px solid rgba(42, 33, 27, 0.06);
+  }
+  &__ribbon-in {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 38px;
+    padding-block: 0.15rem;
+  }
+  &__hello {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+    color: var(--rq-sage-deep, #2c5245);
+    white-space: nowrap;
+    i { color: var(--rq-hd-act); }
+    @media (max-width: 640px) { display: none; }
+  }
+  &__ribbon-end {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-inline-start: auto;
+  }
+
+  /* ── الرأس العائم ── */
+  &__dock {
+    padding: 0.9rem 0 0.5rem;
+    background: linear-gradient(var(--rq-hd-sand), rgba(247, 241, 231, 0));
+    transition: box-shadow 0.3s;
+  }
+  &.is-stuck &__dock,
+  &__dock.fixed-header {
+    position: sticky;
+    top: 0;
+    background: var(--rq-hd-sand);
+  }
+
+  &__card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--rq-hd-paper);
+    border: 1px solid rgba(42, 33, 27, 0.06);
+    border-radius: var(--rq-r-pill, 26px);
+    box-shadow: 0 14px 34px -18px rgba(42, 33, 27, 0.4),
+                0 2px 0 rgba(255, 255, 255, 0.6) inset;
+    padding: 0.5rem 0.9rem 0.5rem 0.6rem;
+  }
+
+  /* ── البداية: برجر + الشعار كبطاقة ── */
+  &__lead { display: flex; align-items: center; gap: 0.6rem; flex-shrink: 0; }
+  &__burger {
+    display: none;
+    width: 42px; height: 42px;
+    align-items: center; justify-content: center;
+    border-radius: 14px;
+    background: var(--rq-hd-sand);
+    color: var(--rq-hd-ink);
+    i { font-size: 1.35rem; }
+    @media (max-width: 1024px) { display: inline-flex; }
+  }
+  &__brand { display: inline-flex; align-items: center; gap: 0.6rem; }
+  &__tag {
+    display: inline-grid;
+    place-items: center;
+    width: 52px; height: 52px;
+    border-radius: 18px 18px 20px 14px; /* حافة عضوية كطوق */
+    background: var(--rq-action-soft, #fbe4d4);
+    border: 2px solid var(--rq-action-tint, #ffc9a5);
+    overflow: hidden;
+    flex-shrink: 0;
+    img { width: 100%; height: 100%; object-fit: cover; }
+  }
+  &__brandtext {
+    display: flex; flex-direction: column; line-height: 1.15;
+    @media (max-width: 480px) { display: none; }
+  }
+  &__name {
+    font-family: var(--rq-font-head, inherit);
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--rq-hd-ink);
+  }
+  &__slogan { font-size: 0.72rem; color: var(--rq-ink-3, #8b7c70); }
+
+  /* ── الوسط: تنقّل + بحث ── */
+  &__mid {
+    display: flex; align-items: center; gap: 0.75rem;
+    flex: 1 1 auto; min-width: 0;
+    @media (max-width: 1024px) { display: none; }
+  }
+  &__nav { flex-shrink: 1; min-width: 0; }
+  &__search { flex: 1 1 auto; max-width: 380px; margin-inline-start: auto; }
+
+  /* ── النهاية: الأزرار ── */
+  &__actions { display: flex; align-items: center; gap: 0.4rem; flex-shrink: 0; margin-inline-start: auto; }
+
+  /* ★ الزر التوقيعي «حيواني» */
+  &__pet {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    height: 44px; padding-inline: 0.55rem 0.95rem;
+    border-radius: var(--rq-r-pill, 24px);
+    background: var(--rq-hd-act);
+    color: #fff;
+    font-weight: 700; font-size: 0.92rem;
+    box-shadow: 0 8px 18px -8px var(--rq-action-glow, rgba(233, 121, 58, 0.75));
+    transition: transform 0.18s var(--rq-ease-pop, cubic-bezier(.34,1.56,.64,1)), box-shadow 0.2s;
+    &:hover { transform: translateY(-2px); box-shadow: 0 12px 22px -8px var(--rq-action-glow-2, rgba(233,121,58,.8)); }
+    &:active { transform: translateY(0); }
+  }
+  &__pet-paw {
+    display: inline-grid; place-items: center;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.22);
+    i { font-size: 1.05rem; }
+  }
+  &__pet-txt { @media (max-width: 560px) { display: none; } }
+
+  /* أزرار مدوّرة موحّدة للفروع/المستخدم/السلة */
+  &__scope {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    height: 44px; padding-inline: 0.85rem;
+    border-radius: var(--rq-r-pill, 24px);
+    background: var(--rq-hd-sand); color: var(--rq-ink-2, #5e5148);
+    font-weight: 600; font-size: 0.85rem;
+    i { color: var(--rq-sage, #3f6f5f); }
+    span { @media (max-width: 900px) { display: none; } }
+  }
+
+  .rq-hd__user, .rq-hd__cart {
+    display: inline-grid; place-items: center;
+    min-width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--rq-hd-sand);
+    color: var(--rq-hd-ink);
+  }
+  .rq-hd__cart .header-btn__icon { font-size: 1.25rem; }
+}
+
+/* السلوك الملتصق يُشغّله app.js على #mainnav */
+#mainnav.fixed-header .rq-hd__card { box-shadow: 0 18px 40px -20px rgba(42, 33, 27, 0.5); }

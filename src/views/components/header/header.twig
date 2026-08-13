@@ -4,79 +4,99 @@
 | cart             | object  |                                 |
 | cart.items_count | int     |                                 |
 | cart.total       | string  | Formatted total ex: "١٠٠ ر.س"   |
+
+  رفيق — هيدر «بطاقة الرفيق». كسرٌ تامّ لهيدر رائد ثنائي الطبقة:
+  بدلًا من top-navbar + main-nav العريضين، رأسٌ عائم على شكل بطاقة/طوق
+  مدوّرة، وفيه عنصر رفيق التوقيعي: زر «حيواني» يفتح ملف الحيوان (المحرك).
+  كل مكوّنات سلة الوظيفية باقية كما هي: menu · localization · scopes ·
+  search · contacts · user-menu · cart · custom-main-menu.
 #}
 {% set important_links = theme.settings.get('important_links') %}
-{# رفيق: نفس الهيكل الوظيفي، مضاف إليه كلاس rq-header للتنسيق
-   واسم المتجر ظاهراً بجانب الشعار كما بهيدر النموذج. #}
-<header data-testid="store-header" class="store-header rq-header">
-  {# Top Nav #}
-  <div class="top-navbar">
-    <div class="container flex justify-between">
-      <div class="flex-1 flex items-center gap-2">
-          {# Footer Menu #}
-          {% if important_links %}
-            <salla-menu data-testid="store-header-topnav" source="footer" topnav></salla-menu>
-          {% endif %}
+<header data-testid="store-header" class="rq-hd">
 
-          {# Language & Currency Component #}
-          <div class="header-buttons">
-              {% if store.settings.is_multilingual or store.settings.currencies_enabled %}
-                  <salla-localization-modal data-testid="store-header-localization" show-trigger></salla-localization-modal>
-              {% endif %}
-          </div>
+  {# ــــ شريط الترحيب الرفيع (يحلّ محلّ توب-نافبار رائد) ــــ #}
+  <div class="rq-hd__ribbon">
+    <div class="rq-hd__ribbon-in container">
+      <span class="rq-hd__hello" aria-hidden="true">
+        <i class="sicon-heart"></i> أهلًا برفيقك
+      </span>
 
-          {# Scopes | Branches #}
-          {% if store.scope %}
-              <button class="btn--rounded-gray"
-                      onclick="salla.event.dispatch('scopes::open', {'mode': 'default'})">
-                  <i class="sicon-location rtl:ml-1 ltr:mr-1"></i> {{ store.scope.name }}
-              </button>
-          {% endif %}
+      <div class="rq-hd__ribbon-end">
+        <salla-contacts data-testid="store-header-contacts" is-header></salla-contacts>
 
-          {# Search bar #}
-          <div class="header-search flex-1">
-            <salla-search data-testid="store-header-search" inline oval height="36"></salla-search>
-          </div>
+        {% if store.settings.is_multilingual or store.settings.currencies_enabled %}
+          <salla-localization-modal data-testid="store-header-localization" show-trigger></salla-localization-modal>
+        {% endif %}
+
+        {% if important_links %}
+          <salla-menu data-testid="store-header-topnav" source="footer" topnav></salla-menu>
+        {% endif %}
       </div>
-
-      <salla-contacts data-testid="store-header-contacts" is-header></salla-contacts>
     </div>
   </div>
 
-  {# Main Nav #}
-  <div id="mainnav" class="main-nav-container shadow-default bg-white flex items-center">
-      <div class="inner bg-inherit w-full">
-          <div class="container">
-              <div class="flex items-stretch justify-between relative">
-                  <div class="flex items-center">
-                      <a data-testid="store-header-mobile-toggle" class="lg:hidden mburger mburger--collapse leading-none rtl:ml-4 ltr:mr-4" href="#mobile-menu" aria-label="Open-menu">
-                        <i class="sicon-menu text-primary text-2xl"></i>
-                      </a>
-                      <a data-testid="store-header-logo" class="navbar-brand rq-brand" href="{{ store.url }}">
-                          <img fetchpriority="high" width="100%" height="100%" loading="eager" src="{{ store.logo|cdn(175) }}" alt="{{ store.name }} logo">
-                          {% if is_page('index') %}
-                            <h1 class="sr-only">{{ store.name }}</h1>
-                          {% else %}
-                            <h2 class="sr-only">{{ store.name }}</h2>
-                          {% endif %}
-                          {# اسم المتجر وشعاره النصي — زخرفة مرئية فقط، الدلالة في العنوان المخفي أعلاه #}
-                          <span class="rq-brand__text" aria-hidden="true">
-                              <span class="rq-brand__name">{{ store.name }}</span>
-                              {% if store.slogan %}
-                                  <span class="rq-brand__sub">{{ store.slogan }}</span>
-                              {% endif %}
-                          </span>
-                      </a>
-                      <custom-main-menu></custom-main-menu>
-                  </div>
-                  <div class="flex items-center justify-end my-2.5">
-                      <salla-user-menu data-testid="store-header-user-menu" avatar-only show-header show-trigger></salla-user-menu>
-                      <salla-cart-summary data-testid="store-header-cart" class="ml-4 rtl:ml-[unset] rtl:mr-4">
-                        <i slot="icon" class="header-btn__icon icon sicon-shopping-bag"></i>
-                      </salla-cart-summary>
-                  </div>
-              </div>
-          </div>
+  {# ــــ الرأس العائم: بطاقة رفيق ــــ #}
+  <div id="mainnav" class="rq-hd__dock">
+    <div class="rq-hd__card container">
+
+      {# البداية: برجر الجوال + شعار كبطاقة رفيق #}
+      <div class="rq-hd__lead">
+        <a data-testid="store-header-mobile-toggle" class="rq-hd__burger lg:hidden" href="#mobile-menu" aria-label="Open-menu">
+          <i class="sicon-menu"></i>
+        </a>
+
+        <a data-testid="store-header-logo" class="rq-hd__brand" href="{{ store.url }}">
+          <span class="rq-hd__tag">
+            <img fetchpriority="high" width="100%" height="100%" loading="eager" src="{{ store.logo|cdn(175) }}" alt="{{ store.name }} logo">
+          </span>
+          {% if is_page('index') %}
+            <h1 class="sr-only">{{ store.name }}</h1>
+          {% else %}
+            <h2 class="sr-only">{{ store.name }}</h2>
+          {% endif %}
+          <span class="rq-hd__brandtext" aria-hidden="true">
+            <span class="rq-hd__name">{{ store.name }}</span>
+            {% if store.slogan %}
+              <span class="rq-hd__slogan">{{ store.slogan }}</span>
+            {% endif %}
+          </span>
+        </a>
       </div>
+
+      {# الوسط: التنقّل + بحث ملتصق داخل البطاقة #}
+      <div class="rq-hd__mid">
+        <nav class="rq-hd__nav" aria-label="{{ store.name }}">
+          <custom-main-menu></custom-main-menu>
+        </nav>
+        <div class="rq-hd__search">
+          <salla-search data-testid="store-header-search" inline oval height="38"></salla-search>
+        </div>
+      </div>
+
+      {# النهاية: زر ملف الحيوان التوقيعي + الفروع + المستخدم + السلة #}
+      <div class="rq-hd__actions">
+        {# ★ عنصر رفيق التوقيعي — يفتحه المحرك عبر [data-rq-pet-open] #}
+        <button type="button" class="rq-hd__pet" data-rq-pet-open aria-label="ملف حيوانك">
+          <span class="rq-hd__pet-paw" aria-hidden="true">
+            <i class="sicon-pets"></i>
+          </span>
+          <span class="rq-hd__pet-txt">حيواني</span>
+        </button>
+
+        {% if store.scope %}
+          <button class="rq-hd__scope"
+                  onclick="salla.event.dispatch('scopes::open', {'mode': 'default'})">
+            <i class="sicon-location"></i> <span>{{ store.scope.name }}</span>
+          </button>
+        {% endif %}
+
+        <salla-user-menu data-testid="store-header-user-menu" class="rq-hd__user" avatar-only show-header show-trigger></salla-user-menu>
+
+        <salla-cart-summary data-testid="store-header-cart" class="rq-hd__cart">
+          <i slot="icon" class="header-btn__icon icon sicon-shopping-bag"></i>
+        </salla-cart-summary>
+      </div>
+
+    </div>
   </div>
 </header>
