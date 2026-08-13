@@ -179,7 +179,9 @@ isElementLoaded(selector){
 
   initiateStickyMenu() {
     let header = this.element('#mainnav'),
-      height = this.element('#mainnav .inner')?.clientHeight;
+      // رفيق: هيدرنا العائم لا يملك .inner، فنعود إلى بطاقته
+      inner = this.element('#mainnav .inner') || this.element('#mainnav .rq-hd__card'),
+      height = inner?.clientHeight;
     //when it's landing page, there is no header
     if (!header) {
       return;
@@ -195,9 +197,10 @@ isElementLoaded(selector){
   }
 
   setHeaderHeight() {
-    let height = this.element('#mainnav .inner').clientHeight,
+    let inner = this.element('#mainnav .inner') || this.element('#mainnav .rq-hd__card'),
       header = this.element('#mainnav');
-    header.style.height = height + 'px';
+    if (!inner || !header) return;
+    header.style.height = inner.clientHeight + 'px';
   }
 
   initiateDropdowns() {
